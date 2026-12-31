@@ -2,7 +2,7 @@
 
 9 villages and 3 walled cities, 444 houses, 413 people at work, 192 soldiers and ballistas. Everything can be destroyed.
 
-## Buildings (`src/villages.rs`, `art/town/town.blend`)
+## Buildings (`src/villages.rs`, `tools/blender/town.py`)
 - 22 buildings, each with a ruin (field and wood pile have none): one mesh, vertex colours, 200 to 4,100 triangles. The table `MODELS` holds size, health and whether it is stone.
 - Village: cottage, farmhouse, barn, smithy, inn, chapel or windmill (its sails turn), stalls, well, wood piles, fields, watch tower; some have an altar.
 - City: a wall of 12 sides with 12 towers and 2 gatehouses, a castle, a cathedral, a guildhall, a fountain, a market and three rings of houses with streets between them. The dragon can walk in through a gate.

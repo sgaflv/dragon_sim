@@ -27,7 +27,7 @@
 - If it is too much for a graphics card: lower `TREE_END` first, then `TREES`.
 
 ## The models
-- Made by `tools/blender/trees.py` (seeded: the same trees every time), exported by `tools/blender/trees_export.py`. Source: `art/trees/trees.blend`.
+- Made by `tools/blender/trees.py` (seeded: the same trees every time), exported by `tools/blender/trees_export.py`.
 - No textures: the colours, with the shade inside the crown, are vertex colours.
 - One mesh per file; primitive 0 is the bark, 1 the leaves; the far models have only primitive 0, for both together.
 - The origin is at the foot; the trunk goes 0.8 m into the ground, for slopes.

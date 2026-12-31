@@ -1,6 +1,6 @@
 # From sculpt to game model
 
-**The sources in `art/` were deleted on 2026-12-31** to keep the repository small. The scripts build the player's dragon, the trees, the buildings and the townspeople again. The soldiers, the black dragon and the griffon came from the owner's finished models: without those files `tools/troops/` and `tools/restyle/` have nothing to read, and only the finished GLBs in `assets/models/` are left.
+The repository holds the finished models in `assets/models/`, not their sources. The scripts write what they make on the way into `art/`, which is not in git. They build the player's dragon, the trees, the buildings and the townspeople from nothing. The soldiers, the black dragon and the griffon were changed from finished models that are not in the repository, so the steps for them below only show how it was done.
 
 These are the steps and their tools. Steps marked "to write" need a script per model. The dragon has all its steps, run in this order (each Blender step with `tools/blender/batch.py SCRIPT --blend art/dragon/dragon.blend`):
 1. `tools/sculpt/dragon.py`: the sculpt (the wing membranes and tail fins as thin sheets) and `art/dragon/skeleton.json`

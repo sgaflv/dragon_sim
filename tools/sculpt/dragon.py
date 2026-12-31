@@ -8,7 +8,7 @@ art/dragon/source/membrane.ply (both wing membranes and the two tail fins, thin 
 Units metres, Blender axes: Z up, the dragon looks along -Y, +X is its left side (.L).
 Every joint the rig uses is defined here once: the sculpt is built around the skeleton, not the other way round.
 
-Design (after the owner's draft, drafts/dragon.jpeg; our own shapes): a slender four-legged dragon with a long
+Design (after the owner's draft; our own shapes): a slender four-legged dragon with a long
 S-shaped neck, a short angular head with a heavy brow and a crown of swept-back spikes, a compact deep chest,
 large bat-like wings of four fingers and a long thin tail. About 12.5 m from snout to tail, wingspan about 18 m.
 """

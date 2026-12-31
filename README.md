@@ -13,7 +13,7 @@ Requirements: Rust 1.97.1 or newer (tested with 1.100.1) and a graphics card wit
 
 On a new machine, Windows too: install [Git](https://git-scm.com) and [Rust](https://rustup.rs) (on Windows its installer also offers the Visual Studio C++ Build Tools: accept them), then clone the repository and run `cargo run --release` in its folder. The first build downloads and compiles Bevy and takes several minutes. Everything the game needs is in the repository; no Git LFS.
 
-The repository holds the finished models, not the Blender files they came from (`docs/asset_pipeline.md` says which can be built again). The scripts in `tools/` that end in `.sh` are for Linux.
+The repository holds the finished models, not the Blender files they came from. The scripts in `tools/` that end in `.sh` are for Linux.
 
 ```sh
 cargo run --release                                     # fly the dragon
@@ -95,10 +95,12 @@ Started directly instead of with `cargo run`, the program needs `BEVY_ASSET_ROOT
 | File | Holds |
 |---|---|
 | `docs/goal.md` | what the game is, and what is still open |
-| `docs/decisions.md` | what was decided and why |
 | `docs/technical.md` | conventions for code, models, textures, clips and testing |
 | `docs/asset_pipeline.md` | from sculpt to game model, step by step |
 | `docs/progress.md` | what is done, what comes next |
+| `docs/roadmap.md` | the plan for the next stages |
+| `docs/towns.md` | villages, cities, their people, the princesses and the lair |
+| `docs/trees.md` | the forests and their models |
 | `docs/licenses.md` | where everything comes from |
 
 ## Licence

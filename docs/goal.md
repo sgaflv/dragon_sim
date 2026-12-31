@@ -5,7 +5,6 @@
 ## Certain
 - Working title: Dragon Sim. A game of its own, with its own design.
 - 3D, in Rust, with Bevy.
-- The technical decisions stand in `decisions.md`.
 - Everything in it is an original design, with its own names, shapes and colours.
 
 - The player is a dragon: flies it over the world, fights enemies, helps friends. The mood is heroic fantasy.

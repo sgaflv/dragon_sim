@@ -1,4 +1,4 @@
-# Builds the women the villages offer the dragon, one of their own for each village (after drafts/princess.jpeg: flowing
+# Builds the women the villages offer the dragon, one of their own for each village (after the owner's draft: flowing
 # hair, a fitted bodice worked with gold, a long pleated gown), and exports them to assets/models/town/NAME.glb.
 #   tools/blender/batch.py tools/blender/princess.py       (in a background Blender)
 # One mesh each with six materials for its six parts, each about its own joint; src/people.rs moves them:
@@ -87,7 +87,7 @@ WOMEN = {
     "elin":    dict(skin=(0.94, 0.79, 0.70), lips=(0.77, 0.40, 0.40), eyes=(0.22, 0.42, 0.66), hair=(0.90, 0.78, 0.50), style="crown", gown=(0.42, 0.62, 0.82), under=(0.90, 0.95, 0.99), trim=SILVER, crown="tiara", mantle=(0.93, 0.94, 0.97)),
     "sunniva": dict(skin=(0.46, 0.28, 0.18), lips=(0.52, 0.20, 0.18), eyes=(0.22, 0.12, 0.06), hair=(0.07, 0.045, 0.04), style="curls", gown=(0.72, 0.12, 0.13), under=(0.95, 0.66, 0.20), trim=GOLD, crown="band", mantle=None),
     "aldith":  dict(skin=(0.88, 0.70, 0.55), lips=(0.70, 0.26, 0.30), eyes=(0.12, 0.09, 0.08), hair=(0.05, 0.05, 0.08), style="straight", gown=(0.25, 0.15, 0.47), under=(0.60, 0.52, 0.82), trim=SILVER, crown="star", mantle=(0.14, 0.09, 0.30)),
-    # after drafts/eleonor.jpeg: a gown like embers, a staff that burns
+    # a gown like embers, a staff that burns
     "eleanor": dict(skin=(0.84, 0.62, 0.48), lips=(0.66, 0.26, 0.22), eyes=(0.55, 0.32, 0.08), hair=(0.36, 0.20, 0.11), style="flowing", gown=(0.80, 0.30, 0.08), under=(0.95, 0.58, 0.20), trim=(0.62, 0.40, 0.18), crown="circlet", mantle=None, staff=True),
 }
 
