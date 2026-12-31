@@ -1,0 +1,334 @@
+// More talks any princess may have; the ones that depend on the dragon's name in the land are here too.
+@cruel_stranger
+? I know what you did. The smoke came over our hill for two days. I washed it out of the sheets.
+h: Lay your head down in the dust | You do not even growl. You know it too, then.
+p: Look at her, and do not look away | You do not hide it. I do not know yet whether that is better.
+s: Look toward where the smoke was | Yes. There. You remember the place.
+? A woman came to our door with a pot and a child. That was all she had left. I gave her my winter coat.
+g: Push gold toward her: for the woman | Gold for a roof. It is a beginning. It is not a roof.
+h: Shrink down, as small as you can | She did that too, when she heard wings.
+s: Listen to all of it | You want to hear how it goes on? It does not go on. That is the trouble.
+? Were they in your way? I only want to understand it. I have looked for a reason all night.
+h: Shake your head, slowly | There was none. I had feared that.
+p: Show her the arrows that still sit in your hide | They shot. So they shot first? Or did you come too close?
+s: Hold still, and let her look for it in your face | I am looking. It is not easy to read. It is not easy to look at.
+? The children play a new game. One is the dragon, and all the others are dead.
+h: Close your eyes | I closed mine too, when I saw it.
+t: Lie down like a horse that children may climb on | You would like to teach them another one.
+f: Play dead | The dragon dies in none of their games. I shall tell them of this one.
+? I shall go with you. That was agreed. But do not expect me to sing.
+s: Bow your head: she need not | Good. Then we shall be silent together. We have reason to.
+h: Lay your claw open and flat, and wait | You are careful with me. Why were you not careful with them?
+p: Turn toward the road: come, then | At least you do not pretend that this is a celebration.
+? How many was it? I want to hear a number. I think that somebody ought to know the number.
+s: Scratch the lines into the ground, one by one | You counted. You did count. I did not expect that.
+h: Lay your head beside the first line, and stay there | You do not get to the second one.
+p: Look away, stiffly | You do not know. Or you do not want me to know.
+? They said: give it the girl, and perhaps it will stop. Will it stop?
+p: Set your claw on the ground, hard, like a seal under a letter | That looked like an oath.
+s: Nod | One nod. I have hung everything that I have on one nod.
+h: Blow out the last spark between your teeth | It is out. I have seen it go out.
+? You have ash between your scales. Somebody's ash.
+h: Roll in the wet grass until it is gone | It goes off you. Does it go off inside, as well?
+s: Look at it as she does | You had not noticed. Now you have.
+t: Hold still, and let her brush it off | I do not do it for you. I do it for whoever this was.
+? My father says that you are only an animal and mean nothing by it. I should almost like that better.
+p: Shake your head: you are no animal | Then you must answer for it. You see where that leads.
+h: Nod, and make yourself small | You hide behind it. A dog does that, when it has been at the hens.
+s: Look at her as no animal would | No. You knew. I can see that somebody is in there.
+? What would you do, if somebody burnt your cave, and everything in it?
+p: Let the fire glow in your throat | Yes. And so would they, if they could. Now you know why there are arrows.
+s: Think about it for a long time | You had not thought of it from that side.
+h: Lower your head toward the burnt houses | You see it. I believe that you see it now.
+? If I ask you to leave the next one standing, are you going to laugh?
+s: Look at her seriously | You do not laugh. Good. Then I ask you.
+h: Bow, until your chin is on the ground | That low? I should have asked sooner.
+p: Raise your head, and look over the roofs like a guard | You would even look after it?
+? People cross themselves when I say that I shall go with you. The old ones look at me as if I were already smoke.
+t: Breathe on her hands: warm, not hot | You can do that. You could do that the whole time.
+p: Glare at the old ones | Not that. They have had enough of that.
+s: Look at her as at somebody who is quite alive | Yes. Here I am. I should like to stay like this.
+@cruel_friend
+? I have defended you today. In front of everybody. And while I spoke I could smell the smoke on you.
+h: Creep to her on your belly | Get up. I do not want you on your belly. I want you to be who I said you were.
+s: Let her say all of it | You do not even interrupt. It would be easier if you did.
+t: Lay your nose into her hands | And I still hold it. That is what is so terrible.
+? I found a doll in the ash. I have put it on the shelf in the cave. I want you to see it every day.
+s: Look at the doll | Yes. Look at it.
+h: Turn round, and bring what else can be saved | A kettle. A shoe. You went back there. By yourself.
+g: Lay gold beside the doll | The doll does not need gold. The one who lost it does.
+? There are two of you. One brings me flowers. I should like to know where the other one is, when that one is here.
+h: Lay a claw on your own chest: here | In there as well. Then I have been sleeping beside both.
+p: Snarl at your own shadow | You would like to bite him. Do. I shall hold him for you.
+s: Look at your reflection in the water | You are looking for him too.
+? I can love somebody who does terrible things. I have found that out. I did not want to find that out.
+s: Do not move | Say nothing. There is nothing that one could say.
+h: Take one step back from her | You would go, so that I need not know such things of myself?
+t: Take her hand, very carefully, between two claws | With the same claws. The very same.
+? You were not hungry. You were not hunted. You were only angry. I know, I was there. I was ON you.
+h: Hang your wings | I felt it, right through the saddle. How you wanted to.
+p: Growl, for you were in the right | You were in the right. Everybody is, while it burns.
+s: Take a long breath, and let it go without fire | Like that. Could you do that the next time? First that?
+? I dreamt that I burnt too. And you flew over and did not see me. You did not know that it was me.
+t: Take her into the crook of your neck | You would have seen me? From up there? We all look alike from up there.
+h: Lay yourself down before the village, like a dog before a door | You want to lie there until I can sleep.
+s: Look down from the hill, at the small roofs | Yes. That is how small we are.
+? I want you to come with me and help them rebuild. No fire. No roaring. Only carrying.
+g: Pick up a tree trunk at once | That is the beam for the whole roof! They will not believe it!
+h: Nod, and leave your pride where it lies | They will spit at you. You know that. You come all the same.
+p: Straighten up: you carry two | It is not a contest. ...Two, then.
+? Did anybody ever tell you to stop? Or was there never anybody left to do it?
+s: Shake your head | Never. In all that time, never. Well. Stop.
+t: Look at her: only you | Then I have an office. I did not apply for it.
+h: Sit down, like a scolded pup | You have been waiting for it. Somebody ought to have said it long ago.
+? I shall not leave. I want to be quite clear about that. But I shall not look away either.
+p: Meet her eye | Good. So we are both looking.
+h: Bow to her | It is not a favour. It is worse than leaving. You will see.
+s: Nod | You knew it. You knew it before I did.
+? They have a word for me now, in the valley. It is not "princess".
+p: Growl down into the valley | That is where I have it from. That very growl.
+h: Take the blame: turn your flank to their stones | They mean both of us. You cannot stand in front of a word.
+t: Rumble the name that you have for her | That is a better one. That one I shall keep.
+@dreaded
+? When you flew over, the whole market lay down on its face. I was the only one standing. I felt six yards tall.
+p: Spread your wings over both of you | And this is what they saw! No wonder!
+f: Lie down on your face too | Not you! You are supposed to be the terrible one!
+s: Look at her, as she stands there | I am standing now as well. It is a habit already.
+? They have a song about you now. In it you are as large as a mountain. Shall I tell them?
+p: Shake your head: a mountain is about right | I shall say that they left out the tail.
+f: Make yourself as flat as you can | A small mountain. A mole's mountain.
+h: Look a little ashamed | You would rather not be sung about? They sing because they sleep better now.
+? Nobody has robbed the south road since you sit up here. The pedlars leave pies for you. The badgers eat them.
+f: Lick a crumb from your nose | The BADGERS, was it?
+p: Look down the south road | It is quite empty. And quite safe. Because of a shadow.
+g: Give her the pie that you had kept | It is only a little squashed. Plum!
+? A knight came to challenge you. He asked me the way. I told him, and then he asked me for another way.
+f: Puff out your cheeks, and rattle like armour | Just so! And his knees rattled along!
+p: Look about for him, full of hope | He is gone. Do not be sad. There will be another one.
+h: Set his lost helmet neatly by the road | You would even give it back to him. That is more than he deserves.
+? Kings write to you. I have read one of the letters. He calls you "dear neighbour". His hand shook.
+p: Set your claw on it, for a seal | That will do for an answer. That will do for three.
+f: Eat the letter | That was a TREATY.
+s: Let her read it to you again | You like the "dear neighbour". So do I.
+? With you beside me, nobody ever says no to me. I am afraid that it will spoil my character.
+f: Shake your head: no | Ha! You are allowed. You are the only one.
+s: Look at her for a while, and consider it | It has already begun, you mean. A little.
+h: Point to the village: ask them without me | Without you. Yes. That would be the test.
+? Does it make you lonely, that they are all so afraid of you?
+t: Move a hand's breadth closer | That is an answer. I shall sit here, then.
+p: Lift your chin | You are above it. I shall just sit here, all the same.
+s: Look down at the lights | They sit close together down there. And you up here.
+? You could have the whole land. You would only have to say it. Why do you not?
+f: Yawn | Too much work. All the paper! You are the wisest king that we never had.
+h: Look at your one hill | That is enough for you. I wish that more of them were like that.
+p: Look round, from horizon to horizon: it is yours already | And nobody has noticed. That is the best way to do it.
+? They frighten naughty children with your name. I used it today myself. It works.
+f: Look under the bed, for naughty children | None there! All of them good! Down to the last one!
+h: Look hurt | You would rather that they waved. I shall tell them that you like it when they wave.
+p: Growl once, for practice | That one. Exactly that one. The soup was eaten up at once.
+? You could crush all of them, and you wait at the crossroads until the geese are across. I saw it.
+h: Look away: it was nothing | It was ELEVEN geese. You stood there like a cart horse.
+f: Waddle a few steps | That one was the third from the left. I know her.
+p: Raise your head: geese have the right of way | That is the law, is it? Then it is the best one that we have.
+@captive
+? What do you do with your captives, when you are tired of them?
+h: Look at the way out, and step aside a little | Do not play with me. ...You are not playing.
+s: Look at her, and let her see that you are not tired of it | I do not know what to do with that.
+g: Set food and water within her reach | You feed me. One feeds geese too.
+? I have named the stones in the wall. That one is Mother. She does not think much of you.
+s: Look at the stone, respectfully | She is always like that. She was like that with the priest too.
+h: Bow to the stone | Do not mock her. ...You do not mock her.
+f: Introduce a pebble to her: that is you | That is an ugly little stone. It fits.
+? If I scream now, does anybody hear it?
+s: Shake your head | At least you do not lie.
+p: Roar with her, so that all the valleys hear it | That... they have heard. All of them have heard that I am alive.
+h: Lie down with your ears flat, and let her scream | That did me good. I shall do it again tomorrow. Be on time.
+? You look at me as if you wanted to say something. You had your chance to say something. At the altar. BEFORE.
+h: Lower your head: you had | Yes. You had. It would have cost you one minute.
+s: Nod, and be silent | And now it takes days. That serves you right.
+t: Hold out your claw, open, as you should have then | That is how it is done. Just so. It is only much too late.
+? I sing so that I do not forget the words. It is not for you. You can stop listening.
+h: Turn your head away | One can see your ears from the back, you know.
+s: Close your eyes | That is still listening.
+f: Hum the tune, quite wrong | No. NO. Lower. If you do it, then do it right.
+? What is my name? You carried me off, and you do not even know my name.
+s: Look at her, and wait for it | You want to hear it from me. Not today.
+h: Scratch in the dust, and leave the place empty | An empty place. That is where I am, for you. I had thought: nothing at all.
+p: Rumble it: you heard them call it after you | They ran after us, and they called it. You have kept that.
+? I could love this view, if I had come here by myself. You have spoilt it for me. I want you to know that.
+s: Move out of the view | There is the river. I had not seen it, behind you.
+h: Look down | It is a good river. That is what makes me so angry.
+t: Pull a stone into the sun for her to sit on | I shall sit on it. It means nothing. It is only a stone in the sun.
+? My sister would have cut your eye out by now. I only sit here. I am ashamed of that.
+p: Hold your eye right before her: go on | ...No. Not because of you. Because of me.
+s: Look at the wall that she has scratched full | That is not nothing, you mean. No. I am still here.
+h: Lay your head on the ground, where she can reach it | You make it easy for me. That is not fair either.
+@afraid
+? If you must growl, could you do it from over there? From behind that hill?
+h: Take ten steps back | Ten. I counted them. You can do that? You simply go away, when one asks?
+s: Swallow the growl | It is still rumbling. But it stays inside.
+f: Growl like a very small dog | Was that... did that come out of YOU?
+? Everything about you is sharp. Is there anything on you that is not sharp?
+t: Hold your ear out to her | It is like velvet. Nobody would believe me. Your EAR.
+f: Search yourself from top to toe | You do not know either! You are looking for it!
+s: Show her the inside of your wing | One can see the light through it. Like through a leaf.
+? I have tried to pray, but I always get stuck at "deliver us from".
+h: Fold your claws together | You do it with the claws. My grandmother had hands like that.
+s: Lower your head with her | We could leave that line out, for today.
+f: Look behind you, to see who is meant | YOU are meant. Do not look so innocent.
+? Do not come any closer. No. No, not further away either! I do not want to be here alone!
+s: Stay exactly where you are | There. Exactly there. That is the only right place.
+f: Lift one foot, and do not know where to put it | Down. You may put it down. Oh, you poor thing, you are as muddled as I am.
+t: Sit down, and lay only the tip of your tail beside her | The tip. The tip is all right. It is as thick as I am, but it is the tip.
+? They gave me something to drink, so that I should not mind. I poured it away. I wanted to be there when it happens.
+p: Bow to her as to a warrior | Nobody ever bowed to me like that.
+s: Sniff at the cup, and push it off the altar | You would not have wanted it either.
+h: Lie down: it is not going to happen | That is IT? This is what I stayed awake for?
+? If it helps: I taste of soap. I washed three times.
+f: Sniff, and sneeze | Lavender. I said so! I told them that it was too much!
+h: Shake your head: you do not want to know how she tastes | No? Not even a little? Good. Good.
+g: Hold a flower out to her, for the smell | That smells better than I do. That is what I should have used.
+? When I was six, a goose bit me. I have never got over it. And now this.
+f: Let a goose chase you across the field | You RAN from it! You! From a goose!
+p: Glare at the nearest goose | It looks away. It LOOKS AWAY. I have waited for that for fifteen years.
+t: Look at the little scar on her hand | Nobody has ever asked to see it.
+@stranger
+? What is it like to have no doors? I have always liked it that I could shut one.
+t: Pull a flat stone before a corner of the rocks, for her | With a gap for the light. That is a door. You have built me a door.
+s: Look at the sky | Everything open, all the time. I should catch cold from it.
+h: Turn round, and sit with your back to her | That is a door too. In a way.
+? You have been in a fight. There, over the ribs. Who won?
+p: Show her the tooth that you kept | He is missing that one, then. I see.
+h: Lay your wing over the place | It was not you. It is all right. I shall not tell anyone.
+f: Fall over, with your legs in the air | Both of you? Both of you fell over?
+? I was good at sums. Nobody ever asks for that, when they look for a princess.
+g: Push a heap of coins to her: count | Forty... sixty... you have been cheated here. This one is a button.
+s: Hold up three claws, then four | Seven. Harder.
+f: Count on your claws, and get it wrong | That is not... start again with the thumb.
+? I shall go with you, but I shall take my shears, my book and my own opinion.
+h: Lower your shoulder for all three | The opinion is the heaviest. I ought to warn you.
+p: Look at her: you have one as well | Then it will not be boring.
+f: Weigh the book in your claw, and go down on one knee | It is only the almanac! It is not THAT thick.
+? Have you got a favourite tree? I do. It is a stupid question. I only want to know what sort of dragon you are.
+s: Lead her eyes to a crooked pine on the ridge | That one? But it is all crooked. ...Oh. Because it is still standing.
+f: Rub yourself against an oak, until the acorns fall | For SCRATCHING. I ought to have thought of it.
+t: Point to hers | How do you know which one is... you saw me sit there. In spring.
+? If you were a man, I should ask what your intentions are.
+h: Lay your claw on your chest and look at the ground | You would have made my mother happy. She likes them shy.
+f: Look at the sheep, at the hill, at the clouds | To eat, to sleep, to fly. An honest answer, I suppose.
+p: Look at her without a blink | You are not afraid of the question. Most of them ran for the gate at that point.
+? Do you ever say sorry? My grandfather never did. He mended things instead.
+h: Mend the fence that you broke when you landed | Just like him. Without a word, and a little crooked.
+s: Nod: like that | I always knew what he meant, too.
+p: Shake your head: it was in the way | He said that too. About the shed.
+? They gave me shoes for the journey. They are new. They hurt more than anything that you have done so far.
+f: Bite the heels off | They FIT! They are ruined, and they fit!
+t: Breathe on the leather, until it is soft | That is better than any cobbler. Do you do hats?
+g: Lay down a sheepskin for her feet | Where did you... no. I do not want to know. It is soft.
+? I like maps. You must be on a great many of them. In the corner, with teeth.
+p: Hold your head as in the picture | The jaw a little lower. Yes! That is the one from the town hall!
+s: Look over the land that no map shows | From up there it has no names on it. That must be restful.
+h: Look for yourself in the middle | You would like to be somewhere other than in the corner.
+? I do not cry. I want you to know that. This is the onion. I have had an onion with me since this morning.
+g: Bring her another onion | You brought me... that is the kindest onion that I was ever given.
+s: Look at the onion, and not at her | Thank you. It is a very strong onion.
+t: Dry her cheek with the edge of a wing | It is like being wiped with a sail.
+@ease
+? You have not been to the village for three days. The dog has been sitting at the gate.
+t: Go and sit at the gate too | The two of you! Nose to nose! Nobody can get through there!
+f: Wag your tail | The FENCE! That was the fence!
+h: Hang your head: you have kept him waiting | He has forgiven you. He does that faster than I do.
+? I am making a list of everything that I was wrong about. You take up two pages.
+s: Look over her shoulder at the list | "Eats maidens." Crossed out. "Has no feelings." Crossed out twice.
+p: Put your claw on one line: that one stays | "Is very large." Yes. That one stays.
+h: Show her that you have a list too | That is a wall! You have scratched it all over the wall!
+? If you could take back one day, which would it be?
+s: Look at a place far away, where nothing grows | That one. I shall not ask. I only want you to know that I saw it.
+h: Look at your claws | One would like to have other hands sometimes. I know.
+p: Shake your head: none | Not one? Then you are either very wise or very forgetful.
+? I like your silence better than the priest's talking. I told him so. He is still talking about it.
+f: Nod off, like a man in the third row | Just like that! With the chin on the chest! That is old Wat!
+s: Be silent | See? That was a good one.
+h: Look guilty | It is not your fault. I should have told him years ago.
+? Do you like me, or are you only used to me? I ask that of everybody. I never get an answer.
+t: Pick her out of a whole crowd with your eyes | Among all of those. At once. You did not even search.
+f: Look her up and down like a horse at the market | My teeth are my own! Look! All of them!
+s: Wait until she knows it | ...You came back. Every day, you came back. I might have thought of that myself.
+? I could mend that tear in your wing. I have mended sails. You would have to hold still.
+s: Hold still | A stitch. Another one. You did not even twitch.
+h: Hold the wing out to her, and look away | It is only a needle! You have been hit by BALLISTAS!
+p: Look as if it did not hurt at all | It is allowed to hurt. I shall not tell anybody.
+? What would you be, if you were not a dragon? I should be a heron. They are left alone.
+f: Stand on one leg | You are no heron. The ground shakes when you are a heron.
+s: Look at an old oak | Something that stays where it is. You, of all people.
+t: Look at the dog by the fire | Somebody lets him in at night. Yes. I see.
+? You eat like a landslide. Has nobody ever shown you how to eat?
+h: Try it with your mouth shut | Better! The sheep has almost all gone in!
+f: Take the smallest bite of the world | With your claw stuck out! Like the duchess!
+p: Swallow everything at once, and look at her | It is a way of doing it. I admit that nothing is left over.
+? They asked me to spy on you. I said yes, and then I told them that you snore.
+f: Snore | That is what I told them. In every detail.
+p: Look down at the village with narrowed eyes | They mean no harm. They only want to know when they may hang out the washing.
+g: Give her something better to tell | You want me to say that? "It has a favourite cloud"? They will never believe it.
+? Look, I have a grey hair. I have had it since you landed. I shall call it after you.
+t: Look at it with care | It is a good hair. It is as thick as three of the others.
+f: Look for a grey scale on yourself | There! Behind the ear! We are even!
+p: Hold your head high: it suits her | You think so? I shall leave it outside the plait, then.
+@friend
+? I should like to be buried under that tree, one day. And you should like to scratch your back on it. We shall have to agree.
+f: Scratch your back on another one, to try it | You see? That one is quite good too. Agreed.
+t: Lie down under it, and take up all of the room | You want to be there first? No. Not without me.
+s: Look at the tree for a long while | It is a good tree. Let us water it for now.
+? People tell me their troubles, now that I know you. They think that I must be strong. I only have a good back rest.
+t: Be one | Yes. Just like that. A little more to the left.
+p: Look at her: she is | I? No. ...Do you think so?
+s: Listen to the troubles of all of them | That was the miller. That was the miller's wife. You see how it fits together.
+? I wrote a song about us, and it has one mistake in it, and I leave it in.
+f: Howl at the place where it is | THERE! Yes! You have ears!
+s: Listen to it again | You hear it. And you like it better with it.
+p: Beat the time with your tail | Now it is a march! The mistake marches along!
+? If they come with ladders and pitchforks, one day, promise me that you will fly away and not be clever.
+p: Shake your head | You would stay. Because of me. You great, stupid... I would too.
+h: Nod, though it is hard | With that face? You are the worst liar in five valleys.
+t: Show her: with you on my back | Well. That is different. Then I shall pack a bag.
+? I met somebody. At the well. He made me laugh. I wanted you to hear it from me.
+p: Sharpen one claw | Put that away. He is a COOPER.
+h: Lay your head down, and be glad for her | Your ears are not glad. But it is good of you to try.
+f: Ask how he looks: like this? Like this? | He is not that fat! ...The nose is right.
+? You have taught me something, and I noticed it only today. When I am angry now, I first breathe out.
+s: Breathe out with her | Hoo. Yes. And then it is only half as much.
+f: Look whether smoke comes out | None! I looked for it too!
+p: Nod like an old schoolmaster | You are proud of me. You are smoking with pride.
+? Is there anything that you still want? I mean, really. Not sheep.
+s: Look at the horizon, then at her, then at the ground | All three. And you cannot have them at the same time. I know.
+t: Close your eyes, and lean on her | That is not a wish. That is only... oh. That is it?
+f: Think hard, and look at the sheep | I said, NOT sheep!
+? There is one thing about you that I cannot stand, and I have decided to like it.
+h: Lie down, and be ready for it | It is the wet wool. The smell of it. After the rain. You are forgiven.
+f: Guess: the snoring? The bones? The tail? | It is none of those! But now that you say it!
+p: Lift your chin: there is no such thing | THAT. That is the one.
+? I was asked for a word for you. The scribe wanted it for his book. I said: "patient". He thought that I was joking.
+s: Wait | You see? You see? He should have been here for this.
+f: Tap your claws on the rock, faster and faster | All right, he was not altogether wrong.
+h: Look surprised | Nobody ever called you that. I can imagine.
+@devoted
+? Sometimes I wake up and I do not know where I am, and then I hear you breathe, and I still do not know. But it does not matter.
+t: Breathe a little louder for her tonight | Do. And if you stop, I shall wake up. So do not stop.
+s: Say with your eyes: here | Yes. That is where.
+f: Snore, as a sign | Not THAT loud. The bats have only just come back.
+? They asked me what I should do if you had never landed. I could not think of anything. I sat there with my mouth open.
+p: Land once more, only for her | There! That is how it was! With all that dust!
+h: Lay your head in her lap | It is as heavy as an anvil. Stay there.
+s: Look at the empty altar with her | I go by there sometimes. I wave to her. To the one who was standing there.
+? I have seen everything that you are. All of it. And I should like to put it on record that I am still here.
+h: Show her the worst of it once more | I know that one. I knew it already. Still here.
+p: Rumble it so that the rocks can witness it | The rocks have it. It is official now.
+t: Shelter her with everything that you are | Yes. That too. That most of all.
+? When they tell of us in a hundred years, they will get it all wrong. They will say that you stole me, or that I tamed you.
+f: Hold out your paw, like a tame dog | Do not let anyone see that! That is how it starts!
+p: Pick her up and run off with her, a little way | HELP! Ha! Help! I am being... put me down, you lunatic!
+s: Shrug: we know it | Yes. That will do. Two are enough to know it.
+? I have only one wish left, and it is a small one. Do not be brave tomorrow.
+h: Promise it | You did that too quickly. But I shall take it.
+t: Hide her under your wing until tomorrow is over | And who will light the fire? ...Oh. Well. Yes, you.
+p: Look at the enemy's fires in the distance | You will be. I know that you will. Then at least be quick.

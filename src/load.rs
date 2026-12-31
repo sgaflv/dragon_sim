@@ -1,7 +1,7 @@
 //! How much work the game gives the computer. Without a limit it draws as often as the screen can show, on a fast screen
 //! 144 or 240 pictures a second, and both the processor and the graphics card work for each: `--fps` sets the most
-//! (60 by itself), and with the window in the background there are fewer still. `--quality low` makes each picture
-//! cheaper for the graphics card.
+//! (60 by itself), and with the window in the background there are fewer still. Low quality, the default, makes each
+//! picture cheaper for the graphics card; `--quality high` draws everything as finely as it can.
 
 use std::time::{Duration, Instant};
 

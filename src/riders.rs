@@ -18,25 +18,40 @@ use crate::flight::{Dragon, Flight, FlySet};
 use crate::hearts::{self, Heart, TALKS as HEART_TALKS, Task};
 use crate::lair::{self, Lair};
 use crate::raids::bearing;
+use crate::talks::{self, Cry, State};
 use crate::terrain;
 use crate::villages::{name, offers, sites};
 use crate::voices;
 
-/// From this trust on she goes along when asked, however she feels about it otherwise (only one carried off by force wants
-/// amends first).
+/// She is the offering of her village and goes along when asked, however afraid she is. Only one carried off by force wants
+/// amends first, and so does one whose village the dragon has harmed by this much of its regard: until that is forgotten (so
+/// much a minute), her village saved, or her trust this high.
+const GRUDGE: f32 = 30.0;
+const GRUDGE_FADES: f32 = 4.0;
 pub const GOES: f32 = 35.0;
-/// From this trust on she is a friend and her gift works, unless she is this afraid; below LEAVES she gets down
-/// at the next halt; from STAYS on she stays by choice, whatever happens.
+/// From this trust on she is a friend and her gift works, unless she is this afraid; from STAYS on she stays by choice,
+/// whatever happens.
 pub const RIDES: f32 = 40.0;
 pub const TOO_AFRAID: f32 = 65.0;
-pub const LEAVES: f32 = 20.0;
+/// From this fear on she wants to be calmed before anything else, and small talk is about that.
+pub const UNEASY: f32 = 45.0;
+/// She runs from the dragon if she is more afraid than this, and so much more for full courage; a little more or less by
+/// chance. Then her nerve lasts so long (s) at the least and at the most fear; being asked aboard costs this share of it.
+const BOLTS: (f32, f32) = (42.0, 30.0);
+const FLIGHTY: f32 = 8.0;
+const NERVE: (f32, f32) = (40.0, 14.0);
+const ASKED_ABOARD: f32 = 0.35;
+/// Caught or come back, she does not try it again for so long (s).
+const RESIGNED: f32 = 150.0;
+/// Snapped up on the run: her trust and fear. She was offered to the dragon: it is no abduction.
+const SNAPPED: (f32, f32) = (-2.0, 5.0);
+/// From this cruelty and this dread on they speak of it.
+const NOTORIOUS: (f32, f32) = (25.0, 40.0);
+/// Between two small talks (s).
+const SMALL_TALK: f32 = 25.0;
 pub const STAYS: f32 = 85.0;
 /// Trust and fear from which on she is in awe.
 const AWED: (f32, f32) = (62.0, 50.0);
-/// The adventurous one climbs up a little sooner. Into the open claw she steps from this trust on, if she is less afraid
-/// than this.
-const BOLD_RIDES: f32 = 30.0;
-const STEPS_IN: (f32, f32) = (LEAVES, 55.0);
 /// Kindness and time alone win trust only up to here; each thing she asked for that was done, and each talk from the
 /// heart, lets it grow so much further.
 const SMALL_THINGS: f32 = 35.0;
@@ -63,6 +78,7 @@ const DEFIES: f32 = 40.0;
 pub const CONFIDES: f32 = 62.0;
 /// Her gift when she serves out of fear (share of her fear); and how restless she is then beside one who does not.
 const SERVES: f32 = 0.6;
+/// (so is one who has given her word to go with it)
 const COWED_STAYS: f32 = 0.5;
 /// Trust a minute: won by the greatest dread, lost by the greatest cruelty; cruelty forgotten below the third, and too
 /// much for those who came for the thrill from the fourth on.
@@ -388,6 +404,30 @@ pub struct Person {
     step: usize,
     best: usize,
     muse: usize,
+    /// harm done to her village that she has not forgiven, in its regard
+    grudge: f32,
+    /// more (or less) inclined to run than others; how much of her nerve is gone (1: she runs; below 0: she has given it up)
+    flighty: f32,
+    nerve: f32,
+    /// the dragon's name in the land: dread and cruelty
+    pub name: (f32, f32),
+    /// which of the tasks for each step of her story she has in this game; what makes her choose as she does
+    plot: [usize; 4],
+    seed: u32,
+    /// which of the women of this game she is, so that no two of them begin with the same talks
+    nth: u32,
+    /// how often she has had each small talk (`talks`), how many in all, and seconds until the next
+    said: Vec<u8>,
+    chats: usize,
+    chatted: f32,
+    /// knights have come for her
+    pub sought: bool,
+}
+/// Mixes two numbers into one that looks like chance.
+fn mix(a: u32, b: u32) -> u32 {
+    let x = (a ^ b.wrapping_mul(0x9E37_79B9)).wrapping_mul(0x85EB_CA6B);
+    let x = (x ^ x >> 13).wrapping_mul(0xC2B2_AE35);
+    x ^ x >> 16
 }
 /// The step of trust, 0 (terrified) to 4 (devoted).
 fn step_of(trust: f32) -> usize {
@@ -405,7 +445,7 @@ impl Person {
             _ => {}
         }
         let (trust, fear) = ((n.first.0 + if quirk == Quirk::Worshipper { 8.0 } else { 0.0 }).min(STRANGER), n.first.1);
-        Person { kind, quirk, traits: Traits::of(t), trust, fear, knows: 0.0, told: false, stays: false, at_lair: false, returned: false, want: None, asked: false, granted: 0, content: 0.0, homesick: 0.0, housed: false, restless: 0.0, sated: 0.0, tried: [0; 4], known: [false; 4], declined: 0.0, cowed: false, secret: false, chose: false, met: false, heard: false, tale: 0, hearts: 0, brooding: 0.0, so_far: 0.0, taken: false, way: 0, why: false, flowers: false, stolen: false, forgave: false, step: step_of(trust), best: step_of(trust), muse: 0 }
+        Person { kind, quirk, traits: Traits::of(t), trust, fear, knows: 0.0, told: false, stays: false, at_lair: false, returned: false, want: None, asked: false, granted: 0, content: 0.0, homesick: 0.0, housed: false, restless: 0.0, sated: 0.0, tried: [0; 4], known: [false; 4], declined: 0.0, cowed: false, secret: false, chose: false, met: false, heard: false, tale: 0, hearts: 0, brooding: 0.0, so_far: 0.0, taken: false, way: 0, why: false, flowers: false, stolen: false, forgave: false, step: step_of(trust), best: step_of(trust), muse: 0, grudge: 0.0, flighty: FLIGHTY * rand(dice), nerve: 0.0, name: (0.0, 0.0), plot: std::array::from_fn(|_| ((rand(dice) + 1.0) * 1.5).min(2.0) as usize), seed: *dice, nth: 0, said: vec![0; talks::chats().len()], chats: 0, chatted: 0.0, sought: false }
     }
     /// The women of a game: no nature and no quirk twice.
     pub fn roll(seed: u32) -> Vec<Person> {
@@ -427,7 +467,7 @@ impl Person {
             kinds.push(others.remove(pick(others.len())));
         }
         let drawn: Vec<(Kind, Quirk)> = WOMEN.iter().map(|w| (w.nature.unwrap_or_else(|| kinds.remove(pick(kinds.len()))), quirks.remove(pick(quirks.len())))).collect();
-        drawn.into_iter().map(|(k, q)| Person::new(k, q, &mut dice)).collect()
+        drawn.into_iter().enumerate().map(|(i, (k, q))| Person { nth: i as u32, seed, ..Person::new(k, q, &mut dice) }).collect()
     }
     fn nature(&self) -> &'static Nature {
         NATURES.iter().find(|n| n.kind == self.kind).unwrap()
@@ -444,16 +484,15 @@ impl Person {
     }
     /// She would climb onto the dragon's back.
     pub fn willing(&self) -> bool {
-        let from = match (self.kind, self.quirk) {
-            (_, Quirk::Acrophobic) => HEIGHTS_RIDES,
-            (Kind::Adventurous, _) => BOLD_RIDES,
-            _ => GOES,
-        };
-        self.cowed || self.fear < TOO_AFRAID && !self.taken && self.trust >= from
+        self.cowed || self.goes() && (self.quirk != Quirk::Acrophobic || self.trust >= HEIGHTS_RIDES)
     }
-    /// She has made up her mind to go along, on the back or at least in the claw.
+    /// She goes along, on the back or at least in the claw: her village has offered her, and she knows what for.
     pub fn goes(&self) -> bool {
-        self.cowed || self.willing() || !self.taken && self.trust >= GOES
+        self.cowed || !self.taken && !self.grieved()
+    }
+    /// The dragon has done her village harm that stands between them.
+    pub fn grieved(&self) -> bool {
+        self.grudge >= GRUDGE && self.trust < GOES && !self.stays
     }
     /// She was turned down and is not asked again yet; one who goes along by herself does not mind.
     pub fn closed(&self) -> bool {
@@ -466,18 +505,79 @@ impl Person {
         } else if self.taken {
             Some("you carried her off: make amends first".into())
         } else if self.goes() {
-            Some(if self.quirk == Quirk::Acrophobic { "afraid of heights: she takes your claw" } else { "too afraid up there: she takes your claw" }.into())
-        } else if !back && self.trust >= STEPS_IN.0 {
-            Some(format!("too afraid: fear {:.0}, must be below {:.0}", self.fear, STEPS_IN.1))
+            Some("afraid of heights: she takes your claw".into())
         } else {
-            let needs = if !back { STEPS_IN.0 } else if self.kind == Kind::Adventurous && self.quirk != Quirk::Acrophobic { BOLD_RIDES } else { GOES };
-            // an adventurous one may trust enough and still be afraid
-            Some(if self.trust >= needs { format!("too afraid: fear {:.0}, must be below {TOO_AFRAID:.0}", self.fear) } else { format!("trust {:.0} of {needs:.0}", self.trust.floor()) })
+            Some(format!("you harmed her village: save it, or give her {:.0} min", ((self.grudge - GRUDGE) / GRUDGE_FADES).max(1.0).ceil()))
         }
     }
     /// She would step into the open claw. One who was carried off does once the dragon has shown her that it can be still.
     pub fn steps_in(&self) -> bool {
-        self.goes() || if self.taken { self.way > 0 } else { self.trust >= STEPS_IN.0 && self.fear < STEPS_IN.1 }
+        self.goes() || self.taken && self.way > 0
+    }
+    /// She is so afraid that she may run.
+    pub fn skittish(&self) -> bool {
+        self.excess() > 0.0 && !self.friend() && !self.stays && !self.cowed
+    }
+    fn excess(&self) -> f32 {
+        self.fear - (BOLTS.0 + BOLTS.1 * self.traits.courage + self.flighty)
+    }
+    /// `dt` seconds before the dragon: true when her nerve breaks and she runs. Calmed, she gathers herself again.
+    pub fn falters(&mut self, dt: f32) -> bool {
+        if !self.skittish() {
+            self.nerve = (self.nerve - dt / NERVE.0).max(self.nerve.min(0.0));
+            return false;
+        }
+        let lasts = NERVE.0 + (NERVE.1 - NERVE.0) * (self.excess() / 30.0).min(1.0);
+        self.nerve += dt / if self.nerve < 0.0 { RESIGNED } else { lasts };
+        self.nerve >= 1.0
+    }
+    /// She is asked aboard: true if that is too much for her.
+    pub fn balks(&mut self) -> bool {
+        self.nerve += if self.skittish() && self.nerve >= 0.0 { ASKED_ABOARD } else { 0.0 };
+        self.nerve >= 1.0
+    }
+    /// How near she is to running, for the screen: 0..1.
+    pub fn trembles(&self) -> f32 {
+        if self.skittish() { self.nerve.clamp(0.0, 1.0) } else { 0.0 }
+    }
+    /// She has run, and it is over: caught by the dragon, or she has thought better of it.
+    pub fn resigned(&mut self, caught: bool) {
+        self.nerve = -1.0;
+        if caught {
+            self.feel(SNAPPED.0, SNAPPED.1);
+        }
+    }
+    /// For the screen, while she is afraid: how near she is to running, and what to do about it.
+    pub fn to_calm(&self) -> Option<String> {
+        if self.fear < UNEASY && !self.skittish() || self.friend() || self.cowed {
+            return None;
+        }
+        let (good, bad) = talks::calms(self.kind);
+        let now = match self.trembles() {
+            t if t > 0.6 => "She is about to run! ",
+            t if t > 0.0 => "She looks for a way out. ",
+            _ => "",
+        };
+        Some(format!("{now}Calm her: {good}\nNot: {bad}"))
+    }
+    /// If knights came for her, would she go with them? Else she sends them home.
+    pub fn wants_rescue(&self) -> bool {
+        if self.quirk == Quirk::Exiled || self.stays || self.friend() {
+            false
+        } else if self.taken {
+            self.way < WAITS_TO_SEE && (self.way < 2 || self.trust < self.fear + 10.0)
+        } else {
+            self.fear >= self.trust
+        }
+    }
+    /// How she speaks: afraid, at ease, as a friend.
+    fn manner(&self) -> usize {
+        match self.mood() {
+            _ if self.fear >= UNEASY && !self.friend() => 0,
+            Mood::Terrified | Mood::Cautious if self.fear >= 30.0 || self.trust < 10.0 => 0,
+            Mood::Friendly | Mood::Devoted => 2,
+            _ => 1,
+        }
     }
     /// Her trust has passed a step, up or down: what she says to it, and what there is to tell. Nothing while she is too
     /// afraid to notice, or a captive.
@@ -625,6 +725,7 @@ impl Person {
     }
     /// Her village was saved from a raid.
     fn home_saved(&mut self) {
+        self.grudge = 0.0;
         if self.met {
             self.win(SAVED_HOME, -30.0);
         } else if !std::mem::replace(&mut self.heard, true) {
@@ -632,8 +733,12 @@ impl Person {
             self.trust = self.trust.min(STRANGER);
         }
     }
-    /// What she has on her mind and would ask the dragon now.
-    pub fn heart(&self) -> Option<&'static Heart> {
+    /// What she has on her mind and would ask the dragon now: a talk of her story, or else a small one.
+    pub fn heart(&self) -> Option<Heart> {
+        self.deep().copied().or_else(|| self.chat().map(|n| talks::heart(self.kind, n)))
+    }
+    /// The next talk of her story.
+    pub fn deep(&self) -> Option<&'static Heart> {
         if self.brooding > 0.0 || self.cowed {
             None
         } else if self.taken {
@@ -642,21 +747,74 @@ impl Person {
             (self.fear < TOO_AFRAID && HEARTS.get(self.hearts).is_some_and(|t| self.trust >= *t)).then(|| hearts::heart(self.kind, self.hearts))
         }
     }
-    /// The dragon answers her with the `n`-th gesture; gives back what she says. A wrong one, and she asks again later.
-    pub fn replied(&mut self, n: usize) -> Option<&'static str> {
-        let r = self.heart()?.replies.get(n)?;
-        self.learn(0.08);
-        self.brooding = if r.trust > 0.0 { BROODS.0 } else { BROODS.1 };
-        if r.trust > 0.0 {
-            if self.taken { self.why = true } else { self.hearts += 1 }
+    /// Does a talk of this sort fit how things stand?
+    fn fits(&self, state: State) -> bool {
+        let (dread, cruelty) = self.name;
+        let (mood, notorious) = (self.mood(), cruelty >= NOTORIOUS.0);
+        let warm = mood >= Mood::Comfortable;
+        match state {
+            State::Captive => self.taken,
+            _ if self.taken => false,
+            State::Afraid => mood == Mood::Terrified || self.fear >= UNEASY && !self.friend(),
+            State::CruelStranger => notorious && !warm && self.kind != Kind::Cruel,
+            State::CruelFriend => notorious && warm && self.kind != Kind::Cruel,
+            State::Cruel => notorious,
+            _ if mood == Mood::Terrified || self.fear >= UNEASY && !self.friend() => false,
+            State::Dreaded => dread >= NOTORIOUS.1 && !notorious && self.trust >= GOES,
+            State::Stranger => mood == Mood::Cautious,
+            State::Ease => mood == Mood::Comfortable,
+            // one who is devoted is a friend, too
+            State::Friend => mood >= Mood::Friendly,
+            State::Devoted => mood == Mood::Devoted,
+        }
+    }
+    /// The small talk she would have now: of those that fit the one she has had least often. Her own come sooner, and what
+    /// is said of the dragon's name; the others in an order of each game, in which every woman begins at another place.
+    fn chat(&self) -> Option<usize> {
+        if self.chatted > 0.0 || self.cowed {
+            return None;
+        }
+        let turn = |(n, c): &(usize, &talks::Chat)| {
+            let place = mix(*n as u32, self.seed).wrapping_sub(self.nth * (u32::MAX / 6));
+            let near = c.kind.is_some() || matches!(c.state, State::CruelStranger | State::CruelFriend | State::Dreaded | State::Devoted);
+            (self.said[*n], if near { place / 4 } else { place })
+        };
+        talks::chats().iter().enumerate().filter(|(_, c)| c.kind.is_none_or(|k| k == self.kind) && self.fits(c.state)).min_by_key(turn).map(|x| x.0)
+    }
+    /// The dragon answers what she has asked with the `n`-th gesture; gives back what she says. A wrong one in a talk of her
+    /// story, and she asks again later.
+    pub fn replied(&mut self, h: &Heart, n: usize) -> Option<String> {
+        let r = h.replies.get(n)?;
+        self.chatted = SMALL_TALK;
+        self.learn(if h.chat.is_some() { 0.04 } else { 0.08 });
+        let mut says = r.says.to_string();
+        if let Some(chat) = h.chat {
+            if let Some(more) = talks::verdict(self.kind, chat, n, self.chats) {
+                says = format!("{says} {more}");
+            }
+            self.said[chat] = self.said[chat].saturating_add(1);
+            self.chats += 1;
+            // she has gathered herself a little
+            if r.trust > 0.0 && self.nerve > 0.0 {
+                self.nerve *= 0.5;
+            }
+        } else {
+            self.brooding = if r.trust > 0.0 { BROODS.0 } else { BROODS.1 };
+            if r.trust > 0.0 {
+                if self.taken { self.why = true } else { self.hearts += 1 }
+            }
         }
         // words, however true, are no deed
         self.feel(r.trust, r.fear);
-        Some(r.says)
+        Some(says)
     }
     /// The task she has for the dragon now, if it is one of her own story.
     fn task(&self) -> Option<&'static Task> {
-        if self.taken { hearts::CAPTIVE.get(self.way) } else { hearts::tale(self.kind).get(self.tale) }
+        if self.taken {
+            return hearts::CAPTIVE.get(self.way);
+        }
+        let other = self.plot.get(self.tale).filter(|p| **p > 0).and_then(|p| talks::tasks(self.kind, self.tale).nth(p - 1));
+        other.or_else(|| hearts::tale(self.kind).get(self.tale))
     }
     /// What is on her mind, the `n`-th thing: by how she stands to the dragon.
     fn muses(&self, n: usize) -> &'static str {
@@ -682,6 +840,11 @@ impl Person {
         self.why |= self.way > 0;
         self.content = 0.0;
     }
+    /// For tests: nothing about her is left to chance.
+    #[cfg(test)]
+    pub fn plain(&mut self) {
+        (self.plot, self.flighty) = ([0; 4], 0.0);
+    }
     /// Something disturbs what she wants to go on for a while.
     pub fn disturbed(&mut self) {
         self.so_far = 0.0;
@@ -691,6 +854,7 @@ impl Person {
         if self.kind == Kind::Cruel {
             self.feel(much * 0.3, 0.0);
         } else if own {
+            self.grudge += much;
             self.feel(-much * (0.4 + self.traits.loyalty), much * 0.6);
         } else {
             self.feel(-much * 0.5 * self.traits.compassion, much * 0.2);
@@ -727,7 +891,7 @@ impl Person {
             // she wants no amends from one who has not told her why
             return self.task().filter(|_| self.content <= 0.0 && (self.way != 1 || self.why)).map(|t| t.want);
         }
-        if (self.fear >= TOO_AFRAID && self.trust < GOES || self.trust < LEAVES) && self.quirk != Quirk::Exiled && !self.stays {
+        if self.grieved() && self.quirk != Quirk::Exiled {
             return Some(Want::GoHome);
         }
         match carried {
@@ -741,7 +905,22 @@ impl Person {
         if self.at_lair && !self.housed && comfort < self.needs() {
             return Some(Want::Comfort);
         }
-        (self.content <= 0.0).then(|| self.task().map_or_else(|| dreams(self.kind)[self.granted % 3], |t| t.want))
+        // what she has asked for she still wants, unless she has become too afraid for it
+        let uneasy = self.fear >= UNEASY && !self.friend();
+        if let Some(want) = self.want.filter(|w| w.may_be_refused() && *w != Want::SeeHome && (self.fear < TOO_AFRAID || w.calming())) {
+            return Some(want);
+        }
+        (self.content <= 0.0).then(|| {
+            let one_of = |of: &[Want]| of[mix(self.granted as u32 + 1, self.seed ^ self.kind as u32) as usize % of.len()];
+            if uneasy {
+                // to be left in peace comes first: something the dragon is NOT to do, more often than not
+                one_of(if (self.granted as u32 + self.seed).is_multiple_of(3) { &CALMING } else { &REFRAIN })
+            } else if self.name.1 >= NOTORIOUS.0 && self.traits.compassion > 0.35 && self.granted % 2 == 0 {
+                one_of(&AMENDS)
+            } else {
+                self.task().map_or_else(|| { let of = dreams(self.kind); of[(self.granted + self.seed as usize) % of.len()] }, |t| t.want)
+            }
+        })
     }
     /// The comfort she expects of a lair.
     fn needs(&self) -> f32 {
@@ -750,7 +929,9 @@ impl Person {
     /// The dragon has done what she wanted. What she says to it, if it was part of her story.
     fn grant(&mut self, want: Want) -> Option<&'static str> {
         let task = self.task().filter(|t| t.want == want);
-        self.win(GRANTED.0, -GRANTED.1);
+        // what calms her calms her more, and is less of a deed
+        let (trust, fear) = if want.calming() && task.is_none() { CALMED } else { GRANTED };
+        self.win(trust, -fear);
         self.learn(0.10);
         (self.granted, self.content, self.want, self.asked, self.so_far) = (self.granted + 1, CONTENT, None, false, 0.0);
         if task.is_some() && self.taken {
@@ -775,7 +956,7 @@ impl Person {
     pub fn speaks_wish(&mut self) -> Option<&'static str> {
         let want = self.want.filter(|_| !self.asked)?;
         self.asked = true;
-        Some(self.task().filter(|t| t.want == want).map_or(want.info().2, |t| t.says))
+        Some(self.task().filter(|t| t.want == want).map_or_else(|| talks::asks_for(want, self.manner()).unwrap_or(want.info().2), |t| t.says))
     }
     /// It is time to pick flowers for her.
     pub fn needs_flowers(&self) -> bool {
@@ -795,7 +976,7 @@ impl Person {
                 format!("she wants {}:\n{how}{}", want.what(), self.time_left(want))
             }
             None if self.cowed => "she only obeys out of fear now: let the fear fade".into(),
-            None if self.heart().is_some() => "she has something on her mind: talk to her".into(),
+            None if self.deep().is_some() => "she has something on her mind: talk to her".into(),
             None if self.way == 1 && !self.why => format!("she has turned away: she will ask again in {:.0} s", self.brooding.ceil()),
             None => "leave her in peace for a moment".into(),
         }
@@ -814,7 +995,7 @@ impl Person {
     /// Alone in the lair for `dt` minutes: true when she runs away.
     pub fn stir(&mut self, dt: f32) -> bool {
         let schemes = !self.stays && (self.kind == Kind::Deceptive && self.trust < 60.0 || self.quirk == Quirk::Hunter && self.trust < 50.0);
-        let unhappy = if self.quirk == Quirk::Exiled || self.stays || self.taken && self.way >= WAITS_TO_SEE { 0.0 } else { (self.fear + 25.0 * self.traits.loyalty - self.trust).max(0.0) * RESTLESS * if self.cowed { COWED_STAYS } else { 1.0 } };
+        let unhappy = if self.quirk == Quirk::Exiled || self.stays || self.taken && self.way >= WAITS_TO_SEE { 0.0 } else { (self.fear + 25.0 * self.traits.loyalty - self.trust).max(0.0) * RESTLESS * if self.cowed || self.goes() { COWED_STAYS } else { 1.0 } };
         let want = unhappy + if schemes { SCHEMES } else { 0.0 };
         self.restless = if want > 0.0 { self.restless + want * dt } else { (self.restless - 0.2 * dt).max(0.0) };
         if self.restless < 1.0 {
@@ -851,7 +1032,10 @@ fn quarrel(a: &Person, b: &Person) -> bool {
 
 /// A wish granted: trust won, fear lost; and she wants nothing more for so long (s).
 const GRANTED: (f32, f32) = (9.0, 12.0);
+const CALMED: (f32, f32) = (6.0, 20.0);
 const CONTENT: f32 = 50.0;
+/// She asked for something not to be done, and it was done: trust and fear.
+const BROKEN_WORD: (f32, f32) = (-2.0, 4.0);
 /// Homesickness a minute, for the most loyal.
 const HOMESICK: f32 = 0.15;
 /// What counts: so high over the ground (m), so fast (m/s; 300 km/h), falling so fast (m/s), so near the sea's level (m).
@@ -868,6 +1052,19 @@ const WILD: (f32, f32) = (350.0, 200.0);
 const MEADOWS: f32 = 150.0;
 const SKIMS: (f32, f32) = (9.0, 20.0);
 const GENTLE: (f32, f32) = (62.0, 12.0);
+/// Low over the land: this near (m), at least so fast (m/s). A walk and a run on the ground, at least so fast (m/s).
+const LOW: (f32, f32) = (14.0, 19.0);
+const STROLLS: f32 = 1.5;
+const GALLOPS: f32 = 8.0;
+/// Over her home: this near its middle, this high above the ground (m). The end of the land: this far from its middle; far
+/// from home (m). In the clouds: between these heights (m).
+const ABOVE: (f32, f32) = (160.0, 40.0);
+const EDGE: f32 = terrain::SIZE / 2.0 - 650.0;
+const FAR: f32 = 2000.0;
+const CLOUDS: (f32, f32) = (340.0, 700.0);
+/// Not high: no more than this above the ground (m). Not steeply: no faster down than this (m/s).
+const NOT_HIGH: f32 = 90.0;
+const NOT_STEEP: f32 = 14.0;
 
 /// Something she wishes for. The dragon grants it by doing it while she is with it.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -903,7 +1100,37 @@ pub enum Want {
     Walk,
     /// amends for having been carried off
     Flowers,
+    /// a roar up in the air; no beating of wings; to stay in one place in the air; low over the land
+    Roar,
+    Glide,
+    Hover,
+    Low,
+    /// set down where nobody lives; the dragon has eaten; a walk, and a run, on its back
+    Meadow,
+    Supper,
+    Stroll,
+    Gallop,
+    /// over her village without landing; the end of the land; into the clouds; far from her home; a roll in the air
+    Above,
+    Edge,
+    Cloud,
+    Far,
+    Roll,
+    /// what the dragon is not to do for a while: no fire, no roar, no dive, no eating, not high, not looking at her, no
+    /// harm to anybody
+    NoFire,
+    NoRoar,
+    NoDive,
+    NoMeat,
+    NoHeights,
+    NoStare,
+    NoHarm,
 }
+/// What one who is afraid wishes for: quiet things, and things not to be done.
+const CALMING: [Want; 7] = [Want::Quiet, Want::Gentle, Want::Stroll, Want::Glide, Want::Shore, Want::Meadow, Want::Supper];
+const REFRAIN: [Want; 7] = [Want::NoFire, Want::NoRoar, Want::NoDive, Want::NoMeat, Want::NoHeights, Want::NoStare, Want::NoHarm];
+/// What they ask of a cruel dragon.
+const AMENDS: [Want; 5] = [Want::Peace, Want::Save, Want::NoHarm, Want::NoFire, Want::Visit];
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum Place {
     Back,
@@ -937,6 +1164,27 @@ impl Want {
             Want::Peace => ("one enemy fewer", "make peace with a place that fears you: gifts, bows, pledges, help", "Is there nobody you could make friends with today?"),
             Want::Walk => ("to walk by the water, unheld", "land on the shore, set her down, and stay near", "Let me walk a little."),
             Want::Flowers => ("you to make amends", "pick flowers for her: land in the open, far (350 m) from any house", "Do something nice."),
+            // these she says in words of `talks::asks_for`
+            Want::Roar => ("to hear you roar up here", "roar in flight", ""),
+            Want::Glide => ("to float", "fly with her without beating your wings", ""),
+            Want::Hover => ("to stand still in the air", "hover with her in one place", ""),
+            Want::Low => ("to fly low over the land", "fly less than 14 m over land with her, 70 km/h or more", ""),
+            Want::Meadow => ("a place with nobody in it", "land with her in the open, far (350 m) from any house", ""),
+            Want::Supper => ("you to eat something", "catch a sheep and eat it while she is with you", ""),
+            Want::Stroll => ("a walk", "carry her on foot", ""),
+            Want::Gallop => ("a run", "run on foot with her: Shift", ""),
+            Want::Above => ("to see her home from above", "fly over it with her, 40 m up or more", ""),
+            Want::Edge => ("to see the end of the land", "fly with her to its edge, any side", ""),
+            Want::Cloud => ("to be inside a cloud", "fly with her between 340 and 700 m up", ""),
+            Want::Far => ("to be far away", "take her 2 km away from her village", ""),
+            Want::Roll => ("to be upside down", "roll in the air with her: tap A or D twice", ""),
+            Want::NoFire => ("no fire for a while", "do NOT breathe fire", ""),
+            Want::NoRoar => ("no roaring for a while", "do NOT roar, and do not growl", ""),
+            Want::NoDive => ("no dives for a while", "fly with her, and do NOT drop steeply", ""),
+            Want::NoMeat => ("you not to eat for a while", "do NOT eat anything", ""),
+            Want::NoHeights => ("not to fly high", "fly with her, and do NOT go more than 90 m above the ground", ""),
+            Want::NoStare => ("you not to look at her", "do NOT turn your head right round to her", ""),
+            Want::NoHarm => ("nobody to be hurt for a while", "do NOT harm any people or houses", ""),
         }
     }
     /// Not a longing for home for good, nor how she is carried or housed: those do not go away by a no.
@@ -950,16 +1198,34 @@ impl Want {
             Want::Gentle => Some(50.0),
             Want::Skim => Some(5.0),
             Want::Walk => Some(12.0),
+            Want::Glide => Some(6.0),
+            Want::Hover | Want::Low | Want::Gallop => Some(5.0),
+            Want::Stroll => Some(12.0),
+            Want::NoDive | Want::NoHeights => Some(45.0),
+            Want::NoFire | Want::NoRoar | Want::NoMeat | Want::NoStare => Some(60.0),
+            Want::NoHarm => Some(90.0),
             _ => None,
         }
     }
+    /// It asks the dragon not to do something.
+    fn refrains(self) -> bool {
+        REFRAIN.contains(&self)
+    }
+    /// It calms one who is afraid.
+    fn calming(self) -> bool {
+        self.refrains() || CALMING.contains(&self)
+    }
+    pub const ALL: [Want; 44] = {
+        use Want::*;
+        [GoHome, SeeHome, Back, Claw, Comfort, High, Fast, Dive, Gold, Fight, Fire, Visit, Shore, Lair, Quiet, Gentle, Skim, Peak, Chest, Letter, Save, Peace, Walk, Flowers, Roar, Glide, Hover, Low, Meadow, Supper, Stroll, Gallop, Above, Edge, Cloud, Far, Roll, NoFire, NoRoar, NoDive, NoMeat, NoHeights, NoStare, NoHarm]
+    };
     pub fn what(self) -> &'static str {
         self.info().0
     }
     /// For the screen: what the woman of `site` wants and how to grant it.
     fn told(self, site: usize, f: &Flight) -> String {
         let (what, how, _) = self.info();
-        let way = if matches!(self, Want::GoHome | Want::SeeHome | Want::Letter) {
+        let way = if matches!(self, Want::GoHome | Want::SeeHome | Want::Letter | Want::Above | Want::Far) {
             let to = sites()[site].centre;
             format!("\n{} is {:.1} km {}", name(site), to.distance(f.pos.xz()) / 1000.0, bearing(f, to))
         } else {
@@ -985,22 +1251,22 @@ pub fn reactions(kind: Kind) -> [(f32, f32); 3] {
         Kind::Cursed => [(5.0, -8.0), (-2.0, 10.0), (5.0, -8.0)],
     }
 }
-/// What women of this nature wish for, one after the other.
-fn dreams(kind: Kind) -> [Want; 3] {
+/// What women of this nature wish for when their story is told, one after the other.
+fn dreams(kind: Kind) -> &'static [Want] {
     use Want::*;
     match kind {
-        Kind::Frightened => [Shore, Visit, Lair],
-        Kind::Adventurous => [High, Fast, Shore],
-        Kind::Spoiled => [Gold, Lair, Visit],
-        Kind::Warrior => [Fight, Fast, Dive],
-        Kind::Sorceress => [Fire, High, Shore],
-        Kind::Cruel => [Fight, Fire, Gold],
-        Kind::Kindhearted => [Visit, High, Shore],
-        Kind::Merry => [Visit, Skim, Chest],
-        Kind::Gentle => [Shore, Gentle, Quiet],
-        Kind::Scholar => [Dive, High, Lair],
-        Kind::Deceptive => [Gold, Lair, Gold],
-        Kind::Cursed => [Shore, Visit, High],
+        Kind::Frightened => &[Shore, Visit, Lair, Hover, Cloud, Above, Glide, Roar, Meadow, Peak],
+        Kind::Adventurous => &[High, Fast, Shore, Roll, Edge, Low, Cloud, Gallop, Far, Chest, Skim],
+        Kind::Spoiled => &[Gold, Lair, Visit, Stroll, High, Above, Shore, Chest, Supper, Peak],
+        Kind::Warrior => &[Fight, Fast, Dive, Low, Roll, Roar, Save, Gallop, Peak, Above],
+        Kind::Sorceress => &[Fire, High, Shore, Cloud, Roar, Edge, Meadow, Glide, Peak, Quiet],
+        Kind::Cruel => &[Fight, Fire, Gold, Roar, Dive, High, Low, Chest, Supper, Edge],
+        Kind::Kindhearted => &[Visit, High, Shore, Peace, NoHarm, Save, Above, Supper, Letter, Low],
+        Kind::Merry => &[Visit, Skim, Chest, Roll, Roar, Gallop, Supper, Above, Low, Shore],
+        Kind::Gentle => &[Shore, Gentle, Quiet, Meadow, Glide, NoMeat, Stroll, NoRoar, Hover, Above],
+        Kind::Scholar => &[Dive, High, Lair, Hover, Cloud, Edge, Glide, Roar, Far, Peak],
+        Kind::Deceptive => &[Gold, Lair, Chest, NoStare, Visit, High, Far, Peak, Fast],
+        Kind::Cursed => &[Shore, Visit, High, Cloud, Meadow, Roar, Edge, NoFire, Stroll, Quiet],
     }
 }
 
@@ -1034,10 +1300,10 @@ pub struct Lands {
     seen: bool,
 }
 /// Wishes come up, are said, and are granted by what the dragon does.
-pub fn desires(wish: Res<Wish>, mut bonds: ResMut<Bonds>, lair: Res<Lair>, hoards: Res<Hoards>, mut speech: ResMut<Speech>, mut tally: ResMut<Tally>, mut was: Local<(u32, u32)>, mut lands: Local<Lands>, dragon: Query<&Flight, With<Dragon>>) {
+pub fn desires(wish: Res<Wish>, mut bonds: ResMut<Bonds>, lair: Res<Lair>, hoards: Res<Hoards>, mut speech: ResMut<Speech>, mut tally: ResMut<Tally>, mut was: Local<(u32, u32, u32)>, mut lands: Local<Lands>, dragon: Query<&Flight, With<Dragon>>) {
     let Ok(f) = dragon.single() else { return };
-    let (gold, slain) = (tally.gold > was.0, tally.griffons > was.1);
-    *was = (tally.gold, tally.griffons);
+    let (gold, slain, eaten) = (tally.gold > was.0, tally.griffons > was.1, tally.sheep_eaten > was.2);
+    *was = (tally.gold, tally.griffons, tally.sheep_eaten);
     if slain {
         bonds.dread(3.0);
     }
@@ -1057,6 +1323,11 @@ pub fn desires(wish: Res<Wish>, mut bonds: ResMut<Bonds>, lair: Res<Lair>, hoard
     let still = crate::bonds::still(f);
     let visiting = still && (0..sites().len()).any(|i| Some(i) != with && bonds.peaceful(i) && crate::bonds::at_home(f, i));
     let lairs = bonds.residents().collect::<Vec<_>>();
+    let c = wish.controls;
+    let (speed, up) = (f.velocity().length(), above_ground(f));
+    let afoot_speed = if f.mode == crate::flight::Mode::Ground { f.speed.abs() } else { 0.0 };
+    let harmed = bonds.since_harm < 1.0;
+    let stares = c.from_head && c.look.x.abs() > 1.9;
     for site in 0..sites().len() {
         // set down on the ground, not far from the dragon
         let afoot = bonds.near.contains(&(site, crate::talk::Where::Ground));
@@ -1078,12 +1349,37 @@ pub fn desires(wish: Res<Wish>, mut bonds: ResMut<Bonds>, lair: Res<Lair>, hoard
             Some(Want::Gentle) => carried.is_some() && f.flying() && quiet && f.velocity().length() < GENTLE.0 && f.velocity().y > -GENTLE.1,
             Some(Want::Skim) => carried.is_some() && f.flying() && over_water && low < SKIMS.0 && f.velocity().length() > SKIMS.1,
             Some(Want::Walk) => afoot && still && ashore,
+            Some(Want::Glide) => carried.is_some() && f.mode == crate::flight::Mode::Air && f.effort < 0.05 && speed > 15.0,
+            Some(Want::Hover) => carried.is_some() && f.mode == crate::flight::Mode::Hover && speed < 6.0,
+            Some(Want::Low) => carried.is_some() && f.flying() && !over_water && up < LOW.0 && speed > LOW.1,
+            Some(Want::Stroll) => carried.is_some() && afoot_speed > STROLLS,
+            Some(Want::Gallop) => carried.is_some() && afoot_speed > GALLOPS,
+            Some(Want::NoDive | Want::NoHeights) => carried.is_some() && f.flying(),
+            Some(w) if w.refrains() => beside,
             _ => false,
         };
+        // what she asked not to be done was done
+        let broken = match p.want {
+            Some(Want::NoFire) => c.fire,
+            Some(Want::NoRoar) => c.roar,
+            Some(Want::NoDive) => f.velocity().y < -NOT_STEEP,
+            Some(Want::NoMeat) => eaten,
+            Some(Want::NoHeights) => up > NOT_HIGH,
+            Some(Want::NoStare) => stares,
+            Some(Want::NoHarm) => harmed,
+            _ => false,
+        } && beside;
         // on the ground a gentle flight only rests
-        if going_on {
+        if broken {
+            // once, not for as long as it goes on
+            if p.so_far > 3.0 {
+                p.feel(BROKEN_WORD.0, BROKEN_WORD.1);
+                tally.tell(format!("{} had asked you not to do that\nit begins again", who(site).name));
+            }
+            p.so_far = 0.0;
+        } else if going_on {
             p.so_far += wish.dt;
-        } else if !(p.want == Some(Want::Gentle) && still) {
+        } else if !(p.want == Some(Want::Gentle) && still || p.want.is_some_and(|w| w.refrains() || matches!(w, Want::Stroll))) {
             p.so_far = 0.0;
         }
         if p.want == Some(Want::Flowers) && meadow && !std::mem::replace(&mut p.flowers, true) {
@@ -1096,6 +1392,7 @@ pub fn desires(wish: Res<Wish>, mut bonds: ResMut<Bonds>, lair: Res<Lair>, hoard
             Some(Want::Letter) => still && crate::bonds::at_home(f, site),
             Some(Want::Peace) => befriended,
             Some(Want::Comfort) => lair.comfort() >= p.needs(),
+            Some(Want::Supper) => eaten && beside,
             Some(Want::Back) => carried == Some(Place::Back),
             Some(Want::Claw) => carried == Some(Place::Claw),
             Some(w) if carried.is_some() => match w {
@@ -1112,6 +1409,14 @@ pub fn desires(wish: Res<Wish>, mut bonds: ResMut<Bonds>, lair: Res<Lair>, hoard
                 Want::Chest => dug,
                 Want::Save => rescued,
                 Want::Lair => still && in_lair,
+                Want::Roar => f.flying() && c.roar,
+                Want::Meadow => meadow,
+                Want::Supper => eaten,
+                Want::Above => f.flying() && up > ABOVE.1 && sites()[site].centre.distance(f.pos.xz()) < ABOVE.0,
+                Want::Edge => f.pos.x.abs().max(f.pos.z.abs()) > EDGE,
+                Want::Cloud => f.pos.y > CLOUDS.0 && f.pos.y < CLOUDS.1,
+                Want::Far => sites()[site].centre.distance(f.pos.xz()) > FAR,
+                Want::Roll => f.dodge != 0.0,
                 _ => false,
             },
             _ => false,
@@ -1408,6 +1713,11 @@ pub struct Speech {
     turn: usize,
 }
 impl Speech {
+    /// What she cries out as she runs, is caught, or sees knights come for her.
+    pub fn cry(&mut self, site: usize, cry: Cry, p: &Person) {
+        self.turn += 1;
+        self.put(site, talks::cry(p.kind, cry, self.turn));
+    }
     pub fn say(&mut self, site: usize, event: Event, p: &Person) {
         let mood = p.mood();
         let twice = |set: [&'static str; 2], turn: usize| set[turn % 2];
@@ -1427,7 +1737,11 @@ impl Speech {
         } else if event == Event::Free && p.taken {
             hearts::LET_GO
         } else if event == Event::Offered && mood < Mood::Friendly {
-            p.nature().offered
+            self.turn += 1;
+            if self.turn % 4 == 0 { p.nature().offered } else { talks::cry(p.kind, Cry::Offered, self.turn % 4) }
+        } else if event == Event::Aboard && mood < Mood::Comfortable {
+            self.turn += 1;
+            talks::cry(p.kind, Cry::Aboard, self.turn)
         } else if event == Event::Greeting && p.taken {
             hearts::TAKEN_GREETS[(p.way > 1) as usize]
         } else if event == Event::Greeting {
@@ -1580,7 +1894,11 @@ fn moods(wish: Res<Wish>, life: Res<Life>, mut bonds: ResMut<Bonds>, mut speech:
     let Ok(f) = dragon.single() else { return };
     let (dt, c) = (wish.dt, &wish.controls);
     speech.tick(dt);
+    let name = (bonds.dread, bonds.cruelty);
     for p in bonds.people.iter_mut().flatten() {
+        p.name = name;
+        p.grudge = (p.grudge - GRUDGE_FADES * dt / 60.0).max(0.0);
+        p.chatted = (p.chatted - dt).max(0.0);
         p.brooding = (p.brooding - dt).max(0.0);
         p.sated = (p.sated - dt).max(0.0);
         p.declined = (p.declined - dt).max(0.0);
@@ -1887,19 +2205,22 @@ impl Bonds {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::collections::HashSet;
 
     /// One who has known the dragon for long: her story is told, and nothing holds her trust back.
     fn woman(kind: Kind, quirk: Quirk) -> Person {
         Person { tale: 5, hearts: HEART_TALKS, met: true, ..stranger(kind, quirk) }
     }
     fn stranger(kind: Kind, quirk: Quirk) -> Person {
-        Person::new(kind, quirk, &mut 7)
+        Person { plot: [0; 4], seed: 0, ..Person::new(kind, quirk, &mut 7) }
     }
-    /// The best answer to what she asks now.
+    /// The best answer to what she asks now; in her story only.
     fn answers_well(p: &mut Person) -> bool {
-        let Some(h) = p.heart() else { return false };
+        p.deep().copied().is_some_and(|h| answers(p, &h))
+    }
+    fn answers(p: &mut Person, h: &Heart) -> bool {
         let best = (0..3).max_by(|a, b| h.replies[*a].trust.total_cmp(&h.replies[*b].trust)).unwrap();
-        p.replied(best).is_some()
+        p.replied(h, best).is_some()
     }
 
     /// All that she has on her mind for now, with time between.
@@ -1951,13 +2272,15 @@ mod tests {
                 // even if the dragon has saved her village before they met, twice
                 p.home_saved();
                 p.home_saved();
-                assert!(p.trust < 35.0 && !p.willing() && !p.friend(), "{:?} {:?}: {}", n.kind, o.quirk, p.trust);
+                assert!(p.trust < 35.0 && !p.friend(), "{:?} {:?}: {}", n.kind, o.quirk, p.trust);
+                // but she is the offering, and goes
+                assert!(p.goes() && p.steps_in() && p.willing() == (o.quirk != Quirk::Acrophobic), "{:?} {:?}", n.kind, o.quirk);
                 assert!(p.fear > 0.0 || o.quirk == Quirk::Worshipper || n.kind == Kind::Cruel, "{:?}", n.kind);
-                // what is right for her, and an answer to what she asks: then she steps into the claw (the easily won even onto the
-                // back), but nobody is a friend yet
+                // what is right for her, and an answer to what she asks: then she does not think of running, but nobody is a
+                // friend yet
                 p.met = true;
                 let mut gestures = 0;
-                while !p.steps_in() && gestures < 12 {
+                while p.skittish() && gestures < 12 {
                     let best = reactions(n.kind).into_iter().max_by(|a, b| (a.0 - a.1).total_cmp(&(b.0 - b.1))).unwrap();
                     p.feel(best.0 * 0.6f32.powi(gestures), best.1 * 0.6f32.powi(gestures));
                     answers_well(&mut p);
@@ -1970,12 +2293,141 @@ mod tests {
     }
 
     #[test]
+    fn only_a_bad_accident_keeps_her_from_going() {
+        for n in NATURES.iter().filter(|n| n.kind != Kind::Cruel) {
+            let mut p = Person { fear: 100.0, trust: 0.0, declined: 200.0, ..stranger(n.kind, Quirk::Sleepy) };
+            assert!(p.willing() && p.steps_in() && !p.closed() && p.holds_back(true).is_none(), "{:?}: scared to death, and she goes", n.kind);
+            assert_ne!(p.wish(Some(Place::Back), 0.0), Some(Want::GoHome));
+            // a roof or two is forgiven, half a village is not
+            p.harm(GRUDGE / 2.0, true);
+            assert!(p.goes());
+            p.harm(GRUDGE, true);
+            assert!(!p.goes() && !p.steps_in() && p.holds_back(false).unwrap().contains("harmed her village"), "{:?}", n.kind);
+            assert_eq!(p.wish(Some(Place::Back), 0.0), Some(Want::GoHome));
+            assert!(Person { trust: GOES, ..p.clone() }.goes(), "one who trusts the dragon that much forgives it");
+            p.home_saved();
+            assert!(p.goes());
+        }
+        let p = Person { trust: 51.0, fear: 0.0, ..stranger(Kind::Scholar, Quirk::Acrophobic) };
+        assert!(p.goes() && p.holds_back(true).unwrap().contains("heights") && p.holds_back(false).is_none());
+        assert!(Person { taken: true, ..p }.holds_back(true).unwrap().contains("amends"));
+    }
+
+    /// Seconds before the dragon until she runs, if she does within three minutes.
+    fn holds_out(mut p: Person) -> Option<u32> {
+        (0..180).find(|_| p.falters(1.0))
+    }
+    #[test]
+    fn who_is_too_afraid_runs_unless_she_is_calmed() {
+        let with = |k, fear| Person { fear, trust: 10.0, flighty: 0.0, ..stranger(k, Quirk::Sleepy) };
+        let (little, much) = (holds_out(with(Kind::Frightened, 55.0)).unwrap(), holds_out(with(Kind::Frightened, 90.0)).unwrap());
+        assert!(much < little && much >= 10, "there is time to calm her: {much} {little}");
+        assert!(holds_out(with(Kind::Warrior, 60.0)).is_none() && holds_out(with(Kind::Warrior, 95.0)).is_some());
+        assert!(holds_out(with(Kind::Frightened, 30.0)).is_none());
+        for p in [Person { stays: true, ..with(Kind::Frightened, 90.0) }, Person { cowed: true, ..with(Kind::Frightened, 90.0) }] {
+            assert!(holds_out(p).is_none());
+        }
+        // calmed, she gathers herself; caught once, she gives it up for a good while
+        let mut p = with(Kind::Frightened, 90.0);
+        (0..10).for_each(|_| assert!(!p.falters(1.0)));
+        assert!(p.trembles() > 0.5 && p.to_calm().unwrap().contains("about to run"));
+        p.fear = 20.0;
+        (0..60).for_each(|_| assert!(!p.falters(1.0)));
+        assert!(p.nerve == 0.0 && p.to_calm().is_none());
+        p.fear = 90.0;
+        p.resigned(true);
+        assert!(holds_out(Person { fear: 90.0, ..p.clone() }).is_none_or(|t| t as f32 > RESIGNED) && !p.taken && p.goes());
+        // asked aboard at the wrong moment
+        let mut p = with(Kind::Frightened, 90.0);
+        assert!(!p.balks() && !p.balks() && p.balks());
+    }
+
+    #[test]
+    fn she_wants_to_be_rescued_or_not() {
+        let with = |trust, fear| Person { trust, fear, ..stranger(Kind::Merry, Quirk::Sleepy) };
+        assert!(with(10.0, 60.0).wants_rescue() && !with(30.0, 10.0).wants_rescue() && !with(60.0, 20.0).wants_rescue());
+        assert!(Person { taken: true, ..with(8.0, 10.0) }.wants_rescue());
+        assert!(!Person { taken: true, way: 3, ..with(30.0, 10.0) }.wants_rescue(), "she wonders about it by now");
+        assert!(Person { taken: true, way: 3, ..with(30.0, 40.0) }.wants_rescue());
+        assert!(!Person { quirk: Quirk::Exiled, ..with(5.0, 90.0) }.wants_rescue(), "back to whom?");
+    }
+
+    #[test]
+    fn small_talk_follows_how_things_stand_and_does_not_repeat_itself() {
+        use crate::talks::chats;
+        let state = |p: &Person| p.heart().and_then(|h| h.chat).map(|n| chats()[n].state);
+        for k in talks::KINDS {
+            let told = |trust, fear, name| Person { trust, fear, name, ..woman(k, Quirk::Sleepy) };
+            let mut every = HashSet::new();
+            for (trust, fear, name) in [(5.0, 80.0, (0.0, 0.0)), (30.0, 10.0, (0.0, 0.0)), (50.0, 0.0, (0.0, 0.0)), (75.0, 0.0, (0.0, 0.0)), (95.0, 0.0, (0.0, 0.0)), (30.0, 10.0, (0.0, 60.0)), (75.0, 0.0, (0.0, 60.0)), (50.0, 0.0, (80.0, 0.0))] {
+                let mut p = told(trust, fear, name);
+                // twenty talks, and never the same one twice
+                for _ in 0..20 {
+                    p.chatted = 0.0;
+                    (p.trust, p.fear) = (trust, fear);
+                    let h = p.heart().unwrap();
+                    assert!(p.fits(state(&p).unwrap()) && every.insert((h.asks, trust as u32, fear as u32, name.1 as u32, name.0 as u32)), "{k:?}: {}", h.asks);
+                    assert!(answers(&mut p, &h) && p.heart().is_none(), "and a rest");
+                }
+            }
+            // a fright turns the talk at once
+            assert_eq!(state(&told(30.0, 80.0, (0.0, 0.0))), Some(State::Afraid));
+            assert!(state(&Person { taken: true, ..told(5.0, 10.0, (0.0, 0.0)) }) == Some(State::Captive));
+            assert!(told(50.0, 0.0, (0.0, 60.0)).fits(State::CruelFriend) == (k != Kind::Cruel));
+            // the right gesture calms one who is afraid
+            let mut p = told(5.0, 80.0, (0.0, 0.0));
+            let h = p.heart().unwrap();
+            assert!(answers(&mut p, &h) && p.fear < 70.0, "{k:?}");
+        }
+        // no two women of a game begin with the same talks
+        let mut first = HashSet::new();
+        for p in Person::roll(5) {
+            let mut p = Person { trust: 30.0, fear: 10.0, hearts: HEART_TALKS, ..p };
+            for _ in 0..8 {
+                p.chatted = 0.0;
+                let h = p.heart().unwrap();
+                assert!(first.insert(h.asks), "{}", h.asks);
+                (p.trust, p.fear) = (30.0, 10.0);
+                p.replied(&h, 0);
+                (p.trust, p.fear) = (30.0, 10.0);
+            }
+        }
+    }
+
+    #[test]
+    fn what_she_wants_depends_on_her_fear_and_on_the_dragons_name() {
+        for k in talks::KINDS {
+            let of = |fear: f32, name| (0..40).filter_map(|i| Person { fear, trust: 25.0, granted: i, name, ..stranger(k, Quirk::Sleepy) }.wish(Some(Place::Back), 1.0)).collect::<Vec<_>>();
+            let afraid = of(70.0, (0.0, 0.0));
+            assert!(afraid.len() == 40 && afraid.iter().all(|w| w.calming()), "{k:?}: {afraid:?}");
+            assert!(afraid.iter().filter(|w| w.refrains()).count() > 15 && afraid.iter().any(|w| !w.refrains()), "most of all to be let alone");
+            assert!(of(10.0, (0.0, 0.0)).iter().all(|w| *w == hearts::tale(k)[0].want), "else her story goes on");
+        }
+        let p = Person { fear: 0.0, trust: 30.0, name: (0.0, 60.0), ..stranger(Kind::Kindhearted, Quirk::Sleepy) };
+        assert!(AMENDS.contains(&p.wish(Some(Place::Back), 1.0).unwrap()), "she asks a cruel dragon for amends");
+        // calmed in the middle of it, she still wants what she asked for; terrified, no longer what frightens her
+        let p = Person { fear: 10.0, trust: 25.0, want: Some(Want::NoFire), ..stranger(Kind::Scholar, Quirk::Sleepy) };
+        assert_eq!(p.wish(Some(Place::Back), 1.0), Some(Want::NoFire));
+        assert_ne!(Person { fear: 80.0, want: Some(Want::Dive), ..p }.wish(Some(Place::Back), 1.0), Some(Want::Dive));
+        // every wish is said in three ways, and every game has other tasks
+        for w in Want::ALL {
+            assert!(!w.info().2.is_empty() || (0..3).all(|i| talks::asks_for(w, i).is_some()), "{w:?}");
+        }
+        let plots: HashSet<_> = (1..40).map(|s| Person::roll(s)[0].plot).collect();
+        assert!(plots.len() > 20, "{}", plots.len());
+        for (step, plot) in (0..4).flat_map(|s| (0..3).map(move |p| (s, p))) {
+            let p = Person { tale: step, plot: [plot; 4], ..stranger(Kind::Merry, Quirk::Sleepy) };
+            assert_eq!(p.task().unwrap().says == hearts::tale(Kind::Merry)[step].says, plot == 0);
+        }
+    }
+
+    #[test]
     fn kindness_alone_goes_only_so_far_and_her_whole_story_goes_all_the_way() {
         for n in &NATURES {
             let mut p = Person { met: true, fear: 0.0, ..stranger(n.kind, Quirk::Sleepy) };
             (0..600).for_each(|_| p.fly(false, 1.0));
             assert!(p.trust <= SMALL_THINGS && !p.friend(), "ten hours of flying: {}", p.trust);
-            let mut p = Person { met: true, fear: 0.0, trust: LEAVES, ..stranger(n.kind, Quirk::Sleepy) };
+            let mut p = Person { met: true, fear: 0.0, trust: 20.0, ..stranger(n.kind, Quirk::Sleepy) };
             let mut steps = Vec::new();
             for i in 0..5 {
                 assert!(!p.stays, "{:?}", n.kind);
@@ -1998,11 +2450,15 @@ mod tests {
     fn a_wrong_answer_closes_her_heart_for_a_while() {
         let mut p = Person { fear: 0.0, ..stranger(Kind::Scholar, Quirk::Sleepy) };
         let before = p.trust;
-        let bad = p.heart().unwrap().replies.iter().position(|r| r.trust < 0.0).unwrap();
-        p.replied(bad);
+        let h = p.heart().unwrap();
+        let bad = h.replies.iter().position(|r| r.trust < 0.0).unwrap();
+        p.replied(&h, bad);
         assert!(p.trust < before && p.hearts == 0 && p.heart().is_none());
         p.brooding = 0.0;
         assert!(answers_well(&mut p) && p.hearts == 1, "and she asks once more");
+        // meanwhile there is small talk
+        p.chatted = 0.0;
+        assert!(p.deep().is_none() && p.heart().unwrap().chat.is_some());
     }
 
     #[test]
@@ -2011,7 +2467,7 @@ mod tests {
             let mut p = stranger(n.kind, Quirk::Sleepy);
             p.feel(-15.0, 25.0);
             p.carried_off();
-            assert!(p.taken && p.trust < 10.0 && !p.steps_in() && p.heart().is_none());
+            assert!(p.taken && p.trust < 10.0 && !p.steps_in() && p.deep().is_none());
             // no gifts, no caresses and no time make up for it
             (0..100).for_each(|_| p.dwell(1.0, 1.0));
             assert!(p.trust <= 8.0 && !p.friend(), "{}", p.trust);
@@ -2076,8 +2532,9 @@ mod tests {
         assert!(told(&p).contains("(15 s more)"));
         p.grant(Want::Quiet);
         assert!(told(&p).contains("step 2 of 5") && told(&p).contains("on her mind"));
-        let bad = p.heart().unwrap().replies.iter().position(|r| r.trust < 0.0).unwrap();
-        p.replied(bad);
+        let h = p.heart().unwrap();
+        let bad = h.replies.iter().position(|r| r.trust < 0.0).unwrap();
+        p.replied(&h, bad);
         assert!(told(&p).contains("ask again in 240 s"));
         p.brooding = 0.0;
         assert!(answers_well(&mut p));
@@ -2130,28 +2587,7 @@ mod tests {
     }
 
     #[test]
-    fn from_35_trust_she_goes_along_and_else_one_reads_why_not() {
-        for n in &NATURES {
-            for o in &ODDITIES {
-                for fear in [0.0, 60.0, 100.0] {
-                    let p = Person { trust: GOES, fear, declined: 200.0, ..stranger(n.kind, o.quirk) };
-                    assert!(p.goes() && p.steps_in() && !p.closed() && p.holds_back(false).is_none(), "{:?} {:?} {fear}", n.kind, o.quirk);
-                    assert_ne!(p.wish(Some(Place::Claw), 0.0), Some(Want::GoHome));
-                    let shy = Person { trust: 25.0, ..p.clone() };
-                    assert!(!shy.goes() && shy.closed() && shy.holds_back(true).is_some());
-                    assert_eq!(shy.holds_back(false).is_none(), shy.steps_in());
-                }
-            }
-        }
-        let p = Person { trust: 51.0, fear: 0.0, ..stranger(Kind::Scholar, Quirk::Acrophobic) };
-        assert!(p.holds_back(true).unwrap().contains("heights"));
-        assert!(Person { taken: true, ..p }.holds_back(true).unwrap().contains("amends"));
-    }
-
-    #[test]
     fn they_differ_in_what_they_like() {
-        let at_32 = |k| Person { trust: 32.0, fear: 0.0, ..woman(k, Quirk::Sleepy) };
-        assert!(at_32(Kind::Adventurous).willing() && !at_32(Kind::Scholar).willing(), "she dares sooner");
         let minutes = |mut p: Person, claw: bool| {
             let before = p.trust;
             p.fear = 0.0;
@@ -2215,8 +2651,6 @@ mod tests {
     fn wishes_follow_from_who_she_is_and_how_she_is() {
         let calm = |k, q| Person { trust: 50.0, fear: 0.0, ..woman(k, q) };
         let (back, claw) = (Some(Place::Back), Some(Place::Claw));
-        assert_eq!(Person { fear: 80.0, trust: 30.0, ..calm(Kind::Warrior, Quirk::Sleepy) }.wish(back, 1.0), Some(Want::GoHome));
-        assert!(Person { fear: 80.0, trust: 30.0, ..calm(Kind::Warrior, Quirk::Exiled) }.wish(back, 1.0) != Some(Want::GoHome));
         assert_eq!(calm(Kind::Warrior, Quirk::Sleepy).wish(back, 1.0), Some(Want::Fight));
         assert_eq!(calm(Kind::Warrior, Quirk::Sleepy).wish(claw, 1.0), Some(Want::Back));
         assert_eq!(calm(Kind::Warrior, Quirk::Acrophobic).wish(back, 1.0), Some(Want::Claw));
@@ -2254,7 +2688,8 @@ mod tests {
         assert!(Person { trust: 80.0, fear: 60.0, ..trusting.clone() }.power(Power::Lore) > trusting.power(Power::Lore), "awe the most");
         p.fear = 30.0;
         p.judge(0.0, 0.0, 0.01);
-        assert!(!p.cowed && !p.willing());
+        assert!(!p.cowed && p.willing(), "she goes, but no longer serves");
+        assert_eq!(p.power(Power::Lore), 0.0);
     }
 
     #[test]

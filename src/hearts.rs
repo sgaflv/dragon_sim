@@ -8,6 +8,7 @@ use crate::riders::{Kind, Want};
 use crate::voices;
 
 /// Something she asks for, in her own words, and what she says when the dragon has done it.
+#[derive(Clone, Copy, Debug)]
 pub struct Task {
     pub want: Want,
     pub says: &'static str,
@@ -15,15 +16,19 @@ pub struct Task {
 }
 /// An answer of the dragon: the gesture, trust and fear, and what she says to it. An answer that costs trust closes her
 /// heart again: she asks once more another day.
+#[derive(Clone, Copy, Debug)]
 pub struct Reply {
     pub does: &'static str,
     pub trust: f32,
     pub fear: f32,
     pub says: &'static str,
 }
+#[derive(Clone, Copy, Debug)]
 pub struct Heart {
     pub asks: &'static str,
     pub replies: [Reply; 3],
+    /// which of the small talks it is (`talks`); none: one from the heart
+    pub chat: Option<usize>,
 }
 
 const fn t(want: Want, says: &'static str, thanks: &'static str) -> Task {
@@ -33,7 +38,7 @@ pub const fn r(does: &'static str, trust: f32, fear: f32, says: &'static str) ->
     Reply { does, trust, fear, says }
 }
 pub const fn h(asks: &'static str, replies: [Reply; 3]) -> Heart {
-    Heart { asks, replies }
+    Heart { asks, replies, chat: None }
 }
 
 // ------------------------------------------------------------------------------------------------ carried off

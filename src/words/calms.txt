@@ -1,0 +1,13 @@
+// What the player reads when she is afraid: what calms her, and what makes it worse, by nature.
+Frightened | nuzzle her, listen, lie still, fly slowly | growls, dives, jokes
+Adventurous | play with her, show her something, let her breathe between two flights | being fussed over
+Spoiled | listen to her, bring her something, bow to her | touching her, growls
+Warrior | stand tall, keep still, answer her honestly; a growl does no harm | being coddled
+Sorceress | listen, be still, let her look at you | kneeling before her
+Cruel | show your strength, wait, do not flinch | tenderness
+Kindhearted | nuzzle her, listen, harm nobody | growls, showing off, harm to others
+Merry | play along with her, nuzzle her, listen | long silence, growls
+Gentle | nuzzle her, keep still, lie down before her | roars, growls, haste
+Scholar | keep still, listen to her, let her look closely | sudden growls
+Deceptive | do not pretend, listen, keep your distance | tenderness, easy gifts
+Cursed | nuzzle her, listen, stay close | jokes, growls

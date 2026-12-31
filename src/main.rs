@@ -37,6 +37,7 @@ mod rival;
 mod roads;
 mod signs;
 mod talk;
+mod talks;
 mod terrain;
 mod textures;
 mod travellers;
@@ -151,14 +152,16 @@ fn main() -> AppExit {
 
 /// `None`: help was asked for.
 fn parse_args(mut args: impl Iterator<Item = String>) -> Result<Option<Options>, String> {
-    let mut o = Options { model: None, capture: None, from: 0, every: None, textures: TextureQuality::default(), clouds: look::Clouds::default(), fps: load::FPS, low: false, stills: None, only: String::new() };
+    let mut o = Options { model: None, capture: None, from: 0, every: None, textures: TextureQuality::default(), clouds: look::Clouds::Low, fps: load::FPS, low: true, stills: None, only: String::new() };
+    // the clouds follow the quality unless they are asked for by themselves
+    let mut clouds = None;
     while let Some(a) = args.next() {
         match a.as_str() {
             "--model" => o.model = Some(args.next().ok_or("--model needs a path relative to assets/")?),
             "--capture" => o.capture = Some(args.next().ok_or("--capture needs a directory")?.into()),
             "--from" => o.from = args.next().and_then(|n| n.parse().ok()).ok_or("--from needs a frame of the scripted run")?,
             "--textures" => o.textures = TextureQuality::parse(args.next()),
-            "--clouds" => o.clouds = look::Clouds::parse(args.next().as_deref()).ok_or("--clouds needs high, low or off")?,
+            "--clouds" => clouds = Some(look::Clouds::parse(args.next().as_deref()).ok_or("--clouds needs high, low or off")?),
             "--fps" => o.fps = args.next().and_then(|n| n.parse().ok()).ok_or("--fps needs a number (0: as many as the screen shows)")?,
             "--quality" => {
                 o.low = match args.next().as_deref() {
@@ -174,9 +177,7 @@ fn parse_args(mut args: impl Iterator<Item = String>) -> Result<Option<Options>,
             _ => return Err(format!("unknown option '{a}' (--help lists them)")),
         }
     }
-    if o.low && o.clouds == look::Clouds::High {
-        o.clouds = look::Clouds::Low;
-    }
+    o.clouds = clouds.unwrap_or(if o.low { look::Clouds::Low } else { look::Clouds::High });
     Ok(Some(o))
 }
 
@@ -382,8 +383,10 @@ mod tests {
         assert_eq!((o.model.as_deref(), o.textures), (Some("models/a/a.glb"), TextureQuality::Low));
         assert_eq!((o.capture, o.from), (Some(PathBuf::from("out")), 90));
         assert_eq!((parse("").unwrap().unwrap().fps, parse("--fps 0").unwrap().unwrap().fps), (60, 0));
-        let low = parse("--quality low").unwrap().unwrap();
-        assert!(low.low && low.clouds == look::Clouds::Low && parse("--quality").is_err());
+        let look = |line: &str| parse(line).unwrap().map(|o| (o.low, o.clouds)).unwrap();
+        assert_eq!((look(""), look("--quality low")), ((true, look::Clouds::Low), (true, look::Clouds::Low)));
+        assert_eq!((look("--quality high"), look("--clouds high")), ((false, look::Clouds::High), (true, look::Clouds::High)));
+        assert!(parse("--quality").is_err());
         assert_eq!(parse("--clouds off --quality low").unwrap().unwrap().clouds, look::Clouds::Off);
         assert!(parse("--flight old").is_err() && parse("--from x").is_err());
         assert!(parse("--help").unwrap().is_none());

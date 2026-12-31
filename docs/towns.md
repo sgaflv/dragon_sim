@@ -21,13 +21,13 @@
 - They run indoors from a hostile dragon nearer than 130 m and lower than 60 m, and wave at a friend. Fire and jaws do not touch them.
 - Shown and moved only within 350 m of the camera.
 
-## The princesses (`src/riders.rs`, `src/hearts.rs`, `src/voices.rs`, `src/bonds.rs`, `src/talk.rs`)
+## The princesses (`src/riders.rs`, `src/hearts.rs`, `src/voices.rs`, `src/talks.rs`, `src/bonds.rs`, `src/talk.rs`)
 The villages believe the old songs, that dragons want princesses. Six of them do not shoot, and offer one, a grown woman, once the dragon has done them good; what becomes of it is up to the player. The offer is told within 420 m. The six (Maren, Brenna, Elin, Sunniva, Aldith, Eleanor; models by `tools/blender/princess.py`) look the same in every game; who they are is rolled anew: a nature and a quirk, none twice (two of the kind-hearted, the merry and the gentle one are always among them; the cruel or the deceptive one, never both, only in one game of four), and traits (courage, loyalty, greed, wit, compassion, fear of heights, love of dragons, magic) that decide how quickly each trusts and is frightened. Eleanor is always the sorceress.
 
 | Nature | Trust / fear at first | What she does for you, from 40 trust | Wishes once her story is told |
 |---|---|---|---|
 | Frightened | 4 / 68 | a double ransom | shore, people, your lair |
-| Adventurous | 22 / 20 | shows the nearest hidden chest; climbs up from 30 trust (others from 35) | height, speed, shore |
+| Adventurous | 22 / 20 | shows the nearest hidden chest | height, speed, shore |
 | Spoiled | 8 / 30 | up to 60 % more tribute; dislikes the claw, demands furniture | gold, your lair, people |
 | Warrior | 6 / 25 | shoots arrows from your back within 90 m | a fight, speed, a dive |
 | Sorceress | 15 / 20 | up to 80 % stronger fire | your fire, height, shore |
@@ -42,10 +42,12 @@ The villages believe the old songs, that dragons want princesses. Six of them do
 Quirks (told when you listen): sleepy; fond of gold; afraid of heights (likes the claw, the back only from 70 trust; asked up there sooner, she takes the claw); worships dragons; an exile (never goes home); sings (heals you); builder (furnishes the lair); friend of beasts (griffons see you later); rebel (warns of hunters); and two secrets told from 60 trust: sent to hunt you (wards off blows then; if she runs away before, you are hurt 15 % more) and no princess at all (a tenth of the ransom).
 
 ### How trust grows
-- **Nobody trusts you at first.** She steps into the open claw from 20 trust and below 55 fear, and from 35 she comes along whenever asked, however afraid (on the back; in the claw if she fears heights or is above 65 fear). Only one carried off by force wants amends first. If she refuses, the answer in the talk says why (`Person::holds_back`). Before you meet she has only heard of you: saving her village adds a little, once, and never above 28.
+- **Nobody trusts you at first, but she goes with you.** She stands on the altar as a sacrifice: asked, she climbs up (or steps into the claw if she fears heights), scared to death or not, and does not climb down at the next halt. Only a bad accident stands between you: one carried off by force wants amends first, and one whose own village you harmed by 30 of its regard or more waits until that is forgotten (4 a minute), her home is saved, or she trusts you with 35. The answer in the talk says so (`Person::holds_back`). Before you meet she has only heard of you: saving her village adds a little, once, and never above 28.
+- **Too afraid, she may run** (`Person::falters`): from about 42 fear for the timid to 72 for the bravest, give or take 8, from the altar, off your back at a halt, or out of the lair. Her nerve lasts 40 s, 14 s if she is terrified; asking her aboard costs a third of it, calming her restores it, and it holds while she waits for your answer. Fire or a roar within 60 m frightens her. The talk shows how near she is to running, what calms a woman of her nature and what makes it worse (`words/calms.txt`). While she runs, **X or a bite snaps her up** and she comes with you in the claw: 2 trust and 5 fear, no abduction, for her village gave her to you. Let run, she stops when you are 35 m away and walks back by herself, less afraid; out of the lair she runs home. After any of this she keeps still for 2.5 minutes.
 - **Kindness alone goes only so far**: gestures, presents and calm flight win trust up to 35. Each of her five tasks lifts that by 10, each of her nine talks from the heart by 1.3 (`Person::bound`). Deeds themselves are not held back.
-- **Five tasks of her own** (`hearts::tale`), in order, with her own words before and after: the frightened one asks to fly slowly and in the end to help in a raid, the cruel one ends by forgiving those who cast her out. New kinds: sit still with her (20 s), a gentle flight (50 s), skim the water (5 s), land on a peak (260 m), find a chest, carry a letter to her village (she need not come), save a place with her there, make peace with a place that fears you. After them the shorter wishes of the table go round.
+- **Five tasks of her own**, in order, with her own words before and after: the frightened one asks to fly slowly and in the end to help in a raid, the cruel one ends by forgiving those who cast her out. For each of the first four steps there are three tasks for each nature (`hearts::tale`, `words/tasks.txt`), and every game picks one. After them ten wishes or so for each nature go round (`dreams`).
 - **Nine talks from the heart** (`hearts::heart`: three great ones, six smaller ones in `voices::small`), from 5, 14, 22, 30, 42, 50, 57, 64 and 76 trust: the answer "she has something on her mind" takes the place of listening. She asks, you answer with one of three gestures, and it does not say what each will do. A wrong one costs trust, and she asks again after 4 minutes.
+- **Small talk** (`src/talks.rs`, `src/words/`): 361 talks and more for each woman with those nine, 28 of them only for her nature. Which one comes up depends on her trust, her fear, whether she is a captive, and the dragon's name in the land (cruel from 25 cruelty, dreaded but just from 40 dread). The dragon must stand still; 25 s lie between two. Every answer has a tone (tender, proud, still, playful, humble, generous); each nature likes four and dislikes two. A liked one brings 3 trust and takes 6 fear (12 if she is afraid), a disliked one costs 2 trust and adds 4 fear. She has each talk once before any comes again, and no two women of a game begin with the same ones.
 - **How she speaks** follows her trust in five steps, from terrified to devoted, differently for each nature (`voices::voice`): three greetings and four thoughts for each step, and she tells all of them before she begins again.
 - **What she thinks** and does not say stands in the talk ("She thinks: ..."), with her trust and where the next step lies ("trust 24 (at ease from 40)"). When her trust passes a step (10, 40, 62, 85) she says so in words of her own, and so she does when it falls back (`Person::turned`).
 
@@ -68,21 +70,23 @@ Let go before that, she is free, and remembers it when you next stand before the
 
 ### What she wants
 - One wish at a time, in her own words, in the talk and at the top right with how to grant it. Granted: +9 trust, -12 fear, and 50 s later the next. Those that take a while show the seconds left.
-- Afraid or without trust she wants to go home for good. The loyal grow homesick (after about 7 minutes): landing at her village with her is enough, she comes along again.
+- **Afraid (from 45 fear) she wants to be calmed first**, and her story waits: most often the dragon is NOT to do something for a while (no fire, no roar, no dive, no meal, not high, not look round at her, no harm to anybody), else something quiet (sit still, float, a walk, a meadow). That brings 6 trust and takes 20 fear. If you do what she asked you not to, it begins again and costs a little. Terrified (65) she drops a wish that frightens her.
+- With 25 cruelty or more, women with a heart ask for amends every other time: peace, a rescue, nobody hurt.
+- Only one with a grudge wants to go home for good. The loyal grow homesick (after about 7 minutes): landing at her village with her is enough, she comes along again.
 - Her home is marked on the screen from any distance while you carry her, and the wish tells how far and which way.
 
 ### Carrying her, one at a time
 | | On the back | In the claw |
 |---|---|---|
-| Needs | 35 trust and less than 65 fear | 35 trust; or 20 and less than 55 fear; or force |
+| Needs | nothing but a clear conscience (above); 70 trust if she fears heights | the same; or force |
 | Hits on the dragon | cost trust and frighten | do not reach her |
-| She | sits side-saddle, looks about | sits at ease as a friend; struggles the more she fears |
+| She | sits side-saddle, looks about | sits at ease as a friend; trembles if she came along afraid; a captive struggles the more she fears |
 
 - Going along does not make a friend. Her village is bound to the dragon when she is with it and trusts it (40): no shots, waving, quick healing within 130 m, tribute. A friend may be seized as well; a stranger is carried off (above): 15 trust, 25 fear and 45 regard.
-- Nudged back at the altar she is turned down: no trust, 10 less fear, and she cannot be asked again for 5 minutes (she can still be seized; from 35 trust she comes all the same). The reward for letting one go counts once for each woman.
+- Nudged back at the altar she is turned down: no trust, 10 less fear; asked after all she still comes. The reward for letting one go counts once for each woman.
 - **X** in flight catches one in passing (the claw stays ready 1.5 s). She is never let go in the air.
 - **Bringing her home**: land within 130 m of her village's middle, T, "let her go home": +15 trust, -30 fear, the first time +15 regard. Or demand a ransom: 300 gold and 4 for each point of regard; bond and trust are gone, the lair's court loses 12 trust.
-- Set down elsewhere and left 220 m behind she walks home (-5 trust). Below 20 trust or from 90 fear a rider climbs down when you next stand still. From 85 trust she stays by choice.
+- Set down elsewhere and left 220 m behind she walks home (-5 trust). A rider with a grudge climbs down when you next stand still. From 85 trust she stays by choice.
 
 ### Trust and fear, 0 to 100 each
 - Calm flight, a minute: +2 trust carried as she likes, +0.5 otherwise; a stranger in the claw loses 0.5. Fear fades by 5; on the back not for one who fears heights.
@@ -95,7 +99,7 @@ Let go before that, she is free, and remembers it when you next stand before the
 - Dread draws the cruel one, the sorceress, the greedy, the rebel, the worshipper and the dragon-blooded, and the adventurous one while cruelty is below 40. Cruelty repels all others by their compassion.
 - **Everyone can be happy**: a dragon that is dreaded but just loses nobody. The cruel one's wish is granted by a slain griffon too, and three feasts end the quarrels in the lair for good.
 - From 50 dread, places that fear the dragon pay when it roars near them.
-- **Captives**: after 4 minutes with an unwilling woman in the lair, 4 knights of her village march on it. If they reach the cave while the dragon is more than 70 m away, she is free. If she has become a friend she sends them home.
+- **Captives**: after 4 minutes with an unwilling woman in the lair, 4 knights of her village march on it. If they reach the cave while the dragon is more than 70 m away, she is free. At 45 m she calls to them, if she hopes for them. They also come once, after 7 minutes, for one who lives there willingly, if her village regards you with less than 40 or your cruelty is 25 or more. **What becomes of it is hers to say** (`Person::wants_rescue`): one who fears you more than she trusts you goes with them; a captive who has begun to wonder about you may not; a friend goes out to them and sends them home, which wins 10 regard. Beating them costs her trust: 6 and 12 fear if she had hoped, up to 8 if she only pitied them.
 
 ### Bargaining for her (`Deal` in `src/talk.rs`)
 The village begins at 60 % of a fair price. Each "more!" adds a quarter, until it has no more: then it breaks off, calls to arms (25 regard) and does not talk about her for 5 minutes. The most it has grows with the dragon's dread; the elder's looks are a hint. Instead of gold: peace with a place that fears the dragon, or the way to a chest; these cost her 10 trust instead of nearly all.

@@ -52,6 +52,8 @@ pub enum Act {
     Shoulder,
     Palm,
     Seize,
+    /// one who runs, caught with the claw or the jaws
+    Snap,
     ToClaw,
     SetDown,
     /// set her down in the lair, to live there
@@ -95,7 +97,7 @@ pub enum Act {
 impl Act {
     /// It takes her somewhere: `bonds` does it.
     fn carries(self) -> bool {
-        matches!(self, Act::Shoulder | Act::Palm | Act::Seize | Act::ToClaw | Act::SetDown | Act::Settle | Act::Free | Act::Take(_) | Act::Truce | Act::Tell)
+        matches!(self, Act::Shoulder | Act::Palm | Act::Seize | Act::Snap | Act::ToClaw | Act::SetDown | Act::Settle | Act::Free | Act::Take(_) | Act::Truce | Act::Tell)
     }
 }
 /// What the answers depend on.
@@ -275,7 +277,7 @@ fn entry(bonds: &Bonds, n: usize, extra: Option<Extra>, bands: &Travellers) -> S
     match bonds.near.get(n) {
         Some((i, _)) => {
             let p = bonds.her(*i);
-            let asks = if p.heart().is_some() { "has something on her mind, " } else { "" };
+            let asks = if p.deep().is_some() { "has something on her mind, " } else { "" };
             format!("{} ({}) {asks}{}", who(*i).name, p.stands(), p.want.map(|w| format!("wants {}", w.what())).unwrap_or("wants nothing now".into()))
         }
         None => match extra {
@@ -296,6 +298,7 @@ fn label(a: Act, s: &Scene, p: Option<&Person>, lair: &Lair) -> String {
         Act::Seize if p.is_some_and(|p| p.friend()) => "Seize her in your claw (she will not mind)".into(),
         Act::Seize if s.place == Some(Where::Altar) => "Take her anyway (both she and her village will hate you)".into(),
         Act::Seize => "Seize her in your claw (trust falls, fear grows)".into(),
+        Act::Snap => "Snap her up".into(),
         Act::ToClaw => "Take her into your claw, where she is safe".into(),
         Act::SetDown => "Set her down gently".into(),
         Act::Settle => "Set her down: here she shall live".into(),
@@ -350,7 +353,7 @@ pub struct Talk {
     harsh: bool,
     deal: Option<Deal>,
     /// what she has asked, while the dragon has not answered
-    heart: Option<&'static Heart>,
+    heart: Option<Heart>,
     /// what the last gesture did: trust and fear
     felt: Option<(f32, f32)>,
     shown: Vec<Act>,
@@ -359,6 +362,13 @@ pub struct Talk {
     dice: u32,
     /// whom it has already opened for
     greeted: Option<usize>,
+}
+
+impl Talk {
+    /// She has asked something, and waits for the answer.
+    pub fn hears(&self, site: usize) -> bool {
+        self.open && self.site == Some(site) && self.heart.is_some()
+    }
 }
 
 #[derive(Component)]
@@ -388,6 +398,10 @@ pub fn setup(mut commands: Commands) {
     });
 }
 
+/// What she would ask now. Small talk is for the ground: up in the air the dragon has no claw free for it.
+fn on_her_mind(p: &Person, still: bool) -> Option<Heart> {
+    if still { p.heart() } else { p.deep().copied() }
+}
 /// What is near to talk to, and how things stand.
 fn scene(f: &Flight, bonds: &Bonds, tally: &Tally, lair: &Lair, talk: &Talk, bands: &Travellers) -> (Option<usize>, Scene) {
     let still = crate::bonds::still(f);
@@ -411,7 +425,7 @@ fn scene(f: &Flight, bonds: &Bonds, tally: &Tally, lair: &Lair, talk: &Talk, ban
         wishes: her.is_some_and(|p| p.clone().refuse()),
         friend: her.is_some_and(|p| p.friend() || p.cowed),
         unwilling: her.is_some_and(|p| !p.steps_in()),
-        asks: her.is_some_and(|p| p.heart().is_some()),
+        asks: her.is_some_and(|p| on_her_mind(p, still).is_some()),
         at_war: site.is_some_and(|s| !bonds.peaceful(s)),
         court: bonds.residents().next().is_some(),
         gold: tally.gold, price: lair.price().filter(|p| *p <= tally.gold), others: n > 1, extra })
@@ -635,17 +649,17 @@ fn answer(act: Act, talk: &mut Talk, bonds: &mut Bonds, (lair, hoards, raids, ba
             let Some(i) = talk.site else { return };
             match act {
                 Act::Heart => {
-                    talk.heart = bonds.her(i).heart();
+                    talk.heart = on_her_mind(bonds.her(i), crate::bonds::still(f));
                     return;
                 }
                 Act::Reply(n) => {
-                    talk.heart = None;
+                    let Some(asked) = talk.heart.take() else { return };
                     let p = bonds.her_mut(i);
                     let before = (p.trust, p.fear);
-                    if let Some(words) = p.replied(n) {
+                    if let Some(words) = p.replied(&asked, n) {
                         talk.felt = Some((p.trust - before.0, p.fear - before.1));
-                        speech.put(i, words);
-                        if p.trust < before.0 {
+                        speech.put(i, &words);
+                        if p.trust < before.0 && asked.chat.is_none() {
                             tally.tell(format!("{} turns away\nGive her time, she will ask again", who(i).name));
                         }
                     }
@@ -761,6 +775,7 @@ pub fn show(
                 let known = if p.knows > 0.12 { format!("\n{}", p.traits_told()) } else { String::new() };
                 let laden = if s.laden { format!("\nYou carry {} already, and only one at a time", bonds.with().map(|w| who(w).name).unwrap_or_default()) } else { String::new() };
                 let wants = p.wants_told(i, f).map(|w| format!("\n{w}")).unwrap_or_default();
+                let wants = format!("{}{wants}", p.to_calm().map(|w| format!("\n{w}")).unwrap_or_default());
                 let felt = talk.felt.map(|(t, f)| format!("   ({})", felt(t, f))).unwrap_or_default();
                 if let Some(d) = &talk.deal {
                     format!("Bargaining for {}\n{} offers {:.0} gold\n{}", who(i).name, name(i), d.offer, d.looks())

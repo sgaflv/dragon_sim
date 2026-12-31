@@ -23,8 +23,9 @@ use crate::mobs::{Defender, spawn as spawn_mobs};
 use crate::people::{Figure, Job, Pose, Wardrobe, pose, stand};
 use crate::ragdoll::bones_under;
 use crate::lair;
-use crate::riders::{Event, GOES, Kind, LEAVES, Person, Quirk, Speech, WAITS_TO_SEE, who};
+use crate::riders::{Event, Kind, Person, Quirk, Speech, WAITS_TO_SEE, who};
 use crate::talk::{self, Act, Talk, Where};
+use crate::talks::Cry;
 use crate::terrain;
 use crate::villages::{ALTAR, Building, Plan, Tower, layout, name, offers, sites};
 
@@ -54,6 +55,18 @@ const SEEN: f32 = 400.0;
 const CLAW_REACH: f32 = 9.0;
 const GRAB_TIME: f32 = 1.5;
 const SCOOP: f32 = 0.8;
+/// One who is too afraid runs: so fast (m/s), for so long (s) at least and at most, and until the dragon is this far (m);
+/// then she thinks better of it, with so much less fear. Her nerve only fails her with the dragon this near (m). While she
+/// runs, X or a bite snaps her up from this far (m).
+const RUNS: f32 = 5.0;
+const RUNS_FOR: (f32, f32) = (12.0, 25.0);
+const RUNS_CLEAR: f32 = 35.0;
+const THINKS_AGAIN: f32 = 12.0;
+const NEAR_HER: f32 = 24.0;
+const SNAP_REACH: f32 = 11.0;
+/// Fire or a roar this near (m) frightens her so much, and again after so long (s).
+const STARTLES: f32 = 60.0;
+const STARTLED: (f32, f32) = (8.0, 6.0);
 /// Taken against her will: the trust it costs and the fear it brings, and the regard of her village if she is taken from there.
 const SEIZED: (f32, f32) = (15.0, 25.0);
 const SEIZED_COSTS: f32 = 45.0;
@@ -370,14 +383,30 @@ struct Chosen {
     /// on her way home for so long (s), and whether she ran away
     trek: f32,
     fled: bool,
+    /// seconds she has been running from the dragon, and until a roar startles her again
+    ran: f32,
+    startled: f32,
 }
 impl Chosen {
     fn new(site: usize) -> Self {
-        Chosen { site, doing: Doing::Waiting, clock: site as f32, gait: 0.0, willing: false, trek: 0.0, fled: false }
+        Chosen { site, doing: Doing::Waiting, clock: site as f32, gait: 0.0, willing: false, trek: 0.0, fled: false, ran: 0.0, startled: 0.0 }
     }
     /// She stands somewhere where the dragon can take her up.
     fn loose(&self) -> bool {
-        matches!(self.doing, Doing::Waiting | Doing::Standing(..) | Doing::Homeward(_) | Doing::Living(_))
+        self.bolting() || matches!(self.doing, Doing::Waiting | Doing::Standing(..) | Doing::Homeward(_) | Doing::Living(_))
+    }
+    fn bolting(&self) -> bool {
+        matches!(self.doing, Doing::Bolting(_))
+    }
+    /// Her nerve breaks: she runs from here.
+    fn bolt(&mut self, at: Vec3, bonds: &mut Bonds, speech: &mut Speech, tally: &mut Tally) {
+        let p = bonds.her_mut(self.site);
+        // out of the lair she runs for good
+        self.fled = std::mem::take(&mut p.at_lair);
+        p.met = true;
+        speech.cry(self.site, Cry::Bolts, p);
+        (self.ran, self.trek, self.doing) = (0.0, 0.0, Doing::Bolting(at));
+        tally.tell(format!("{} runs away from you!\nsnap her up with X or a bite, or let her run", who(self.site).name));
     }
 }
 #[derive(Clone, Copy, PartialEq, Debug)]
@@ -405,6 +434,8 @@ enum Doing {
     Lowered(f32, Vec3, Vec3, Then),
     /// left standing, looking this way
     Standing(Vec3, f32),
+    /// running away from the dragon
+    Bolting(Vec3),
     /// walking back to her altar
     Homeward(Vec3),
     /// at home in the lair
@@ -505,13 +536,14 @@ fn wishes(wish: Res<Wish>, life: Res<Life>, mut bonds: ResMut<Bonds>, mut talk: 
     }
     let busy = women.iter().any(|(c, _)| matches!(c.doing, Doing::Walking(..) | Doing::Moving(..) | Doing::Lowered(..)));
     let into = |p: Vec3| f.rotation().inverse() * (p - f.pos);
-    // X in flight: the claw is ready for a moment
-    *grab = if c.claw && f.flying() && bonds.with().is_none() { GRAB_TIME } else { *grab - wish.dt };
+    // X in flight: the claw is ready for a moment; one who runs is snapped up on the ground too, and with the jaws
+    let runs = women.iter().any(|(w, t)| w.bolting() && t.translation.distance(f.pos) < 3.0 * SNAP_REACH);
+    *grab = if (c.claw && (f.flying() || runs) || c.bite && runs) && bonds.with().is_none() { GRAB_TIME } else { *grab - wish.dt };
     let hand = f.pos + f.rotation() * IN_CLAW;
-    let caught = women.iter().filter(|(w, _)| w.loose()).map(|(w, t)| (w.site, t.translation.distance(hand))).filter(|x| x.1 < CLAW_REACH).min_by(|a, b| a.1.total_cmp(&b.1));
-    if let Some((site, _)) = caught.filter(|_| *grab > 0.0 && !busy) {
+    let caught = women.iter().filter(|(w, _)| w.bolting() || w.loose() && f.flying()).map(|(w, t)| (w.site, t.translation.distance(hand), w.bolting())).filter(|x| x.1 < if x.2 { SNAP_REACH } else { CLAW_REACH }).min_by(|a, b| a.1.total_cmp(&b.1));
+    if let Some((site, _, runs)) = caught.filter(|_| *grab > 0.0 && !busy) {
         *grab = 0.0;
-        talk.acts.push((Act::Seize, site));
+        talk.acts.push((if runs { Act::Snap } else { Act::Seize }, site));
     }
     for (act, site) in std::mem::take(&mut talk.acts) {
         if busy {
@@ -520,7 +552,7 @@ fn wishes(wish: Res<Wish>, life: Res<Life>, mut bonds: ResMut<Bonds>, mut talk: 
         let Some((mut w, t)) = women.iter_mut().find(|(w, _)| w.site == site) else { continue };
         let aboard = matches!(w.doing, Doing::Riding | Doing::InClaw);
         // one at a time
-        if !aboard && bonds.with().is_some() && matches!(act, Act::Shoulder | Act::Palm | Act::Seize) {
+        if !aboard && bonds.with().is_some() && matches!(act, Act::Shoulder | Act::Palm | Act::Seize | Act::Snap) {
             continue;
         }
         let from = f.pos + f.rotation() * if w.doing == Doing::Riding { SEAT } else { IN_CLAW };
@@ -535,7 +567,22 @@ fn wishes(wish: Res<Wish>, life: Res<Life>, mut bonds: ResMut<Bonds>, mut talk: 
         {
             tally.tell(format!("{} does not come\n{why}", who(site).name));
         }
+        // asked aboard, it is too much for her
+        if !aboard && matches!(act, Act::Shoulder | Act::Palm) && bonds.her(site).steps_in() && bonds.her_mut(site).balks() {
+            w.bolt(t.translation, &mut bonds, &mut speech, &mut tally);
+            break;
+        }
         match act {
+            Act::Snap if !w.bolting() => {}
+            Act::Snap => {
+                // her village has given her to the dragon, and she knows it: this is no abduction
+                let p = bonds.her_mut(site);
+                p.resigned(true);
+                speech.cry(site, Cry::Caught, p);
+                (w.willing, w.fled, w.doing) = (!p.taken, false, Doing::Moving(0.0, into(t.translation), Place::Claw));
+                tally.tell(format!("You snap {} up as she runs\nshe comes with you now: be gentle with her for a while", who(site).name));
+                bonds.claw = Some(site);
+            }
             Act::Shoulder | Act::Palm if w.doing == Doing::Waiting && bonds.her(site).closed() => {}
             Act::Shoulder if !bonds.her(site).willing() => speech.say(site, Event::NotReady, bonds.her(site)),
             Act::Shoulder => {
@@ -692,13 +739,19 @@ fn in_claw(fear: f32, t: f32) -> Pose {
         // leaning back a little, one hand on the claw, looking ahead past its thumb
         return Pose { lean: -0.10, turn: 0.45 + 0.25 * (t * 0.5).sin(), arms: [Vec2::new(0.35, 0.10), Vec2::new(-0.25, 0.35)], ..default() };
     }
+    if fear < GIVEN_UP {
+        // she has given herself up to it: stiff and trembling, both hands on the claw
+        let shiver = |rate: f32| (t * rate).sin() * fear * 0.12;
+        return Pose { lean: 0.12 + shiver(23.0), nod: 0.18, turn: 0.15 * (t * 0.7).sin(), arms: [Vec2::new(0.45 + shiver(27.0), 0.05), Vec2::new(0.45 + shiver(25.0), 0.05)], ..default() };
+    }
     let k = 0.45 + 0.55 * fear;
     let beat = |rate: f32, shift: f32| (t * rate + shift).sin() * k;
     Pose { lean: 0.10 + 0.22 * beat(5.3, 0.0), nod: 0.15 + 0.2 * beat(3.1, 1.0), turn: 0.7 * beat(4.1, 2.0), arms: [Vec2::new(1.4 + 0.9 * beat(9.0, 0.0), 0.35), Vec2::new(1.4 + 0.9 * beat(9.0, 3.1), 0.35)], ..default() }
 }
-/// How much she struggles.
+/// How much she struggles: less than this is only trembling.
+const GIVEN_UP: f32 = 0.36;
 fn struggle(p: &Person) -> f32 {
-    if p.friend() { 0.0 } else { (0.3 + p.fear / 100.0 - p.trust / 200.0).clamp(0.05, 1.0) }
+    if p.friend() { 0.0 } else if p.goes() { (0.05 + 0.3 * p.fear / 100.0).min(GIVEN_UP - 0.01) } else { (0.3 + p.fear / 100.0 - p.trust / 200.0).clamp(0.05, 1.0) }
 }
 
 #[allow(clippy::type_complexity, clippy::too_many_arguments)]
@@ -761,13 +814,34 @@ fn chosen(
         }
         if let Doing::Riding = c.doing {
             let p = bonds.her(site);
-            if (p.trust < LEAVES || p.fear >= 90.0 && p.trust < GOES) && !p.stays && !p.cowed && still(f) {
+            if p.grieved() && !p.cowed && still(f) {
                 // she has had enough of the dragon: down she climbs as soon as it stands
                 bonds.back = None;
                 let down = stirrup(f, Place::Back);
                 c.trek = 0.0;
                 c.doing = Doing::Lowered(0.0, f.pos + f.rotation() * SEAT, Vec3::new(down.x, footing(site, down), down.y), Then::Home);
                 speech.say(site, Event::Leaves, bonds.her(site));
+            }
+        }
+        // too afraid, with the dragon so near: she runs, from the altar, out of the lair, off its back
+        let here = match c.doing {
+            Doing::Waiting | Doing::Standing(..) | Doing::Living(_) if bonds.with().is_none() => Some(t.translation),
+            Doing::Riding => { let down = stirrup(f, Place::Back); Some(Vec3::new(down.x, footing(site, down), down.y)) }
+            _ => None,
+        };
+        c.startled -= dt;
+        if let Some(at) = here.filter(|at| at.distance(f.pos) < STARTLES && !life.dead()) {
+            if (wish.controls.roar || wish.controls.fire) && c.startled <= 0.0 && c.doing != Doing::Riding && !bonds.her(site).friend() {
+                c.startled = STARTLED.1;
+                bonds.her_mut(site).feel(0.0, STARTLED.0);
+            }
+            // not while she waits for an answer
+            if still(f) && at.xz().distance(f.pos.xz()) < NEAR_HER && !talk.hears(site) && bonds.her_mut(site).falters(dt) {
+                if c.doing == Doing::Riding {
+                    commands.entity(e).remove::<ChildOf>();
+                    bonds.back = None;
+                }
+                c.bolt(at, &mut bonds, &mut speech, &mut tally);
             }
         }
         if fled.contains(&site)
@@ -834,6 +908,27 @@ fn chosen(
                 }
                 *t = stand(at, if spoken_to { facing(at) } else { yaw }, &p);
             }
+            Doing::Bolting(at) => {
+                c.ran += dt;
+                // away from the dragon, but not into the sea
+                let away = (at - f.pos).xz().normalize_or(Vec2::Y);
+                let dry = |way: Vec2| { let p = at.xz() + way * 6.0; terrain::floor(p.x, p.y) > terrain::SEA + 0.3 };
+                let way = [0.0, 0.7, -0.7, 1.4, -1.4, 2.1, -2.1].into_iter().map(|a| Vec2::from_angle(a).rotate(away)).find(|w| dry(*w)).unwrap_or(away);
+                let next = at.xz() + way * RUNS * dt;
+                let next = Vec3::new(next.x, footing(site, next), next.y);
+                c.gait += RUNS * dt / 1.5 * 2.0 * PI;
+                p = pose(Job::Run, c.clock, c.gait, 1.0);
+                *t = stand(next, way.x.atan2(way.y), &p);
+                let clear = next.distance(f.pos) > RUNS_CLEAR;
+                c.doing = Doing::Bolting(next);
+                if clear && c.ran > RUNS_FOR.0 || c.ran > RUNS_FOR.1 {
+                    let p = bonds.her_mut(site);
+                    p.resigned(false);
+                    p.feel(0.0, -THINKS_AGAIN);
+                    tally.tell(if c.fled { format!("{} has got away, and makes for home", who(site).name) } else { format!("You let {} run\nshe stops, and walks back by herself", who(site).name) });
+                    c.doing = Doing::Homeward(next);
+                }
+            }
             Doing::Homeward(at) if spoken_to => *t = stand(at, facing(at), &p),
             Doing::Walking(at, _) | Doing::Homeward(at) => {
                 let place = if let Doing::Walking(_, place) = c.doing { Some(place) } else { None };
@@ -866,6 +961,8 @@ fn chosen(
                     }
                     Some(place) if way.length() < 0.3 => {
                         bonds.her_mut(site).at_lair = false;
+                        // her mind is made up: she does not think of running for a good while
+                        bonds.her_mut(site).resigned(false);
                         if place == Place::Claw { bonds.claw = Some(site) } else { bonds.back = Some(site) }
                         Doing::Moving(0.0, f.rotation().inverse() * (next - f.pos), place)
                     }
@@ -1139,6 +1236,7 @@ mod tests {
         let mut b = Bonds::default();
         let p = b.her_mut(site);
         (p.kind, p.quirk, p.trust, p.fear) = (Kind::Scholar, Quirk::Sleepy, trust, 0.0);
+        p.plain();
         w.insert_resource(b);
         w.init_resource::<Tally>();
         w.init_resource::<Life>();
@@ -1189,17 +1287,74 @@ mod tests {
         assert_eq!(doing(&w, e), Doing::Riding);
         let b = w.resource::<Bonds>();
         assert!(b.stance(site) == Stance::Bonded && b.back == Some(site) && b.claw.is_none() && b.her(site).trust == 60.0, "asking costs nothing");
-        let (mut w, e, site) = at_the_altar(30.0);
-        act(&mut w, Act::Shoulder, 2.0);
-        assert_eq!(doing(&w, e), Doing::Waiting, "she does not dare");
-        act(&mut w, Act::Palm, 12.0);
-        assert_eq!((doing(&w, e), w.resource::<Bonds>().stance(site)), (Doing::InClaw, Stance::Offering), "she goes, but nobody is a friend yet");
-        w.resource_mut::<Bonds>().her_mut(site).trust = 45.0;
+        // one who hardly knows it goes too: she is the offering
+        let (mut w, e, site) = at_the_altar(3.0);
+        w.resource_mut::<Bonds>().her_mut(site).fear = 60.0;
+        act(&mut w, Act::Shoulder, 12.0);
+        assert_eq!((doing(&w, e), w.resource::<Bonds>().stance(site)), (Doing::Riding, Stance::Offering), "she goes, but nobody is a friend yet");
+        wait(&mut w, 20.0);
+        assert_eq!(doing(&w, e), Doing::Riding, "and she does not climb down at the first halt");
+        (w.resource_mut::<Bonds>().her_mut(site).trust, w.resource_mut::<Bonds>().her_mut(site).fear) = (45.0, 20.0);
         wait(&mut w, 0.1);
         assert_eq!(w.resource::<Bonds>().stance(site), Stance::Bonded, "her trust is what binds them");
-        let (mut w, e, _) = at_the_altar(10.0);
-        act(&mut w, Act::Palm, 5.0);
-        assert_eq!(doing(&w, e), Doing::Waiting, "a stranger does not even step into the claw");
+        // but not with one who has burnt half her village
+        let (mut w, e, site) = at_the_altar(10.0);
+        w.resource_mut::<Bonds>().her_mut(site).harm(60.0, true);
+        for a in [Act::Shoulder, Act::Palm] {
+            act(&mut w, a, 5.0);
+            assert_eq!(doing(&w, e), Doing::Waiting);
+        }
+    }
+
+    /// The dragon before the altar, and a woman there so afraid that she has just run from it.
+    fn she_runs() -> (World, Entity, usize) {
+        let (mut w, e, site) = at_the_altar(10.0);
+        w.resource_mut::<Bonds>().her_mut(site).fear = 100.0;
+        let mut waited = 0.0;
+        while !matches!(doing(&w, e), Doing::Bolting(_)) {
+            wait(&mut w, 0.5);
+            waited += 0.5;
+            assert!(waited < 40.0, "she runs in the end");
+        }
+        assert!(waited > 8.0, "but not at once: {waited}");
+        (w, e, site)
+    }
+    #[test]
+    fn she_runs_and_the_dragon_snaps_her_up() {
+        // by X, and with a bite; on the ground
+        for bite in [false, true] {
+            let (mut w, e, site) = she_runs();
+            let regard = w.resource::<Bonds>().regard(site);
+            wait(&mut w, 1.0);
+            // after her
+            let at = w.get::<Transform>(e).unwrap().translation;
+            fly_to(&mut w, Flight::standing(at.x, at.z - 5.0, 0.0));
+            let c = &mut w.resource_mut::<Wish>().controls;
+            if bite { c.bite = true } else { c.claw = true }
+            wait(&mut w, 2.0);
+            assert_eq!(doing(&w, e), Doing::InClaw);
+            let b = w.resource::<Bonds>();
+            assert!(b.claw == Some(site) && !b.her(site).taken && !b.her(site).stolen && b.regard(site) == regard, "she was given to it: no abduction");
+            assert!(b.her(site).goes());
+            // set down she does not try it again at once
+            act(&mut w, Act::SetDown, 20.0);
+            assert!(matches!(doing(&w, e), Doing::Standing(..)));
+        }
+    }
+    #[test]
+    fn let_run_she_comes_back_by_herself() {
+        let (mut w, e, site) = she_runs();
+        let from = w.get::<Transform>(e).unwrap().translation;
+        wait(&mut w, 5.0);
+        assert!(w.get::<Transform>(e).unwrap().translation.distance(from) > 15.0 && w.resource::<Bonds>().near.is_empty(), "nobody to talk to");
+        wait(&mut w, RUNS_FOR.1);
+        assert!(matches!(doing(&w, e), Doing::Homeward(_) | Doing::Waiting));
+        wait(&mut w, 60.0);
+        assert!(doing(&w, e) == Doing::Waiting && w.resource::<Bonds>().her(site).fear < 100.0);
+        // X does nothing on the ground when nobody runs
+        w.resource_mut::<Wish>().controls.claw = true;
+        wait(&mut w, 1.0);
+        assert_eq!(doing(&w, e), Doing::Waiting);
     }
 
     /// Carried off, she is a captive until the dragon has gone the whole way back with her; let go before, she is not.
@@ -1312,12 +1467,9 @@ mod tests {
         for _ in 0..5 {
             act(&mut w, Act::Free, 0.5);
         }
-        assert!(w.resource::<Bonds>().her(site).trust == 30.0 && !w.resource::<Bonds>().her(site).willing(), "no trust for being sent away");
-        act(&mut w, Act::Palm, 5.0);
-        assert_eq!(doing(&w, e), Doing::Waiting, "the offer is closed");
-        w.resource_mut::<Bonds>().her_mut(site).trust = 51.0;
+        assert_eq!(w.resource::<Bonds>().her(site).trust, 30.0, "no trust for being sent away");
         act(&mut w, Act::Shoulder, 12.0);
-        assert_eq!(doing(&w, e), Doing::Riding, "one who trusts the dragon comes all the same");
+        assert_eq!(doing(&w, e), Doing::Riding, "but asked after all she comes");
     }
 
     #[test]
@@ -1459,7 +1611,14 @@ mod tests {
         assert!(CHEST.rotation.is_normalized());
         assert!(crate::flight::BODY + IN_CLAW.y > 0.5, "her gown stays off the ground");
         let moves = |fear: f32| (0..60).map(|k| in_claw(fear, k as f32 * 0.05).arms[0].x).fold((f32::MAX, f32::MIN), |a, x| (a.0.min(x), a.1.max(x)));
-        let (calm, wild, wary) = (moves(0.0), moves(1.0), moves(0.2));
+        let (calm, wild, wary, given_up) = (moves(0.0), moves(1.0), moves(0.4), moves(0.3));
         assert!(calm.1 - calm.0 < 0.1 && wild.1 - wild.0 > wary.1 - wary.0 && wary.1 - wary.0 > 0.3);
+        let shivers = given_up.1 - given_up.0;
+        assert!(shivers > 0.02 && shivers < 0.15, "who has given herself up to it only trembles");
+        let mut p = Person::roll(1).remove(0);
+        (p.trust, p.fear) = (5.0, 100.0);
+        assert!(p.goes() && struggle(&p) < GIVEN_UP);
+        p.taken = true;
+        assert!(struggle(&p) > 0.9);
     }
 }

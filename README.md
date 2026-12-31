@@ -20,8 +20,8 @@ cargo run --release                                     # fly the dragon
 cargo run --release -- --model models/NAME/NAME.glb     # show a model from assets/
 cargo run --release -- --textures low                   # a quarter of the texture memory
 cargo run --release -- --capture captures               # a scripted flight (or, with --model, four sides) in pictures, then exit
-cargo run --release -- --clouds low                      # clouds at about half the work, for slow graphics cards (or: off)
-cargo run --release -- --quality low                     # less work for the graphics card: cheaper edges, shadows and clouds, no motion blur
+cargo run --release -- --clouds off                      # no clouds, for slow graphics cards (or: low, high; by itself as the quality)
+cargo run --release -- --quality high                    # more work for the graphics card: finer edges, shadows and clouds, and motion blur (low by itself)
 cargo run --release -- --fps 30                          # at most so many pictures a second (60 by itself, 20 in the background; 0: as the screen shows)
 cargo run --release -- --stills stills                   # seven pictures of the land in small, then exit
 cargo test --release
@@ -47,7 +47,7 @@ Beating its wings costs stamina (the yellow bar under the health), the harder th
 | F / G / H / R | fire / bite (with nothing alive in reach: tear at a building) / eat what is held (a sheep +150, a roast one +250) / roar | | |
 | V | keep the camera on the enemy that hunts you; again: look ahead | | |
 | T, then a click or 1-9, 0 | talk to the princess near you or with you, in the air too; in your lair also to sleep and to furnish it (`docs/towns.md`) | | |
-| X | catch a princess in your claw in passing | | |
+| X | catch a princess in your claw in passing, or one who runs from you | | |
 | Mouse (after a first click) | turn the camera freely round the dragon, to its rear too; the head looks the same way when it can | | |
 | Esc / wheel | let the cursor go / camera nearer or farther | | |
 
@@ -58,8 +58,8 @@ Trees burn: the fire sets them alight, a blazing tree sets its neighbours alight
 The fire leaves the mouth at 120 m/s on top of the dragon's own speed, and keeps that speed, so it does not fall behind a fast dragon.
 
 ### The princesses and your lair
-1. **Six villages** raise an altar and offer a princess once you have done them good: talk to them (T), bow, give gold, guard them or their travellers. Land before the altar and win her over a little: find the gesture she likes, and hear what she has on her mind. Then open your claw; onto your back she dares only later. You can carry one at a time.
-2. **What she wants** stands at the top right, with how to grant it. Granting it wins trust, and kindness alone goes only so far: each has five tasks and nine talks of her own, and speaks more warmly the more she trusts you. Harm and fright lose it.
+1. **Six villages** raise an altar and offer a princess once you have done them good: talk to them (T), bow, give gold, guard them or their travellers. Land before the altar and lower your shoulder: she is the sacrifice and goes with you, however scared, unless you have harmed her village badly. A terrified one may run: calm her first (the talk says how), or snap her up with X or a bite and take her along. You can carry one at a time.
+2. **What she wants** stands at the top right, with how to grant it. Granting it wins trust, and kindness alone goes only so far: each has five tasks and nine talks of her own, hundreds of smaller ones that follow her trust, her fear and your name in the land, and speaks more warmly the more she trusts you. Harm and fright lose it.
 3. **To bring her home**, follow the sign over her village, land there, press T and let her go. Or demand a ransom.
 4. **You can also carry her off** if she says no ("take her anyway", or X in flight). She will hate you, and so will her village. Tell her why, make amends and do what she asks, though, and she can still become a true friend: the next step always stands at the top right.
 5. **Your lair** has a sign of its own. Land in the cave, T: she can live there. With several there, T first asks whom you turn to. Buy furniture, listen to her, nuzzle her. Left afraid or unhappy she runs away while you are out.

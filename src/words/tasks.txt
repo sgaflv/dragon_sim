@@ -1,0 +1,110 @@
+// Other tasks of her story, by nature. Each of the first four steps has two here beside the one in `hearts::tale`, and
+// every game picks one of the three; the fifth stays as it is. step | want | what she says | what she says when it is done
+# Frightened
+1 | NoRoar | If you do not roar for a little while, I shall try to unclench my hands. They have been like this since the altar. | They are open. Look. There are marks in my palms. I had been holding on to nothing, all that time.
+1 | Meadow | Take me to a meadow with nobody in it. I want to find out whether I am afraid of everything, or only of being looked at. | It was the being looked at! I sat there, and a beetle walked over my shoe, and I let it.
+2 | Glide | Can you fly without beating your wings? If it were quiet, I think that I might be able to look. | I looked down for as long as it took. The houses are so small. How could I ever be afraid of people who live in such small houses?
+2 | Above | I want to see our house from above. I want to see how small the stairs are that I used to hide under. | One cannot even see the stairs. One can see the garden. Why did I never hide in the garden?
+3 | Stroll | Would you walk with me? Slowly, on the ground. I should like to be seen with you. By a sheep, to begin with. | The sheep ran. I did not. I sat up there and thought: poor thing, she does not know yet.
+3 | Cloud | There is a cloud over there. When I was small I thought that ghosts live in them. I think that I have to go in. | It was only wet. All those years, and it was only WET.
+4 | Hover | Stop, right up here, and stay in one place. I want to let go with both hands. For one breath. | Both hands! I counted to one! It was the longest one in the world!
+4 | Dive | I want to say it before I think about it: dive. DIVE. Oh no. I have said it. | I screamed the whole way down, and at the bottom I noticed that it was laughing. It was me. I was laughing!
+# Adventurous
+1 | Low | Down there, close over the grass, with our bellies in the dandelions! | I have half a meadow in my hair. I shall leave it there.
+1 | Roll | Upside down. Right now. I have to know whether my heart falls out. | It fell out! I caught it! Again!
+2 | Cloud | Everyone sees faces in the clouds. I want to see them from behind. | They have no back! It is all inside! I put my tongue out, and it tasted of nothing. The best nothing of my life!
+2 | Far | Further than I have ever been. I shall say stop. I may not say stop. | I did not say it. You turned round by yourself. You knew it before I did. I hate that. I do not hate it.
+3 | Edge | There is a place where the map stops. Somebody got bored there, or afraid. I want to see which. | Mountains, and behind them more of them. He was afraid. I am not going to finish his map. I want to keep it like that.
+3 | Glide | Today without the beating. I want to know what it is like when one does not WANT anything. | I sat still. For a whole quarter of an hour, I should think. Do not laugh. For me that was the North Pole.
+4 | Quiet | I shall do the most dangerous thing that I know now. I am going to sit still, and you are going to sit beside me. | You see, it comes, when I sit. All of it. My brother, too. And I did not run away. Hold still for a bit longer.
+4 | Above | Fly over our house with me. Not down. I want to see whether they have shut my window. | It is open. They have left it open. All this time. ...Fly on. Fly on, before I think.
+# Spoiled
+1 | NoMeat | I shall not travel with somebody who has wool between his teeth. Eat nothing for a while. | One can stand beside you now. It is almost pleasant. Do you see how easily one becomes civilized?
+1 | Stroll | I wish to be carried. Not flown. Carried, at a walking pace, so that everybody has time to look. | A boy asked whether he could have a ride. I said no. And then I turned round. He has very sticky hands.
+2 | Shore | Our summer house had a view of the sea. I was not allowed to go there, because of my complexion. | It is wet, it is salty, and it has ruined my shoes. I want to come here every week.
+2 | Low | Fly low over the fields. I should like to see what they do all day long. The people who bring everything. | They bend down. All day. They bend down, and then they bend down again. I had always thought that it just comes.
+3 | NoStare | Do not look at me for a while. I have taken off the paint, and I want to find out what is under it. | You may look now. ...It is only a face. It has freckles. Nobody ever told me that it has FRECKLES.
+3 | Supper | Catch your supper, and I shall cook mine. By myself. With a fire and a pan and whatever else it takes. | It was burnt, it was raw, and it was mine. I should like to have the pan framed.
+4 | Above | Fly over my father's house. I shall not wave. I only want to see whether anybody looks up. | He looked up. He held his hand over his eyes, like this. He is old. When did he become old?
+4 | Hover | Stay here, and do not move. I want to throw something down. It is the ring. | It glittered for a long time. I believe that it fell into the duck pond. I hope that the ducks will be very happy together.
+# Warrior
+1 | NoFire | Any fool can win with fire. Show me that you have yourself in hand. Not a spark until I say so. | You held it. When the crow startled you, too. I saw it. One can go into the field with somebody like that.
+1 | Gallop | I want to know what you are worth on the ground. Run. As if they were behind us. | A bit heavy in the bends, but by all the saints! If we had had YOU at the ford!
+2 | Roll | When it gets serious, you will have to roll, and I shall have to stay on. We do not practise that when it gets serious. We practise it now. | Still on! I lost a glove. Once more tomorrow, with a shield.
+2 | Low | Under their sights. Low, and fast. A ballista cannot aim down. Show me. | I could have picked the flowers. They would not have seen us before we were through.
+3 | Above | Over my village. In formation. We are two, that is a formation. | They stood in the lane and saluted. The old sergeant, too. With the wrong hand. He only has that one.
+3 | NoHarm | I want to have one watch in which nobody comes to harm. I have not had one like that for years. | All quiet. Nobody. I am writing it into the book: all quiet. I have never been allowed to write that.
+4 | Meadow | There is a kind of flower that we laid on the graves. It does not grow near houses. | I took one for each of them. It took a while. You did not ask how many there were.
+4 | Cloud | Into the fog with me. I lost my company in fog. I want to go in there with somebody and come out with him again. | Two went in. Two came out. Good. Good. ...It is the damp, in my eyes.
+# Sorceress
+1 | NoRoar | Keep silent for me, for a while. I want to hear what is left, when even you are quiet. | There was a second heartbeat. It was not yours. It was mine. It had come quite close to yours.
+1 | Cloud | Into the clouds. I read tea leaves for the gentry. I should like to read the original, for once. | It says "rain". Nothing else. A hundred feet high and in capital letters: "rain".
+2 | Meadow | I need a herb that only grows where nobody has ever cursed. Find me a meadow far from people. | I did not pick it. It had waited so long to be left in peace. We know what that is like.
+2 | Roar | Roar for me, once, up here. I want to see what it does to the air. | It curls. Like hair near a candle. And in the middle of it, for a moment, there was a door.
+3 | Glide | Do not beat your wings. Let yourself be carried. I want to know who does it, when we both let go. | Nobody. Nobody did it, and still we did not fall. I shall have to throw half of my books away.
+3 | Edge | Where the world stops, all spells stop as well. I want to stand there and be nothing. | I was nothing. It did not hurt. And then you turned your head, and I was somebody again. Do you do that on purpose?
+4 | NoFire | No fire tonight. I shall make the light. A quite ordinary one, with a wick. I want to have made something for you. | It smoked. It flickered. A moth flew into it. You looked at it as if it were the sun.
+4 | Above | They burnt my grandmother in that village. I have never flown over it. Take me over it. Do not say anything. | There is an apple tree where it was. Somebody planted that. Somebody was sorry. I did not know that. In all those years I did not know that.
+# Cruel
+1 | Roar | Make them drop something. I do not care what. A plate would be nice. | A tray! A whole TRAY! ...There was a cake on it. For somebody's birthday. Damn.
+1 | Dive | Fall on them, like the end of the world, and then: do nothing. I want to see how that feels. | They stood there and waited for it. And it did not come. One of them laughed. That laugh. I have never made anybody laugh like that.
+2 | High | High enough that I cannot make out who is who. I want to see whether I still hate them. | They are so small. One would have to go looking for them first. It is hardly worth the effort.
+2 | Supper | You hunt. I shall watch. I want to see somebody who takes no more than he needs. | One. You took ONE. And the others are grazing on. I looked for the trick in it.
+3 | NoHarm | A bet. You cannot go for a while without doing somebody harm. I cannot do it either. The first to break it has lost. | A draw. I bit my tongue four times. It is QUITE sore. ...Again tomorrow?
+3 | Meadow | There was a meadow. Before the snow. I do not know any more where it was. Any one will do. | It was not that one. It did not matter. I lay down in it, and for a moment I was eleven.
+4 | Stroll | Walk through the country with me. On foot. I want to nod to somebody. I have been practising it. | He nodded back. The one with the hay. He does not know who I am. I was simply somebody on a dragon who nods.
+4 | Hover | Stop here. That is the house. The one with the green door. Do not burn it. I may change my mind, and then: do not burn it. | They have a new dog. The bench is broken. I looked at it until it was only a house. We can go.
+# Kindhearted
+1 | NoFire | Would you leave off the fire for a while? There is a little one down there who has nightmares about it. | He came out! He stood there with his wooden sword, and nothing happened to him, and he was so proud!
+1 | Shore | The fishermen's wives stand on the shore and look out. I should like to stand with them for a bit. | We looked together. None of them asked who I am. When the sail came, somebody took my hand.
+2 | Supper | You never take what you need when I am looking. I have noticed that. Eat, please. | There. You have been hungry the WHOLE time! For my sake! You are quite impossible.
+2 | Hover | Stay up there for a moment, over the hospice. They can see the sky from their beds. There is so seldom anything in it. | Old Berta sat up. She has not sat up since Easter. She said that you have a kind belly.
+3 | NoHarm | A little while without anybody being hurt. I know that it is not only up to you. But begin. | Did you notice how quiet it was? That is what it could be like. That is what I pray for.
+3 | Low | Low over the fields, so that they can see your face! They only ever know you as a shadow. | One of them waved with his rake! And then he was so startled at himself that he sat down!
+4 | Letter | My village has a widow who believes that you ate her husband. He drowned. I found it out. Take her the letter. | She has known it for a long time, she says. It was easier to hate you. She has asked me to beg your pardon.
+4 | Glide | Do nothing for a while. No beating, no hurry. I want to see you rest. You never do it, unless one asks you. | Your whole back went soft. Did you know that you carry it all in your shoulders? I do, too.
+# Merry
+1 | Roll | Can you do somersaults? My uncle could. He fell into the punch. | WAAAH! Ha! Now I know how the punch felt!
+1 | Supper | Never on an empty stomach, that is the first rule of the house. You eat, and I shall say what goes with it. | A dry white, I should say. Or a pond. You have earned a pond.
+2 | Roar | On three, and all together! I sing the high part and you do the bass! One, two... | The church tower swayed! THAT is what I call a chorus!
+2 | Gallop | I bet the smith that you are faster on foot than his mare. If I lose, I shall have to marry the mare. | HA! Did you see his FACE? Did you see the MARE'S face?
+3 | NoRoar | One evening without any noise. I want to know whether I am still there when it is quiet. | I am. A bit smaller. A bit more tired. Quite nice, actually. I had never met her.
+3 | Above | Over the place where the inn stood. I have not been there since. I shall tell a joke when we are over it. In case. | I did not need the joke. There is a wall standing already. And on the wall there was a mug. For me, I think.
+4 | Meadow | Do you know what I have never done? A day off. Find us a meadow, and nobody orders anything. | I lay there and waited for somebody to call. Nobody called. I had a cry, and then I had a sleep. A splendid day off.
+4 | Hover | Stop, up here. I want to see all the lights. In every one there sits somebody to whom I once brought a soup. | A hundred and eleven. I counted. And every one of them ate it up. Except for old Wat. He gave it to the dog.
+# Gentle
+1 | NoRoar | There are young owls in the belfry. If you could keep your voice down until they have fledged? Or at least until tonight? | They looked out. Three round heads. And you held your breath, you dear old mountain.
+1 | Stroll | Shall we go at a sheep's pace? One stops everywhere. One eats a bit. One goes on. | You stopped at the thyme by yourself. You would make a very good sheep.
+2 | NoMeat | Could you leave the flock alone for a while? They are just losing their winter fear. It takes so long, and it is gone so quickly. | They came right up to us. The old one with the bell sniffed your foot. She does not do that with everybody.
+2 | Glide | The storks do not beat their wings. They lie on the air as if it were hay. Do you know how that is done? | One of them looked over. I think that he moved a little to the side for us.
+3 | Meadow | I should like to show you where the lambs are born. It is only a meadow. It is far from the houses, because of the quiet. | You smelt it, did you not? That it is a good place. You laid your head down as one does in a church.
+3 | Low | Quite low, over the river meadows. The cranes are there. If you come gently, they stay. | They STAYED. They stretched their necks and called to you. You do not know what they said. I do. It was "good evening".
+4 | Hover | Stay up here for a bit. When the evening bell rings, all the animals turn their heads. One only sees it from above. | All of them. All at once. And yours, too. I looked. Yours, too.
+4 | NoHarm | One evening on which nothing dies. Not a mouse. I know that it does not work like that. I should like it all the same. | The fox caught nothing, and the owl caught nothing, and they looked very cross. It was the loveliest evening.
+# Scholar
+1 | Hover | By all the laws of nature you cannot do that: stand still in the air. Please do it, so that I can throw away the laws of nature. | Eighty beats a minute, and I was seasick. The laws are in the bin. I am so happy.
+1 | NoStare | Do not look at me while I draw you. You always strike a pose. | There. That is what you are like when you believe that nobody is looking. You look worried. Why do you look worried?
+2 | Cloud | Aristotle says that clouds are the breath of the earth. I should like to go and check that. | It is fog. It is simply fog, only higher up. Nobody will want to hear that.
+2 | Edge | Every map ends with "and so forth". I want to see the "and so forth". | It goes on. It simply goes on. I had hoped so, and I had been afraid of it. I drew an arrow.
+3 | Fast | If I am right, there is a speed at which one's hat stays on by itself. | I was not right. It was my best hat. But for a moment! For one MOMENT it stood in the air behind me, and thought about it!
+3 | Roar | Roar toward the rock face, please, and I shall count until it comes back. In that way one can measure the valley. | Four seconds. That is nearly a mile. I measured a valley with a dragon. They will take my chair away from me, and I shall not care.
+4 | Meadow | There is a flower which nobody has described. Everybody walks past it, and says "that yellow one". Find me a meadow. | I ought to have given it a name. I sat before it for an hour, and then I thought: it does not need one from me.
+4 | Letter | I have resigned my post. It is in this letter. My village has the only post-box. If I read it once more, I shall not send it. | It is gone. Twenty years, and it weighed as much as a letter. I feel like a comma that somebody has crossed out. So light!
+# Deceptive
+1 | NoStare | Would you look the other way for a moment? No reason at all. I only want to... arrange something. | I put it back. It was only the small cup. You did not turn round once. That is what made me do it.
+1 | Visit | Let us land where people are. They always give me something when I look at them like this. Watch. | A whole ham. For the poor orphan. She had holes in her own shoes. I have still got it. I am not hungry.
+2 | High | Up. High up. I think better when nobody can come up behind me. | Nobody behind me. For the first time I sat with my back to nothing. It itched. And then it stopped itching.
+2 | NoRoar | Keep quiet, and let me do the talking for a while. I have a lie going down there, and it is a delicate one. | I told them that you were tame. And then you behaved as if you were. And now I do not know which of us two was lying.
+3 | Above | Over that village. I sold them a bell once. It was made of wood. I want to see whether they have noticed. | It is hanging there. They ring it. One hears nothing at all, and they ring it every evening. For me, says the sign. "In memory of our benefactress."
+3 | Meadow | A place where there is nothing to steal. I want to see what I do with my hands. | A daisy chain. I made a DAISY CHAIN. If you tell anybody, I shall deny it, and I am good at that.
+4 | Peace | I can talk anybody round. I have only ever done it for money. Let us make up with some place that hates you, and I shall take nothing for it. | They gave me a cabbage. For the peace. I had said that I would take nothing. I carried it home as if it were the crown jewels.
+4 | Edge | Take me to where the land ends. I always wanted to know how far I should have to run. | That far. I should have been running for years. And at the end I should have been standing there alone, with a very nice view.
+# Cursed
+1 | NoFire | No fire, for a while. Shadows need light, do you know that? I want to see whether it is anything at all without them. | It was dark, and there were only the two of us. TWO. I counted twice.
+1 | Low | Low over the grass. If something runs along down there, tell me. I should like it not to be only me who sees it. | You turned your head. At the hedge. You SAW it. I am not mad. Oh, thank God. I am only cursed.
+2 | Cloud | Into the white. It cannot see me there. I want to be nowhere for a while. | Nobody knew where I was. Not even I did. When we came out again it took quite a while to find me.
+2 | NoHarm | It feeds on it, when somebody is hurt. Let it go hungry. For a little while. | It is thinner. I can see the wall through it. Did you do that? Did we do that?
+3 | Roar | It has started to talk at noon. Roar, when we are up there. I want to know which of you is louder. | Not a word since. It opens its mouth, and nothing comes out. Oh, I ought not to enjoy that so much.
+3 | Above | Over the house. There is a light in the attic, and nobody lives there. I want to look at it from above for once. | It is only a hole in the roof. The moon shines in. All those years, and it was the MOON.
+4 | Stroll | They used to cross the road when I came. Go for a walk with me. In the middle of the road. | We were in the middle. A hen crossed it. Only a hen, and only because she wanted to get to the other side.
+4 | Edge | At the edge, they say, one can leave things behind. I do not believe it. Let us go there. | It looked over the edge for a long time. It did not jump. But it thought about it! It THOUGHT about it!

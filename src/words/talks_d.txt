@@ -1,0 +1,219 @@
+// More talks any princess may have: as a friend, devoted, by the dragon's name in the land, a captive.
+@friend
+? I have stopped counting the days. I found the wall today, with all the little marks on it. I felt sorry for her, the one who made them.
+t: Lay your cheek against the marks | There were nineteen. After that there is one that is only half done. That was the day with the snow.
+h: Hold out your claw to rub them out | Leave them. She got me here, after all.
+s: Look at the last mark, the half one | That is when it stopped. In the middle of a stroke. I never noticed.
+? You do not know what a birthday is. I have worked it out: you are owed about four hundred cakes.
+f: Hold out your paw for the first | There are no candles on it, because we should never get them all on. BLOW. No! Not like that!
+g: Give her half of all of them | That is two hundred for me. I shall be as round as you.
+h: Look down: nobody ever counted | I count. From now on I count. Four hundred and one is in the spring.
+? What do you do when you miss somebody? I bake. It does not help, but then there is cake.
+s: Look up at one particular star | That one. You always look at that one. I shall cut an extra piece.
+f: Point at the cake | You miss somebody at every meal. I had wondered about that.
+t: Come and stand very near | You come and stand here. So that is why, on Thursday. I thought that it was the wind.
+? I heard them say "her dragon" today. HER dragon. As if I had bought you at a fair.
+f: Look for a price on yourself | You were going cheap. One horn is loose, and you eat too much.
+p: Snort: if anything, it is "your princess" | "Its princess." No. That will not do either. We shall say "those two".
+h: Nod: hers | You cannot just NOD at that. ...Do it once more.
+? I have a splinter, I have a cough, and I am in a bad mood. I wanted to tell somebody who does not tell me to pull myself together.
+t: Breathe on the splinter, the cough and the mood | The splinter is still in there. The other two are better.
+s: Let her be in a bad mood | I shall sit here, and be horrid. You may stay, if you like. You are staying. Good.
+f: Be in a worse one yourself | Oh, now it is a contest! You have not even GOT a splinter!
+? If you could say one word to me, only one, which I would understand, which would it be?
+s: Think about it until it is dark | You have thought about it for three hours. It would have been a good one. I think that I heard it.
+f: Point at the sheep | "MUTTON"? You get one word in all eternity, and you take MUTTON?
+t: Look at her | That is my name. You would say my name. Then I shall listen for it.
+? I told a child today that you are not dangerous. And then I thought about it, and I went back, and I told her the truth.
+p: Nod: well done | You ARE dangerous. You are only not dangerous to HER. That is what I said.
+s: Ask with your eyes what the truth is | That you could, and that you do not. She understood it at once. Better than the grown-ups.
+h: Look at your own claws | She asked whether you are sad about it. I said: sometimes.
+? We have not quarrelled for a month. I am getting worried. Does one stop, when one no longer cares?
+f: Step on her foot | OW! You great... THANK you! What was THAT for? Oh. Yes. Good. We are all right.
+s: Shake your head | No. It has only become quiet because everybody knows where the other one is standing.
+h: Think of something that you did | You ate the soap. THAT was you? That was my good SOAP!
+? There is a grey one among your scales. Right at the front. I have known it for a week, and I did not know how to tell you.
+f: Demand that she pull it out | It is not a HAIR! Hold still! It is stuck! It is a part of you!
+p: Wear it like an order | It suits you. You look like a duke. Like one of the good ones.
+s: Take it in, and look at her hair | You have seen mine for a long time, haven't you? And you did not know how to tell ME.
+? I am never quite alone any more, and never quite with people. Is it like that for you?
+s: Nod | For how long? ...Always. And I have been complaining about one winter.
+t: Lean over, so that there are two | A very small country, with two inhabitants. One of them snores.
+h: Look toward the village: she may go there | I know. That is not it. When I am there, I want to be here, and I want to bring them all along.
+? I ought to thank you for something, and I do not know how, because it is for everything.
+h: Hide your head under your wing | You are worse at this than I am! Come out! I shall not say it! ...Thank you. HA!
+f: Hold out your paw, for payment | One kiss on the nose. That is all that I have on me. It is a bit sooty.
+s: Let her not know how | Good. Then it stays like this. It is hanging in the air, and it does not bother anybody.
+? My friends at home have husbands and geese. I have a cave and an opinion. I would not change with them. I only miss the geese.
+g: Bring her a goose | It is FURIOUS! It is perfect! I shall call it Marjory!
+f: Be a goose | The neck is good. The voice is good. You are not angry enough.
+s: Look down at the lights of her friends | They look up here, too. Sometimes one of them waves with a lamp. I think that she would change, for a day.
+? How did you know that I needed that, yesterday? I had said that everything was fine.
+s: Show her how her shoulders were | Up by my ears. I see. One might as well hang out a flag.
+f: Show her how she said "fine" | Was it that shrill? The dog three farms away must have known.
+t: Do it again | Today everything really is fine. ...Do not stop.
+? You are allowed to say no to me, you know. Now and then. I should like to know that it is there.
+p: Say no | No WHAT? ...Oh! That was it! That was a very good one. My ears are ringing.
+s: Think about it, and shake your head | You do not want to say no. And that WAS one. My head hurts.
+h: Point at the hat: not that hat | What is wrong with the... since WHEN? You have let me wear it for TWO MONTHS?
+? I taught the parrot of the innkeeper your roar. They have had no thieves since.
+f: Roar as the parrot does | "GRAAA pieces of eight." That is him! That is him to a hair!
+p: Demand to hear it, and be critical | More from the belly, you think. I shall tell him. He is very keen.
+g: Send the parrot a sheep, as a colleague | It is as large as his house. He is sitting on it. He says "GRAAA".
+? If we had met as two ordinary people, on a road, would we have stopped?
+s: Walk past her, slowly, and turn round | You turned round. I did, too. There. That is what would have happened.
+f: Raise a hat that you do not have | "Good day, madam. Is this the way to the mutton?" Yes. I should have stopped for that.
+t: Stand still in the road before her | You would not even have pretended to go past. No. That is not your way.
+? Everything that I tell you stays with you. I noticed that you never tell me anything of others, either.
+s: Close your mouth, firmly | What is it? Is there something? No! Do not tell me! What is it?
+p: Lay a claw over your heart, like a knight | I know. That is why I tell you. I would only like to know how much is in there by now.
+f: Puff up, as if you were about to burst with secrets | It is the smith, isn't it? It is the smith and the WIDOW! You need not say anything! I can see it!
+? I have thought about dying today. Not in a sad way. As one thinks about the cellar.
+s: Think about the cellar with her | It is cool there. One keeps the apples there. It is only that one would rather sit upstairs.
+t: Sit down on the cellar door | You cannot sit there for ever. ...You look as if you meant to try.
+f: Ask whether there is ham down there | HA! If there is ham, then it is all right! Oh, that did me good.
+@devoted
+? I used to look for the place where I belong as one looks for one's spectacles.
+f: Take them off her nose, and show them to her | They were... yes. Very funny. That is exactly what I MEANT.
+t: Stand where she belongs | There. There it is. It has been following me about the whole time.
+s: Look at her, as one looks when somebody has found something | You saw it long before I did, I suppose. You might have coughed.
+? I do not want to be the great love of your life. You have lived too long for that. I should like to be the funniest.
+f: Remember the thing with the bucket, and shake | The BUCKET! You are still laughing about the BUCKET! Then I have won!
+t: Shake your head: both | Both? I shall have to sit down. ...The bucket AND that?
+p: Show her with your claws how many there were, and then: one | One claw. And you put it down here. Well. Then I shall do it all with a straight face.
+? The bed is too large, the cave is too cold, and you are too loud. If anybody takes any of it away from me, I shall go to war.
+p: Take up position on the left | Together. God help them. God help anybody who wants to have my draught.
+f: Be louder | YES. Like that. That is the noise that I would burn down cities for.
+s: Look at all of it, as if it were a palace | You do not see a cave, either. You have not seen one for a long time.
+? I have looked it up. There is no word for what we are. There is a gap in the book. I put a flower in it.
+t: Press the page flat for her, with one claw | Now it is a little scorched, as well. Now it is quite correct.
+s: Look at the gap | It is a good gap. One could live in there.
+f: Propose a word: hrrmph | "Hrrmph, the: when two of them..." No. We shall leave it to the flower.
+? They will come one day and ask me whether it was worth it. I shall laugh so hard that they have to hold me up.
+f: Practise with her | Oh... oh no... stop... "Was it WORTH it"... HA!
+p: Wait for them at the gate | They will ask it very politely, if you stand there.
+h: Ask it yourself, quite softly | ...You? You really want to know? Oh, you dear, stupid mountain. Every single day.
+? When you fly without me, I lie down on the rock where it is still warm from you. I thought that I would tell you, before the fox does.
+t: Lie down longer from now on, so that it lasts | It lasts until noon now. You did that on purpose.
+h: Look at the fox: she told you long ago | That gossip! What else did she say?
+s: Lie down on hers | It is only as large as your chin. It is quite warm. So you do that, too.
+? I once asked for a sign that I should go to the altar. A cow sneezed. I have been grateful to that cow ever since.
+g: Send the cow the best meadow in the land | She has it to herself. She has no idea why. She is standing in the middle of it and chewing.
+f: Sneeze like a cow | THAT was it! Were you... was that YOU, behind the hedge?
+s: Bow to the memory of the cow | There are people who have a star. We have a cow.
+? Promise me something silly. We have promised each other all the great things already.
+f: Promise never to wear a hat | I had not even... now I cannot get the picture out of my head! You with a HAT! I release you from it!
+t: Promise to warm her left shoe first, always | The left one! You KNOW that it is the left one! That is not silly, that is the greatest of them all.
+p: Swear eternal enmity to turnips | By fire and by sword! I knew it, I chose the right one!
+@cruel_stranger
+? I had a speech for you. I practised it. It was full of terrible words. And now I can only think of one: why.
+h: Lie down flat before the word | It is so short, and you go down before it as before a wall.
+s: Stay with the question | You do not run away from it. You have no answer either. We are both just standing here.
+p: Show her your teeth: because you could | That is honest. That is so honest that I feel sick.
+? There was a man who mended everybody's shoes. He never sent anyone away. What do we do now with our shoes?
+g: Give her his weight in gold for a new cobbler | He would have laughed. "What a pair of shoes I could make for that!" He would have made them, too.
+h: Hold still, with your whole great body | You did not know about the shoes. One never knows about the shoes.
+s: Look at her shoes | Those are his. Yes. They still do not let any water in.
+? I am the price for you to stop. I should like to know whether I have been enough. Whom do I ask?
+h: Shake your head: nobody should be a price | Then stop for nothing. That would be even better.
+s: Nod: enough | Then I shall go up to you now, and think of every roof that is still there.
+t: Lay down a claw before the village: closed | Like a gate. Like a gate that somebody has shut at last.
+? My brother went out with a bucket. He is twelve. He wanted to put YOU out.
+p: Bow to a boy with a bucket | He lives. He would want to know that. That you did that.
+h: Let the last smoke go, and swallow | Yes. Like that. If only somebody had said that to you on Tuesday.
+s: Look for him among the people | The one with the singed eyebrows. He is looking back at you. He is not looking away.
+? The mill burnt for a night. We could read by it. My grandfather read to us, so that we should not listen.
+s: Listen to what he read | It was about a fox and some grapes. He read it eleven times. We never asked for another one.
+h: Hide your fire deep down in your belly | Can you feel it in there? Does it want to get out all the time? That must be dreadful, too.
+g: Lay down a sack of corn for every hour of the night | That is bread until the spring. He will say something bitter about it, and eat it.
+? Do not be kind to me now. Not today. I could not bear it, after that.
+s: Be nothing at all, only there | That is all right. I can bear that.
+h: Take your nose back, and look at the ground | Thank you. Another day, perhaps. I do not know.
+p: Turn to go, as if it were business | Yes. Business. Let us do it like that. It is easier with business.
+? They have given me a knife, a rope and a prayer, and whispered to me what I am to do with them. I thought that I would tell you.
+s: Look at all three | You are not even angry. You find it reasonable. That is what frightens me.
+h: Bare your throat, for a breath's length | ...I am putting it away. Not because of you. I am simply not one of those.
+f: Sharpen the knife for her | Are you... do not HELP me! That is not something to help with!
+@cruel_friend
+? I know every crack in your scales, and I know how you breathe when you dream. I do not know the one who did that yesterday.
+h: Come to her as if you had to introduce yourself | Good evening, then. I am the one who still has to live with you.
+s: Do not look away from her | It is the same eyes. I had hoped for others, you know. That would have been simpler.
+t: Reach out a claw, and stop halfway | Halfway. Leave it there. I shall see whether I can come the rest of it.
+? I have washed you. All morning. It does not come off, and I do not mean the soot.
+h: Hold still, and be washed once more | Once more. And tomorrow. I shall go on until one of us gives in.
+s: Look at the black water | It runs down the hill. Down there they drink that.
+f: Splash about, to cheer her up | No. Not that one. I love that one, and today I do not want to see it.
+? You brought me a present last night. And I asked myself from whose house it came.
+g: Bring it back, before her eyes | It took you until dusk. What did they say? ...They said nothing. They opened the door only a crack.
+h: Take it back out of her hands | It was a pretty comb. Somebody had combed a child's hair with it. There was still a hair in it.
+s: Admit it with your eyes | I knew it. I only wanted to see whether you would tell me.
+? If I leave you, then you will only get worse. If I stay, then I say with it: it is not so bad. What would you do?
+h: Show her the way out, and lie down beside it | You would really let me go. And you would lie here, just like that. That does not make it easier!
+s: Take the question seriously | You do not know it either. At least you do not say "stay". I would have gone, if you had said "stay".
+p: Promise her, with your whole weight, that it will not be so bad again | The hill shook. All right. All RIGHT. But I shall be keeping count.
+? There is a boy in the village who draws you. He used to draw you in blue. Now he only has the black left.
+g: Find him some blue | Where did you... he will not take it from me. I shall leave it at the door. He will find it.
+h: Look at the black one for a long time | It is very like you. That is what is so awful. It is REALLY very like you.
+s: Lie so that he can see you from his window, quite peaceful | He has been standing there for an hour. He has put the black one down.
+? Everyone who loves something large has to stand in its way now and then. I am standing here. Go round me.
+h: Stop, and turn back | You turned back. You could have stepped over me, and you turned back.
+p: Breathe hard, and stay before her | My hair is smoking, and I am still standing here. So are you. Good. Good. Breathe.
+s: Sit down before the small thing that stands there | I am quite small, am I not? It is ridiculous. It has worked.
+@dreaded
+? The blacksmith bowed to me. He once chased me out of his yard with a broom. It was SO good. I am a dreadful person.
+f: Bow to her, with a broom | "Yes, my lady! At once, my lady!" Oh, I shall never get tired of that!
+s: Enjoy it with her | Just for a moment. Tomorrow I shall be nice to him again. Not before noon.
+h: Look at her a little doubtfully | I know. I KNOW. I shall buy a horseshoe from him.
+? An army turned round yesterday. A whole army, with a band. You were only asleep on the hill.
+f: Show her how you slept | With your tongue out! They turned round because of THAT!
+p: Yawn, with all of your teeth | That was it, I suppose. Somebody had a spyglass.
+s: Shrug, as one shrugs at the weather | Nobody died. They marched home and complained about their feet. That is the best battle that I ever heard of.
+? They have put up a stone for you, down at the ford. It says: "It saw us, and flew on."
+h: Look at the stone for a long time | It is not much, one might think. But they carried it there from the hills.
+p: Set a claw mark under it | Signed. Now it is official. The children put their feet into it.
+s: Fly on over it, a little lower than usual | They took their hats off. Not from fear. I looked closely.
+? I noticed that you never threaten twice.
+p: Growl, once | Quite. And then it was quiet. As in a church.
+s: Look at her, as if there were nothing to explain | Because once is enough. My mother was the same. She only ever put down her spoon.
+h: Shake your head: you do not even like to do it once | You do it so that you need not do the other thing. I had not understood that until today.
+? They have stopped locking their doors in the whole valley. They say: who would dare?
+f: Try a door handle | It is OPEN. You do not fit in, but it is open! Good evening, Mistress Holt!
+s: Look at the doors, one after the other | So many. All of them only on the latch. That is what you are. You are a very large latch.
+h: Be a little moved | You are blinking. It is the smoke. Of course it is the smoke.
+? A robber asked me today whether he might take up another trade. He asked ME. I said: what about baker?
+f: Go and look at his rolls | He nearly died! But they were good, were they not? A bit hard. He is new to it.
+p: Nod, as a judge nods | He is acquitted. I shall tell him. He was waiting outside with the dough.
+g: Give him gold for an oven | He wept into the flour. It will be salty bread. It will be GOOD salty bread.
+? When you land, the birds stop. And after a while they begin again. I wait for that every time.
+s: Wait for it with her | ...There. The robin is always first. He has the courage of ten knights.
+h: Land more softly from now on | They only stopped for half a verse. The robin has not even stopped at all.
+f: Sing with the birds | Now they have stopped for good. They are thinking about it.
+? The king's envoy wants to know what you demand. I said that I would ask. So: what do you demand?
+f: Demand a hat like the envoy's | He will hand it over. He is unpinning the feather. It does not go over your horn. It does not go over ANYTHING of yours.
+s: Demand nothing | "Nothing." He turned quite pale. That was the most frightening answer that you could have given.
+p: Point at the mill, the school and the bridge: whole | All of it to stay whole. He wrote it down. He wrote it down TWICE.
+@captive
+? You brought me a blanket last night. I was awake. I want you to know that I was awake, and that I did not say thank you.
+s: Nod: you noticed that | You saw it. And today there are two of them. I do not say thank you for these either.
+h: Look at the blanket, and not at her | It is a good blanket. That does not change anything.
+g: Bring a third one | Do you want to bury me in them? ...Put it there.
+? I have thought about how I would kill you. For three days now. I have got as far as the breakfast.
+f: Taste the breakfast, with suspicion | There is nothing in it. There WAS nothing in it. I am still at the planning.
+p: Show her where the armour is thinnest | Why do you SHOW me that? I cannot plan like this!
+s: Hear the plan to the end | There is a hole in it, I know. It is the part where I have to look at you while I do it.
+? They are looking for me. With dogs. I heard them down there. I did not call. I do not understand it, so do not you dare to look pleased.
+h: Do not look pleased | Good. Keep that face. I am going to think about it, and you will not say one word.
+s: Look into the dark, where the dogs were | They have gone on. That one with the high voice was ours. He is called Button.
+t: Lay your tail so that the way out is free | It was free the whole time? ...Do not tell me that. I did not want to know that.
+? I was somebody. Do you understand? I was not a treasure, I was somebody. I had the key to the bakehouse.
+h: Bow to the one with the key | It is still round my neck. They will be standing before the door.
+p: Growl at yourself | Yes. YOU. Growl at him. He has earned it.
+g: Bring her flour, and show her a flat, hot stone | That is not a bakehouse. That is a stone. ...How hot does it get?
+? Do you know what I dream of? Of nothing. I sleep like a stone here. I am so angry about that.
+f: Dream something for her: twitch and growl | You were dreaming of a cow. One could see it. I nearly laughed. I nearly LAUGHED, you beast.
+s: Be quiet, so that it stays like that | Do not be so considerate. It makes me sleep even better.
+h: Admit that you do not sleep | Not since I am here? Good. That is only right. ...Lie down. One can hear you not sleeping.
+? If you had a daughter, and somebody carried her off like that, what would you do to him?
+p: Let the fire rise, until the walls glow | Exactly that. Look at it. That is what my father has inside him now, and he has no fire.
+h: Bend your neck, as if for the axe | You know what you would deserve. That is more than most of them know.
+s: Look at the way down to her village | He sits by the window. I know it. He sits there and does not light the lamp.

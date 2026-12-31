@@ -45,12 +45,11 @@ const DRIFT: Vec2 = Vec2::new(7.0, 3.0);
 /// the clouds behind them. (Bevy keeps the place a thing had when it was queued, so moving the sheet does not order it.)
 const DRAWN_FIRST: f32 = -1.0e6;
 
-/// How fine the clouds are drawn: the option `--clouds`.
-#[derive(Resource, Clone, Copy, PartialEq, Debug, Default)]
+/// How fine the clouds are drawn: the option `--clouds`, or else as `--quality` says.
+#[derive(Resource, Clone, Copy, PartialEq, Debug)]
 pub enum Clouds {
-    #[default]
     High,
-    /// for slow graphics cards: about half of the work
+    /// about half of the work; goes with low quality, the default
     Low,
     Off,
 }

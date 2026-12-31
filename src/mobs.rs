@@ -441,22 +441,36 @@ const RESCUERS: usize = 4;
 const RESCUE_FROM: f32 = 190.0;
 const RESCUE_REACH: f32 = 14.0;
 const RESCUE_GUARDED: f32 = 70.0;
+/// They come for one who lives there of her own will too, if her people think little of the dragon or it is known for its
+/// cruelty: once, after so long (s). One who does not want to be saved goes out to them when they are this near (m), and
+/// that does the dragon's name so much good at home.
+const SOUGHT_AFTER: f32 = 420.0;
+const NOTORIOUS: f32 = 25.0;
+const GOES_OUT: f32 = 45.0;
+const VOUCHES: f32 = 10.0;
+/// Those who came for her are beaten: the trust it costs if she hoped for them (and the fear), or only pitied them.
+const HOPE_LOST: (f32, f32) = (6.0, 12.0);
+const PITY: f32 = 8.0;
 /// The dread won by beating them.
 const RESCUE_BEATEN: f32 = 12.0;
 #[derive(Default)]
 struct Rescue {
     clock: f32,
     site: Option<usize>,
+    /// she has called out to them
+    called: bool,
 }
-/// Knights set out for a woman who is held in the lair against her will.
+/// Knights set out for a woman who is held in the lair against her will, or who is said to be. What becomes of it is hers to
+/// say: she calls to them, or she sends them home.
 #[allow(clippy::type_complexity)]
-fn rescue(mut commands: Commands, wish: Res<crate::animate::Wish>, mut bonds: ResMut<Bonds>, mut tally: ResMut<Tally>, mut r: Local<Rescue>, dragon: Query<&Flight, With<Dragon>>, mut q: Query<(Entity, &Defender, &mut Knight, &mut Transform, Option<&Rescuer>), (Without<Destroyed>, Without<Held>, Without<Ragdoll>)>) {
+fn rescue(mut commands: Commands, wish: Res<crate::animate::Wish>, mut bonds: ResMut<Bonds>, mut tally: ResMut<Tally>, mut speech: ResMut<crate::riders::Speech>, mut r: Local<Rescue>, dragon: Query<&Flight, With<Dragon>>, mut q: Query<(Entity, &Defender, &mut Knight, &mut Transform, Option<&Rescuer>), (Without<Destroyed>, Without<Held>, Without<Ragdoll>)>) {
     let Ok(f) = dragon.single() else { return };
     let (lair, mouth) = crate::lair::place();
     let captive = bonds.captives().next();
+    let sought = captive.or_else(|| bonds.residents().find(|i| !bonds.her(*i).sought && (bonds.regard(*i) < crate::bonds::FRIEND || bonds.cruelty >= NOTORIOUS)));
     let Some(site) = r.site else {
-        r.clock = if captive.is_some() { r.clock + wish.dt } else { 0.0 };
-        let Some(site) = captive.filter(|_| r.clock > RESCUE_AFTER) else { return };
+        r.clock = if sought.is_some() { r.clock + wish.dt } else { 0.0 };
+        let Some(site) = sought.filter(|_| r.clock > if captive.is_some() { RESCUE_AFTER } else { SOUGHT_AFTER }) else { return };
         r.clock = 0.0;
         // not out of thin air before the dragon's eyes
         let start = lair + Quat::from_rotation_y(mouth + 0.5) * Vec3::Z * RESCUE_FROM;
@@ -472,22 +486,37 @@ fn rescue(mut commands: Commands, wish: Res<crate::animate::Wish>, mut bonds: Re
             sent += 1;
         }
         if sent > 0 {
-            r.site = Some(site);
+            (r.site, r.called) = (Some(site), false);
+            bonds.her_mut(site).sought = true;
             tally.tell(format!("Knights of {} march on your lair\nto free {}", villages::name(site), crate::riders::who(site).name));
         }
         return;
     };
     let mine: Vec<Vec3> = q.iter().filter(|x| x.4.is_some()).map(|x| x.3.translation).collect();
     let she = crate::riders::who(site).name;
-    let held = bonds.captives().any(|i| i == site);
+    let (there, hopes) = (bonds.her(site).at_lair, bonds.her(site).wants_rescue());
+    let near = |far: f32| mine.iter().any(|p| p.distance(lair) < far);
     if mine.is_empty() {
         bonds.dread(RESCUE_BEATEN);
         tally.tell(format!("The knights who came for {she} are beaten\nthe land hears of it"));
-    } else if !held {
-        // she has gone, or does not want to be saved any more
-        if bonds.her(site).at_lair {
-            tally.tell(format!("{she} sends the knights home: she is no captive"));
+        if there {
+            let p = bonds.her_mut(site);
+            if hopes { p.feel(-HOPE_LOST.0, HOPE_LOST.1) } else { p.feel(-PITY * p.traits.compassion, 0.0) }
         }
+    } else if !there {
+        // she has gone, or is out with the dragon: there is nobody to save
+    } else if !hopes {
+        if !near(GOES_OUT) {
+            return;
+        }
+        // she wants no saving, whatever the dragon does
+        speech.cry(site, crate::talks::Cry::Stay, bonds.her(site));
+        bonds.thank(site, VOUCHES);
+        tally.tell(format!("{she} sends the knights home: she stays with you\n{} hears that she is well", villages::name(site)));
+    } else if near(GOES_OUT) && !std::mem::replace(&mut r.called, true) {
+        speech.cry(site, crate::talks::Cry::Rescue, bonds.her(site));
+        tally.tell(format!("{she} calls to the knights: she wants to go with them\nstay near your lair, or win her over"));
+        return;
     } else if mine.iter().any(|p| p.distance(lair) < RESCUE_REACH) && f.pos.distance(lair) > RESCUE_GUARDED {
         bonds.her_mut(site).at_lair = false;
         bonds.flee.push(site);
@@ -1015,6 +1044,7 @@ mod tests {
         (p.at_lair, p.trust, p.fear) = (true, 5.0, 80.0);
         w.insert_resource(b);
         w.init_resource::<Tally>();
+        w.init_resource::<crate::riders::Speech>();
         w.insert_resource(crate::animate::Wish { dt: 1.0, ..default() });
         w.spawn((Dragon, Flight::standing(0.0, 0.0, 0.0)));
         let home = Vec3::new(sites()[site].centre.x, sites()[site].ground, sites()[site].centre.y);
@@ -1026,8 +1056,36 @@ mod tests {
         // there, with the dragon away
         w.get_mut::<Transform>(man).unwrap().translation = lair;
         w.run_system(run).unwrap();
+        assert!(!w.resource::<crate::riders::Speech>().text.is_empty() && w.resource::<Bonds>().her(site).at_lair, "first she calls to them");
+        w.run_system(run).unwrap();
         assert!(!w.resource::<Bonds>().her(site).at_lair && w.resource::<Bonds>().flee == [site]);
         assert!(w.get::<Rescuer>(man).is_none() && w.get::<Knight>(man).unwrap().post == home);
+    }
+
+    #[test]
+    fn one_who_wants_no_rescue_sends_the_knights_home() {
+        let site = (0..sites().len()).find(|i| villages::offers(*i)).unwrap();
+        let mut w = World::new();
+        let mut b = Bonds::default();
+        let p = b.her_mut(site);
+        (p.at_lair, p.trust, p.fear) = (true, 50.0, 5.0);
+        let regard = b.regard(site);
+        w.insert_resource(b);
+        w.init_resource::<Tally>();
+        w.init_resource::<crate::riders::Speech>();
+        w.insert_resource(crate::animate::Wish { dt: 1.0, ..default() });
+        w.spawn((Dragon, Flight::standing(0.0, 0.0, 0.0)));
+        let man = w.spawn((Defender(site), Knight { post: Vec3::ZERO, wait: 0.0, blow: None, speed: 5.0, harm: 1.0 }, Transform::default())).id();
+        let run = w.register_system(rescue);
+        (0..SOUGHT_AFTER as usize + 2).for_each(|_| w.run_system(run).unwrap());
+        assert!(w.get::<Rescuer>(man).is_some(), "her people do not believe that she is there of her own will");
+        w.get_mut::<Transform>(man).unwrap().translation = crate::lair::place().0;
+        w.run_system(run).unwrap();
+        let b = w.resource::<Bonds>();
+        assert!(b.her(site).at_lair && b.flee.is_empty() && b.regard(site) > regard && w.get::<Rescuer>(man).is_none());
+        // and they do not come a second time
+        (0..2 * SOUGHT_AFTER as usize).for_each(|_| w.run_system(run).unwrap());
+        assert!(w.get::<Rescuer>(man).is_none());
     }
 
     #[test]

@@ -1,0 +1,150 @@
+# Deceptive
++f: Oh, you are good. You are almost as good as I am. / I nearly showed you my real laugh.
++p: Now I know where I stand. That is worth more than a promise. / Honest teeth. I have dealt with worse smiles.
++s: You do not fall for it, and you do not say so. Hm. / That silence has cost me more than any question.
++h: A bow without a hand in my pocket. How unusual. / You let me win. I noticed. I shall take it all the same.
+-t: Do not. I might get used to it, and then where should I be? / Nobody is that nice for nothing. What do you want?
+-g: Too easy. I do not like it when it is too easy. / Put it back. No, really. I cannot steal what is given to me.
+offer: Woe is me. Alas. And so on. Is there a back door to this altar? / I was chosen by lot. There were two of us, and I had drawn the lots. It was a rare mistake. / Look at these tears. They are real, as it happens. I am as surprised as you are.
+aboard: I am trembling. For once I am not even doing it on purpose. / Do your scales come off? Asking for a friend. Oh, that is HIGH. / Up there, nobody can run away. I want to have said that.
+bolts: Look, over there! A second dragon! Bye! / Nothing personal! It is only good sense!
+caught: That usually works. That works on EVERYBODY. / You looked. But you only looked with one eye. I must remember that.
+rescue: Oh, brave sirs! It has done dreadful things to me! Take the sacks on the left as well! / Here! Quickly! And you with the big saddlebags, you come first!
+stay: Rescue me? And who will count the... who will look after the poor beast? Off with you. / Dear me, are those new swords? What do you want for them? Going so soon?
+@afraid
+? I usually have a plan by now. I have one for robbers, one for husbands and one for fire. I have none for you.
+f: Pretend that you did not see her look at the ladder | What ladder? ...Oh, THAT ladder. I had quite overlooked it.
+p: Put your claw on the ladder | Good. That is the one plan gone, then.
+s: Wait for the plan | I am thinking. Do not rush me. "Cry" is already in it.
+? If I told you the truth now, you would not believe it, and I should have wasted it. I have so little of it.
+s: Hold out your ear | ...I am frightened. There. Now I have none left.
+h: Offer her one of yours first: your bad wing | You should not SHOW people that. Somebody might... I might...
+f: Look at her, full of doubt | You see! That is what I mean!
+@stranger
+? My mother was a countess. Or a washerwoman. It depends on whom I am talking to. What do you like better?
+f: Bow to the countess, and hand her your washing | HA! All right. All right. Washerwoman.
+s: Do not choose | You could simply have asked. ...You did simply ask. I hate that.
+p: Look at the hands: washerwoman | Those damned hands. I wear gloves, usually.
+? People always lock things away when I come in. You did not. Is that a trap, or are you simple?
+h: Shrug: you have not even got a lock | No lock. Not one. That is not a trap, that is an invitation. That is WORSE.
+f: Look simple | Overdone. A bit less with the tongue.
+s: Look back at her: which would she like? | Oh, that is well played. I should do it like that, too.
+? I shall count to three, and one of us will say what he really wants. One. Two.
+p: Three: point at her, and then at the ground: stay | You said it. You SAID it. Nobody ever says it! What do I do now?
+s: Let her reach three | Three. ...Nice weather. Do not look at me like that.
+f: Say it on two | You cheated! You cheat with the TRUTH! That is not allowed!
+@ease
+? I found a purse on the road, and I ran after the man. I RAN after him. I do not know who I am any more.
+f: Check your own gold, startled | It is all there! That is just what is so alarming!
+s: Ask: and what did he say? | "Thanks, love." That was all. I have been thinking about it since noon.
+h: Take your hat off to her, that you do not have | Put it on again. It might come back. It is only one purse.
+? What gives me away? I ask out of professional interest.
+s: Look at her left hand | It does WHAT? Since when? ...Do they all know that?
+f: Imitate it: that is how | With the eyelashes, too? That is not me! ...That is me.
+h: Shake your head: you would rather not say | Because I would stop doing it? You LIKE it?
+? I counted your gold while you were away. All of it. I wanted to see how long it would take until I put some in my pocket.
+s: Wait | It is still being counted. I am on my third round. Nothing has happened yet.
+p: Tell her the number, with your claws | To the coin! You knew it! You knew it the whole TIME!
+f: Look into her pockets | A button, a comb and... that is not gold. That is one of your scales. Give it back. That is mine.
+@friend
+? I told somebody my real name today. It just came out. It was a beggar, and he had only asked what time it was.
+f: Say it, wrong, on purpose | Not like that! With an E! ...I did not think that I should ever correct anybody on it.
+s: Look at her, as if it suited her | It is a bit tight round the shoulders. I have not worn it since I was nine.
+h: Keep it as one keeps a secret | You need not. That is what is so odd. You need not.
+? Suppose that somebody offered me a great deal of money for telling him where you sleep. Just suppose.
+s: Look at her, quite calmly | I sent him to the bog. He has my map. It is a very good map. Of the bog.
+p: Get up: where is he? | In the bog. Up to his waist. I looked in on him earlier.
+f: Ask what you would have been worth | Two hundred. I know. I was insulted, as well.
+? I always sat near the door. In every room. I sat by the wall today, and I only noticed when it was time to go.
+s: Look at the way to the door | It is quite far. I should have to climb over you first.
+f: Lie down across the door | Now I am a prisoner. Well. Then I may as well have another slice of that.
+h: Move over, so that she can see the door | Leave it. I know where it is. I just do not need it at the moment.
+@devoted
+? I have been lying since I could talk. Do you know what is the most difficult lie of all? "I do not mind if you leave."
+s: Do not leave | I had not finished the sentence. ...I need not finish it.
+f: Look at her left hand | Damn that hand!
+p: Growl: say it properly | I DO mind. I should mind very much. There. That is what it sounds like, then.
+@cruel
+? I am a bad person. I know what it looks like, from the inside. It begins with "they would have done the same to me".
+s: Look at her: yes | You have that sentence too. We ought to have it embroidered.
+h: Shake your head: they would not have | No. They had pitchforks. For hay.
+p: Growl: they would have | See? That is just how it begins. Word for word.
+? I have robbed people, and they had a bad week. After you they have no week. I thought that I should point out the difference.
+h: Listen to her, with your ears flat | I am in no position to preach. That is why you ought to listen.
+g: Offer her your gold for them | I shall smuggle it to them. They would not take it from you. I am good at putting things INTO pockets, too.
+f: Pretend that you have not heard | I invented that one. Turn round.
+# Cursed
++t: You touch me as if I were not catching. / It has gone quiet. It does not like it when somebody is kind.
++s: You do not ask what I am looking at. Thank you. / Just now there was nothing. For three whole breaths.
++h: Everyone else steps back. You lay down. / You are not afraid of it. Or you are, and you stay.
++p: It drew in its head! Did you see? / You are louder than it is. Nobody was ever louder than it is.
+-f: Do not laugh. It laughs too, then. / Hush. It repeats everything.
+-g: It will turn black by the morning. Everything does. / Do not give me things. I cannot keep things.
+offer: They have not chosen me, they have got rid of me. It is cheaper than a priest. / You ought to know what you are getting. The candles go out when I come in. / I am afraid of you. How refreshing. Usually I am afraid of something that nobody else can see.
+aboard: It does not want to come along. It is clinging to the altar. Fly. FLY! / My heart is beating. I had almost forgotten that it does that. / If you hear someone counting, do not answer. Up.
+bolts: It says RUN! It is never wrong about that! / Not into the dark! I am not going into the dark with you!
+caught: It is laughing. It says that it told me so. / You have me. Good. If you have me, it does not.
+rescue: They have a priest with them. And iron. Oh, please let it be enough. / Here! But do not call my name! Whatever you do, not my NAME!
+stay: Go. Now. Before it learns your names. I am safer here than you are there. / They want to save me from the only one whom it is afraid of.
+@afraid
+? It is quite quiet today. It has never been quiet. I think that it is hiding from you. Should I be hiding, too?
+t: Offer her the space under your wing | There? Where it cannot see me? ...And you do not count that as hiding.
+p: Growl into every corner | It has gone behind the well. It has gone right DOWN the well!
+s: Shake your head | No. I shall stay here, then. For as long as it is quiet.
+? Which would be worse: that you kill me, or that you do not? I ask in all seriousness.
+h: Lie down beside her | That is not one of the two. You have thought of a third one.
+t: Lay a claw round her, without touching her | A fence. Nobody ever put a fence between it and me.
+s: Look at her for a long time | You do not find the question odd. You have asked it yourself, some night or other.
+@stranger
+? If I say something in a voice that is not mine, please write down what it was. I should like to know at last.
+s: Listen, all night | And? ...Nothing? I only snored? I SNORED?
+p: Bare your teeth at the voice, as soon as it comes | It broke off! In the middle of a word! It has never been interrupted before!
+t: Wake her gently | Was it here? You have your claw on my forehead. It is warm. It has gone.
+? They buried an iron nail under our doorstep because of me. I had to climb out of the window, all through my childhood.
+h: Show her where they shot iron into you | It is still in there. Then we have the same nail, you and I.
+p: Rip one out of the altar, and bend it | You bent it. Like a straw. I shall keep that. I shall wear it.
+s: Look at the hole where the nail was | It was only a nail, all that time. It was ONLY a nail.
+? Ask me something ordinary. Whatever you like. Nobody ever asks me anything ordinary.
+h: Point at the bread: does she like it with or without? | With! With butter! With a great deal of butter! ...Nobody has asked me that since I was eight.
+s: Look at the sky: rain? | I think so. Toward evening. It is nice to know that only the way that everybody knows it.
+t: Look at her sore feet | They do hurt. Yes. It is the shoes. It is simply the shoes!
+@ease
+? The flowers that you laid there on Tuesday are still alive. I look at them every hour. I do not trust them.
+s: Look at them with her | A petal has come off. ...But only one. And it is brown, not black. That is just what flowers do!
+t: Lay a fresh one beside them | Do not press our luck. ...It is pretty.
+p: Look sternly at the flowers | They are standing up straighter! They do it for you!
+? It asked me yesterday what you are. I did not know what to say. It has never asked me anything.
+p: Give it an answer: a roar | It has understood. It will not ask again so soon.
+s: Think about it for yourself | You do not know it either. It is a good question. How annoying that it was HIS.
+h: Lay your head in her lap: this | "Mine", I said. It just slipped out. It was silent for a very long time.
+? I laughed today, and nothing happened. I waited for it. All afternoon. Nothing broke.
+t: Laugh with her, very softly | Softly. Yes. We creep up on it.
+s: Look round: everything is still there | The cups. The window. The cat. All there. I have counted them.
+h: Hold the cups, in case | Ha! You have to... careful, I am doing it AGAIN...
+@friend
+? If it is ever stronger than I am, and I do not know you any more, will you know me?
+t: Smell her hair, once and for ever | You are learning me by heart. Like a dog. Good. It cannot imitate that.
+p: Growl: it will not be | You promise that to it, not to me. You are looking right at it.
+s: Nod | You did not even have to think. I had thought that you would at least THINK.
+? I found out who I would have been. I met her in a dream. She sells cheese. She was bored.
+h: Look a little guilty that you like this one better | You would not have had her. She would have run. She is sensible.
+s: Ask: and did she see you? | She gave me a piece of cheese. She said: "You look as if you had been somewhere."
+t: Put your nose against this one | Yes. I am this one. With everything that hangs on it.
+? I am tired of being strong against it. May I be weak for one hour? Will you take it over?
+p: Take up your post | It is coming up. It has seen you. It... is sitting down. It is WAITING until you have finished.
+t: Take her into both claws | One hour. Wake me. ...Do not wake me.
+s: Nod, and turn your eyes to the dark | You see it. You really do see it. All this time I thought that you were only being polite.
+@devoted
+? I thought that nobody could love me, because it was there. And then I thought that you only did, because it was there. And now?
+t: Look at her. Only at her | It is standing right beside me and waving. And you do not even look. Oh.
+h: Show her your own shadow | You have one as well. It is quite large. They are sitting together over there. I think that they are playing dice.
+s: Wait until she knows it | And now it is simply morning.
+@cruel
+? It likes you now. Since the fire, it likes you. I thought that you would want to know who your friends are.
+h: Creep away from its praise | It is applauding. That is what it does, when somebody is lost.
+p: Snarl at it | It only laughs. You will have to do better than that. You will have to BE better than that.
+s: Look at the place where it sits | It has made room for you there. Do not sit down. Please do not sit down there.
+? I know how it begins, you know. First you only do it once. And then it knows where you live.
+s: Look at the scorched earth | It grows no grass there. I know such places. I have lived in one.
+h: Hold out your claws to her: tie them | With what? With MY hair ribbon? ...All right. It is only a ribbon. But you will know that it is there.
+t: Pull her away from the ashes | You pull ME away? Which of us two is it holding on to?
