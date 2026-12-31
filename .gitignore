@@ -1,0 +1,19 @@
+/target
+
+# secrets: Blender MCP bridge token
+token.txt
+
+# Blender backup saves
+*.blend1
+__pycache__/
+*.log
+/captures/
+
+# What the scripts in tools/ write while making models (.blend, PNGs, previews: hundreds of MB). The game does not need it.
+/art/*
+!/art/dragon/
+/art/dragon/*
+!/art/dragon/skeleton.json
+
+# the owner's reference pictures and videos
+/drafts/

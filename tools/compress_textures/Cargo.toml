@@ -1,0 +1,10 @@
+[package]
+name = "compress_textures"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+ctt = { version = "0.7.1", default-features = false, features = ["encoder-bc7enc", "ispc-prebuilt"] }
+png = "0.18"
+serde_json = { version = "1", features = ["float_roundtrip"] } # the skeleton must stay exactly as it is

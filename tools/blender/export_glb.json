@@ -1,0 +1,27 @@
+{
+ "action": "export",
+ "path": "assets/models/NAME/NAME.glb",
+ "objects": [
+  "NAME_Rig",
+  "NAME_Body"
+ ],
+ "options": {
+  "export_format": "GLB",
+  "export_yup": true,
+  "export_skins": true,
+  "export_animations": true,
+  "export_animation_mode": "ACTIONS",
+  "export_anim_slide_to_zero": true,
+  "export_force_sampling": true,
+  "export_optimize_animation_size": true,
+  "export_tangents": true,
+  "export_image_format": "AUTO",
+  "export_materials": "EXPORT",
+  "export_all_influences": false,
+  "export_def_bones": true,
+  "export_apply": false,
+  "export_extras": false,
+  "export_cameras": false,
+  "export_lights": false
+ }
+}

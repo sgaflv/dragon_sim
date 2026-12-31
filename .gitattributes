@@ -1,0 +1,8 @@
+# The same line endings on every system: shell and Python scripts break with Windows ones
+* text=auto eol=lf
+
+*.glb binary
+*.blend binary
+*.png binary
+*.jpg binary
+*.jpeg binary
