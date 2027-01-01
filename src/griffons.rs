@@ -4,9 +4,8 @@
 
 use std::time::Duration;
 
-use bevy::gltf::{Gltf, GltfAssetLabel};
+use bevy::gltf::Gltf;
 use bevy::prelude::*;
-use bevy::world_serialization::{WorldAsset, WorldAssetRoot};
 
 use crate::animate::Wish;
 use crate::flight::FlySet;
@@ -40,7 +39,6 @@ fn clip(vel: Vec3, chasing: bool, claws: bool) -> (&'static str, f32) {
 #[derive(Resource)]
 pub struct GriffonLook {
     gltf: Handle<Gltf>,
-    scene: Handle<WorldAsset>,
     graph: Option<Handle<AnimationGraph>>,
     clips: Vec<(&'static str, AnimationNodeIndex, f32)>,
 }
@@ -62,7 +60,7 @@ impl Plugin for GriffonsPlugin {
 }
 
 fn load(mut commands: Commands, assets: Res<AssetServer>) {
-    commands.insert_resource(GriffonLook { gltf: assets.load(MODEL), scene: assets.load(GltfAssetLabel::Scene(0).from_asset(MODEL)), graph: None, clips: Vec::new() });
+    commands.insert_resource(GriffonLook { gltf: assets.load(MODEL), graph: None, clips: Vec::new() });
 }
 
 fn clips(mut look: ResMut<GriffonLook>, gltfs: Res<Assets<Gltf>>, lengths: Res<Assets<AnimationClip>>, mut graphs: ResMut<Assets<AnimationGraph>>) {
@@ -83,7 +81,7 @@ fn clips(mut look: ResMut<GriffonLook>, gltfs: Res<Assets<Gltf>>, lengths: Res<A
 
 /// Gives the creature `e` its body.
 pub fn embody(commands: &mut Commands, look: &GriffonLook, e: Entity) {
-    let model = commands.spawn((WorldAssetRoot(look.scene.clone()), Transform::from_xyz(0.0, -MIDDLE * SCALE, 0.0).with_scale(Vec3::splat(SCALE)), Visibility::default())).id();
+    let model = commands.spawn((crate::load::BodyOf(look.gltf.clone()), Transform::from_xyz(0.0, -MIDDLE * SCALE, 0.0).with_scale(Vec3::splat(SCALE)), Visibility::default())).id();
     commands.entity(e).add_child(model).insert(GriffonBody { model, player: None, playing: "", speed: 0.0 });
 }
 

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dragon Sim</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #85a3c2; overflow: hidden; }
+  #game { display: block; width: 100%; height: 100%; outline: none; }
+  #note { position: fixed; inset: 0; display: grid; place-items: center; padding: 2em; text-align: center; font: 18px/1.5 system-ui, sans-serif; color: #14202c; user-select: text; cursor: text; }
+  #note > div { margin: 0; max-width: 42em; overflow-wrap: anywhere; background: #ffffffc0; padding: 1em; border-radius: .5em; }
+  #models { position: fixed; right: 1em; bottom: 1em; padding: .3em .8em; border-radius: .5em; background: #ffffffc0; color: #14202c; font: 15px/1.5 system-ui, sans-serif; pointer-events: none; }
+  #note ol { margin: .8em 0; padding: 0; list-style: none; }
+  #note li { margin: .4em 0; }
+  #note button { font: inherit; margin-left: .5em; cursor: pointer; }
+  #note code { user-select: all; background: #ffffff80; padding: 0 .3em; } /* one click selects the whole address */
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="0"></canvas>
+<div id="note" role="status"><div>Loading the game…</div></div>
+<div id="models" hidden></div>
+<script type="module">
+  const note = document.getElementById("note");
+  // The settings Chromium needs on Linux: all four, or the picture stays black or is drawn without the graphics card
+  const FLAGS = ["enable-unsafe-webgpu", "enable-vulkan", "vulkan-from-angle", "default-angle-vulkan"].map((f) => "chrome://flags/#" + f);
+  // For those whose browser overrules the settings: a browser of its own, with options that win
+  const COMMAND = "chromium --user-data-dir=/tmp/dragon-sim --ozone-platform=x11 --enable-unsafe-webgpu --ignore-gpu-blocklist --use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan " + location.origin + location.pathname;
+  const onLinux = /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent);
+  const needsFlags = (why) => {
+    if (!onLinux) return say(why + " Open this page in a current Chrome or Edge on a computer. If you already do, switch on graphics acceleration at chrome://settings/system and restart the browser.");
+    say(why + " In Chrome or Chromium, paste each of these into the address bar and choose Enabled:");
+    const list = document.createElement("ol");
+    for (const flag of FLAGS) {
+      const row = document.createElement("li"), copy = document.createElement("button");
+      copy.textContent = "Copy";
+      copy.onclick = async () => {
+        try { await navigator.clipboard.writeText(flag); copy.textContent = "Copied"; } catch { getSelection().selectAllChildren(row.firstChild); }
+      };
+      row.append(Object.assign(document.createElement("code"), { textContent: flag }), copy);
+      list.append(row);
+    }
+    note.firstChild.append(list, "Then press Relaunch in the browser and open this page again.",
+      Object.assign(document.createElement("p"), { textContent: "Still this message with all four enabled? Then the browser is started with options of its own that overrule them (chrome://version shows them, such as --use-angle=gl). Then start the game with this in a terminal (or the same with google-chrome):" }),
+      Object.assign(document.createElement("code"), { textContent: COMMAND }));
+  };
+  const play = () => document.getElementById("game").focus(); // the keys go to the game without a click; the mouse needs one
+  const say = (text) => { 
+    const p = document.createElement("div");
+    // addresses stand out and can be copied
+    for (const part of text.split(/((?:chrome|http):\/\/[\w\/#:.-]*[\w\/])/)) {
+      const isAddress = /^(chrome|http):/.test(part);
+      p.append(isAddress ? Object.assign(document.createElement("code"), { textContent: part }) : part);
+    }
+    note.replaceChildren(p);
+    note.style.display = text ? "" : "none"; };
+  document.getElementById("game").addEventListener("contextmenu", (e) => e.preventDefault()); // the right button breathes fire
+
+  // What goes wrong after the start is shown too: otherwise there is only a black picture
+  const wrong = [];
+  let card = "", shown = false, lost = false;
+  const trouble = (text) => {
+    if (wrong.length < 6 && !wrong.includes(text)) wrong.push(text);
+    shown = true;
+    if (lost) return; // what follows from that helps nobody
+    say("The game ran into trouble. " + card + " — " + wrong.join(" — "));
+  };
+  for (const kind of ["log", "error"]) {
+    const plain = console[kind].bind(console);
+    console[kind] = (...a) => {
+      plain(...a);
+      const text = String(a[0]);
+      if (/%cERROR|panicked at/.test(text)) trouble(text.replaceAll("%c", " ").replace(/\S*\/(bevy_)/g, "$1").slice(0, 600));
+    };
+  }
+  addEventListener("error", (e) => { if (!/control flow/.test(e.message)) trouble(e.message); });
+  const ask = globalThis.GPUAdapter?.prototype.requestDevice;
+  if (ask) GPUAdapter.prototype.requestDevice = async function (...a) {
+    const device = await ask.apply(this, a);
+    device.lost.then((why) => {
+      shown = lost = true;
+      needsFlags("The browser lost the graphics card. " + card + " " + why.message.split("\n")[0]);
+    });
+    return device;
+  };
+
+  // The land is there at once, the creatures come as their models arrive: say so in the corner
+  const watchModels = () => {
+    const plain = window.fetch, corner = document.getElementById("models");
+    let asked = 0, here = 0;
+    const tell = () => { corner.hidden = here >= asked; corner.textContent = "Loading the models: " + here + " of " + asked; };
+    window.fetch = async (what, ...more) => {
+      const isModel = /\.glb$/.test(what.url ?? what);
+      if (!isModel) return plain(what, ...more);
+      asked++; tell();
+      const done = () => { here++; tell(); };
+      try {
+        const answer = await plain(what, ...more);
+        answer.clone().arrayBuffer().then(done, done);
+        return answer;
+      } catch (e) { done(); throw e; }
+    };
+  };
+
+  async function start() {
+    if (!isSecureContext) return say("Browsers allow WebGPU only on https or on this same computer: open the game as http://localhost:" + (location.port || 80) + " instead of " + location.host + ".");
+    if (!navigator.gpu) return needsFlags("WebGPU, which the game needs, is switched off in this browser.");
+    const gpu = await navigator.gpu.requestAdapter();
+    if (!gpu) return needsFlags("The browser does not let the game use the graphics card.");
+    card = ["Graphics:", gpu.info.vendor, gpu.info.architecture, gpu.info.description].filter(Boolean).join(" ") + ".";
+    const software = gpu.info.isFallbackAdapter || /swiftshader|llvmpipe|lavapipe/i.test(gpu.info.architecture + gpu.info.description);
+    if (software && !new URLSearchParams(location.search).has("software")) return needsFlags("The browser does not let the game use the graphics card.");
+    if (!gpu.features.has("texture-compression-bc")) return say("This graphics card cannot read the game's textures (BC7). Phones and tablets mostly cannot.");
+    const { default: init } = await import("./dragon_sim.js");
+    const program = await fetch(new URL("dragon_sim_bg.wasm", import.meta.url));
+    if (!program.ok) throw new Error("the program did not load (" + program.status + ")");
+    let bytes = 0;
+    const counted = program.body.pipeThrough(new TransformStream({ transform(part, to) {
+      bytes += part.length;
+      say("Loading the game… " + Math.round(bytes / 1e6) + " MB");
+      to.enqueue(part);
+    } }));
+    const code = await WebAssembly.compileStreaming(new Response(counted, { headers: { "Content-Type": "application/wasm" } }));
+    watchModels();
+    say("Making the land…");
+    await new Promise((r) => setTimeout(r, 50)); // let the words appear first
+    await init({ module_or_path: code });
+    play();
+    if (!shown) say("");
+  }
+  start().catch((e) => {
+    // Bevy leaves its start function with an exception that is no error
+    if (String(e).includes("Using exceptions for control flow")) { play(); return shown || say(""); }
+    console.error(e);
+    say("The game could not start: " + e);
+  });
+</script>
+</body>
+</html>

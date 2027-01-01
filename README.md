@@ -27,6 +27,17 @@ cargo run --release -- --stills stills                   # seven pictures of the
 cargo test --release
 ```
 
+**Play in the browser: https://sgaflv.github.io/dragon_sim/** (an experiment: a current Chrome or Edge on a computer with a graphics card; the first visit loads up to 230 MB. On Linux the page says which settings the browser needs.)
+
+GitHub builds it anew with every change on `main` (`.github/workflows/pages.yml`; once: Settings > Pages > Source: GitHub Actions). To build it yourself:
+```sh
+rustup target add wasm32-unknown-unknown
+cargo install wasm-bindgen-cli --version 0.2.130 --locked   # the version of wasm-bindgen in Cargo.lock
+web/build.sh                                                # writes target/browser
+python3 -m http.server -d target/browser 8080                   # then open http://localhost:8080
+```
+On Linux, `web/play.sh` does the last step and opens Chromium with the settings WebGPU needs there; or enable `enable-unsafe-webgpu`, `enable-vulkan`, `vulkan-from-angle` and `default-angle-vulkan` in `chrome://flags`, all four. Open it as `localhost`, not by the address of the computer: browsers allow WebGPU only there or on https. Options go into the address: `?quality=high&clouds=off&textures=low`. The models are 159 MB to load.
+
 Playing: you give the throttle, the height and the turns; the dragon does the rest like an animal. Air holds it up (`src/aero.rs`): its wings lift only as much as the air streaming past them allows. Below 12 m/s they no longer carry it, so stopped in the air it must beat hard to stay there, or it drops into a glide. Gliding it sinks gently (8.5 m ahead for each metre down); height comes only from beating its wings, or from speed. (There is no wind yet: it is the next stage in `docs/roadmap.md`.) Cruising with W it beats a few times and then rests its wings for a moment, as big birds do. Under thrust it paddles: the wings reach forward and up, drive down and back, fold at the elbow and wrist on the way up, twisting with the way they push, and its whole body waves up and down like a dolphin's in time with the beats. Gliding, its tail stays calm and only corrects a little against the wind. A turn runs like an animal's: the head turns first, the inner wing closes like a half-shut umbrella (shoulder back, elbow and wrist bent, fingers curled, a weaker beat), the outer one rows harder, the body banks, the tail bends and twists after it; coming out, the inner wing opens and the imbalance briefly reverses. Fast it has to curve wide, slow it turns short. Out of a sharp turn with W held it throws itself into the new way with a few strong beats together. Dive at the ground with W held and just above it the dragon spreads its wings and swoops out to skim along it; with C alone it drops to the ground and lands, on a roof or a tower too (landing on a tower smashes its roof and knocks the archers off). It never lands on water.
 
 Beating its wings costs stamina (the yellow bar under the health), the harder the more: little at a steady 45 m/s, more in a climb, much in a hover, which lasts about 2 minutes, and most in a sprint: with Shift+W it reaches 500 km/h, wings drawn in, for well over a minute. Gliding wins it back, standing on the ground quicker. Spent (the bar turns grey), it cannot beat its wings until it has a tenth back: it glides, and a hover drops into a glide.

@@ -9,9 +9,8 @@
 //! The model and its clips are the user's `assets/models/black_dragon/black_dragon.glb` (front +Z, feet at 0).
 
 use bevy::animation::AnimationTargetId;
-use bevy::gltf::{Gltf, GltfAssetLabel};
+use bevy::gltf::Gltf;
 use bevy::prelude::*;
-use bevy::world_serialization::WorldAssetRoot;
 
 use crate::animate::{Biteable, FlameLook, Wish, rand, spawn_flame};
 use crate::combat::{Burnable, Destroyed, Life, Tally, above_ground};
@@ -160,7 +159,7 @@ fn spawn(mut commands: Commands, assets: Res<AssetServer>) {
         Visibility::default(),
         Burnable::new(HP, Vec3::new(4.0, 3.0, 5.0) * SCALE, Vec3::Y * 3.0 * SCALE),
         Biteable { grab: false, centre: 3.0 * SCALE, radius: 5.0 * SCALE },
-        WorldAssetRoot(assets.load(GltfAssetLabel::Scene(0).from_asset(MODEL))),
+        crate::load::BodyOf(assets.load(MODEL)),
     ));
     commands.spawn((RivalText, Text::new(""), TextFont { font_size: 16.0.into(), ..default() }, TextColor(Color::srgb(0.12, 0.02, 0.02)), Node { position_type: PositionType::Absolute, right: px(16), top: px(196), ..default() }));
     info!("rival: the black dragon's lair at {:.0} {:.0} {:.0}", at.x, at.y, at.z);

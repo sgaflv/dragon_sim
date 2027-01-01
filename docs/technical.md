@@ -75,7 +75,17 @@ cargo build --release && BEVY_ASSET_ROOT=$PWD ./target/release/dragon_sim --text
 The scripted run (meadow, flight, then a pass over the nearest village) takes about 10 minutes this way: burning houses throw up many flames.
 It is slow, BC7 textures most of all: use `--textures low`. Look at the pictures; a run without errors does not prove that it looks right.
 
+## In the browser
+`web/build.sh` makes `target/browser` (profile `web` in `Cargo.toml`), `web/index.html` is the page; `web/build.sh --whole` makes a folder to put on a server, which `.github/workflows/pages.yml` does for GitHub Pages. Drawn with WebGPU; BC7 textures need a desktop graphics card.
+- `std::time::Instant`, `SystemTime` and `thread::sleep` stop the game there: use `bevy::platform::time::Instant` and `load::clock`. The browser sets the pace, `--fps` does nothing.
+- With two graphics cards, Chromium may draw its window on one and WebGPU on the other: the device is lost with "out of device memory". `web/play.sh` puts both on the same.
+- `chrome://flags` loses against options the system starts Chromium with: with `--use-angle=gl` (often set for video decoding) the four flags do nothing. `web/play.sh` overrules that.
+- Options come from the address (`from_address` in `src/main.rs`).
+- Without `--enable-features=Vulkan` Chromium on Linux may draw WebGPU on the processor (0.3 pictures a second): the page refuses that and lists the settings to enable; `?software=1`, for tests only, allows it.
+- To test without a graphics card, Chromium needs `--enable-unsafe-webgpu --use-webgpu-adapter=swiftshader --use-vulkan=swiftshader --enable-features=Vulkan --use-angle=swiftshader`; with fewer of them the device is lost at the first picture ("Device was destroyed"), which is not the game's fault.
+
 ## Learned the hard way
+- Never load a model both as a file and as `#Scene0`: give the entity `load::BodyOf`. Two loads race, and the second makes the body anew, so the bones and the player already found are dead.
 - Never run anything heavy beside a Blender bake, and save the .blend after each stage: the computer once froze and unsaved work was lost.
 - At most two sculpts or two software-rendered runs at a time.
 - UV packing is not reproducible: after making a game mesh anew, bake its textures again.

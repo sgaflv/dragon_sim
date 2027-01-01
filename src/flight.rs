@@ -14,12 +14,11 @@ use std::f32::consts::{PI, TAU};
 use std::path::PathBuf;
 
 use bevy::asset::LoadState;
-use bevy::gltf::GltfAssetLabel;
+use bevy::gltf::Gltf;
 use bevy::input::mouse::{AccumulatedMouseMotion, AccumulatedMouseScroll};
 use bevy::prelude::*;
 use bevy::render::view::screenshot::{Screenshot, save_to_disk};
 use bevy::window::{CursorGrabMode, CursorOptions, PrimaryWindow};
-use bevy::world_serialization::{WorldAsset, WorldAssetRoot};
 
 use crate::animate::{MODEL, Wish};
 use crate::terrain;
@@ -564,7 +563,7 @@ const SETTLE: u32 = 240;
 
 #[derive(Resource)]
 struct Model {
-    handle: Handle<WorldAsset>,
+    handle: Handle<Gltf>,
     spawned: bool,
 }
 #[derive(Component)]
@@ -639,7 +638,7 @@ impl Plugin for FlightPlugin {
 }
 
 fn setup(mut commands: Commands, assets: Res<AssetServer>) {
-    commands.insert_resource(Model { handle: assets.load(GltfAssetLabel::Scene(0).from_asset(MODEL)), spawned: false });
+    commands.insert_resource(Model { handle: assets.load(MODEL), spawned: false });
     let start = Flight::standing(0.0, 0.0, 0.0);
     commands.spawn((Dragon, start, Transform::from_translation(start.pos), Visibility::default()));
     commands.spawn((
@@ -679,7 +678,7 @@ fn show_model(mut commands: Commands, assets: Res<AssetServer>, mut model: ResMu
         return;
     }
     let Ok(d) = dragon.single() else { return };
-    commands.entity(d).with_child((WorldAssetRoot(model.handle.clone()), Transform::from_xyz(0.0, -BODY, 0.0)));
+    commands.entity(d).with_child((crate::load::BodyOf(model.handle.clone()), Transform::from_xyz(0.0, -BODY, 0.0)));
     model.spawned = true;
 }
 

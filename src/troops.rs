@@ -6,9 +6,8 @@
 
 use std::time::Duration;
 
-use bevy::gltf::{Gltf, GltfAssetLabel};
+use bevy::gltf::Gltf;
 use bevy::prelude::*;
-use bevy::world_serialization::{WorldAsset, WorldAssetRoot};
 
 use crate::animate::{Held, Wish};
 use crate::flight::FlySet;
@@ -128,7 +127,6 @@ pub fn chosen(all: &[(f32, bool)]) -> Vec<bool> {
 
 struct Cast {
     gltf: Handle<Gltf>,
-    scene: Handle<WorldAsset>,
     graph: Option<Handle<AnimationGraph>>,
     /// name, node, length (s)
     clips: Vec<(String, AnimationNodeIndex, f32)>,
@@ -146,7 +144,7 @@ impl Plugin for TroopsPlugin {
 fn setup(mut commands: Commands, assets: Res<AssetServer>) {
     let cast = |k: &Kind| {
         let path = format!("models/troops/{}.glb", k.name());
-        Cast { gltf: assets.load(path.clone()), scene: assets.load(GltfAssetLabel::Scene(0).from_asset(path)), graph: None, clips: Vec::new() }
+        Cast { gltf: assets.load(path), graph: None, clips: Vec::new() }
     };
     commands.insert_resource(Casts(KINDS.iter().map(cast).collect()));
 }
@@ -179,7 +177,7 @@ fn give_bodies(mut commands: Commands, wish: Res<Wish>, casts: Res<Casts>, camer
         let cast = &casts.0[troop.kind as usize];
         match body {
             None if give && cast.graph.is_some() => {
-                let model = commands.spawn((Model, WorldAssetRoot(cast.scene.clone()), Transform::default(), Visibility::default())).id();
+                let model = commands.spawn((Model, crate::load::BodyOf(cast.gltf.clone()), Transform::default(), Visibility::default())).id();
                 commands.entity(e).add_child(model).insert(Body { model, player: None, playing: "", speed: 0.0, shown: troop.strikes, busy: 0.0 });
             }
             Some(b) if !give => {

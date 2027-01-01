@@ -449,7 +449,7 @@ impl Plugin for BondsPlugin {
     fn build(&self, app: &mut App) {
         // other women in every game; the scripted run always has the same
         let capture = std::env::args().any(|a| a == "--capture");
-        let seed = if capture { 1 } else { std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(1, |d| d.as_secs() as u32) };
+        let seed = if capture { 1 } else { crate::load::clock() };
         let mut bonds = Bonds::rolled(seed);
         if !capture {
             // the altars have to be earned

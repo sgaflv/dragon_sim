@@ -13,9 +13,22 @@ members = ["tools/compress_textures"]
 [dependencies]
 bevy = { version = "0.20.1", default-features = false, features = ["3d", "ui", "pbr_light_textures"] }
 
+# In the browser (web/build.sh): drawn with WebGPU
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+bevy = { version = "0.20.1", default-features = false, features = ["web", "webgpu"] }
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["Window", "Location"] }
+
 # Fast iteration: optimise dependencies even in dev builds (Bevy is slow unoptimised), keep our crate quick to build.
 [profile.dev]
 opt-level = 1
 
 [profile.dev.package."*"]
 opt-level = 3
+
+# For the browser, where the program is downloaded: smaller
+[profile.web]
+inherits = "release"
+strip = "debuginfo"
+lto = "thin"
+codegen-units = 4

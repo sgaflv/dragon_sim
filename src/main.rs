@@ -7,7 +7,7 @@
 use std::f32::consts::FRAC_PI_2;
 use std::path::PathBuf;
 
-use bevy::asset::LoadState;
+use bevy::asset::{AssetMetaCheck, LoadState};
 use bevy::gltf::Gltf;
 use bevy::input::mouse::AccumulatedMouseMotion;
 use bevy::prelude::*;
@@ -108,7 +108,7 @@ struct FlyCam {
 struct StatusText;
 
 fn main() -> AppExit {
-    let opts = match parse_args(std::env::args().skip(1)) {
+    let opts = match parse_args(given().into_iter()) {
         Ok(Some(o)) => o,
         Ok(None) => {
             println!("dragon_sim: [--model PATH relative to assets/] [--textures high|low] [--capture DIR [--from FRAME] [--every FRAMES]] [--clouds high|low|off] [--quality high|low] [--fps 60] [--stills DIR [--only 135]]");
@@ -120,12 +120,16 @@ fn main() -> AppExit {
         }
     };
     let mut app = App::new();
-    app.add_plugins(DefaultPlugins.set(WindowPlugin {
-        primary_window: Some(Window { title: "Dragon Sim".into(), resolution: if opts.stills.is_some() { (960, 540).into() } else if opts.every.is_some() { (800, 450).into() } else { (1600, 900).into() }, ..default() }),
+    // no model has settings of its own (.meta): in the browser every vain question for them is a trip to the server
+    let files = AssetPlugin { meta_check: if cfg!(target_arch = "wasm32") { AssetMetaCheck::Never } else { AssetMetaCheck::default() }, ..default() };
+    app.add_plugins(DefaultPlugins.set(files).set(WindowPlugin {
+        primary_window: Some(Window { title: "Dragon Sim".into(), resolution: if opts.stills.is_some() { (960, 540).into() } else if opts.every.is_some() { (800, 450).into() } else { (1600, 900).into() }, canvas: Some("#game".into()), fit_canvas_to_parent: true, ..default() }),
         ..default()
     }))
     .add_plugins(TexturesPlugin(opts.textures))
-    .add_systems(Update, (quit_on_f10, toggle_fullscreen));
+    .add_systems(Update, toggle_fullscreen);
+    #[cfg(not(target_arch = "wasm32"))]
+    app.add_systems(Update, quit_on_f10);
     // pictures for a file are made as fast as they can be
     let fps = if opts.capture.is_some() || opts.stills.is_some() { None } else { Some(opts.fps) };
     app.add_plugins(load::LoadPlugin { fps, low: opts.low });
@@ -148,6 +152,23 @@ fn main() -> AppExit {
         app.add_systems(Update, (grab_cursor, mouse_look, fly_move).chain());
     }
     app.run()
+}
+
+/// The options: from the command line, or in the browser from the address (`?quality=high&clouds=off`).
+#[cfg(not(target_arch = "wasm32"))]
+fn given() -> Vec<String> {
+    std::env::args().skip(1).collect()
+}
+#[cfg(target_arch = "wasm32")]
+fn given() -> Vec<String> {
+    let asked = web_sys::window().and_then(|w| w.location().search().ok()).unwrap_or_default();
+    from_address(&asked)
+}
+/// Only the options that make sense in a browser; the others write files.
+#[cfg(any(target_arch = "wasm32", test))]
+fn from_address(asked: &str) -> Vec<String> {
+    let pairs = asked.trim_start_matches('?').split('&').filter_map(|p| p.split_once('='));
+    pairs.filter(|(k, _)| ["quality", "clouds", "textures", "model"].contains(k)).flat_map(|(k, v)| [format!("--{k}"), v.to_string()]).collect()
 }
 
 /// `None`: help was asked for.
@@ -352,6 +373,7 @@ fn fly_move(keys: Res<ButtonInput<KeyCode>>, time: Res<Time>, mut cam: Query<(&m
     t.translation.y = t.translation.y.max(0.1);
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 fn quit_on_f10(keys: Res<ButtonInput<KeyCode>>, mut exit: MessageWriter<AppExit>) {
     if keys.just_pressed(KeyCode::F10) {
         exit.write(AppExit::Success);
@@ -391,5 +413,11 @@ mod tests {
         assert!(parse("--flight old").is_err() && parse("--from x").is_err());
         assert!(parse("--help").unwrap().is_none());
         assert!(parse("--model").is_err() && parse("--nonsense").is_err());
+    }
+
+    #[test]
+    fn the_address_gives_options_too() {
+        assert_eq!(from_address("?quality=high&clouds=off"), ["--quality", "high", "--clouds", "off"]);
+        assert!(from_address("").is_empty() && from_address("?capture=out&x").is_empty());
     }
 }

@@ -3,13 +3,16 @@
 //! (60 by itself), and with the window in the background there are fewer still. Low quality, the default, makes each
 //! picture cheaper for the graphics card; `--quality high` draws everything as finely as it can.
 
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use bevy::anti_alias::fxaa::Fxaa;
+use bevy::gltf::Gltf;
 use bevy::light::{CascadeShadowConfigBuilder, DirectionalLightShadowMap};
+use bevy::platform::time::Instant;
 use bevy::post_process::motion_blur::MotionBlur;
 use bevy::prelude::*;
 use bevy::window::PrimaryWindow;
+use bevy::world_serialization::WorldAssetRoot;
 
 pub const FPS: u32 = 60;
 /// With the window in the background.
@@ -20,18 +23,45 @@ pub struct LoadPlugin {
     pub fps: Option<u32>,
     pub low: bool,
 }
+/// An entity that gets the body in this model once it is loaded. The body is taken from the loaded file: asked for by
+/// itself (`#Scene0`) beside the file, the file is loaded twice, and when the second one arrives Bevy makes the body anew
+/// and whoever holds its bones or its player holds dead ones.
+#[derive(Component)]
+#[require(Transform, Visibility)]
+pub struct BodyOf(pub Handle<Gltf>);
+
+fn embody(mut commands: Commands, gltfs: Res<Assets<Gltf>>, assets: Res<AssetServer>, waiting: Query<(Entity, &BodyOf), Without<WorldAssetRoot>>) {
+    for (e, body) in &waiting {
+        if let Some(scene) = gltfs.get(&body.0).filter(|_| assets.is_loaded_with_dependencies(&body.0)).and_then(|g| g.scenes.first()) {
+            // unless it is taken away in this very frame
+            commands.entity(e).try_insert(WorldAssetRoot(scene.clone()));
+        }
+    }
+}
+
 #[derive(Resource)]
 struct Limit(u32);
 
 impl Plugin for LoadPlugin {
     fn build(&self, app: &mut App) {
-        if let Some(fps) = self.fps {
+        app.add_systems(Update, embody);
+        if let Some(fps) = self.fps.filter(|_| cfg!(not(target_arch = "wasm32"))) {
             app.insert_resource(Limit(fps)).add_systems(Last, pace);
         }
         if self.low {
             app.insert_resource(DirectionalLightShadowMap { size: 1024 }).add_systems(PostStartup, cheaper);
         }
     }
+}
+
+/// Seconds since 1970, to begin every game differently.
+#[cfg(not(target_arch = "wasm32"))]
+pub fn clock() -> u32 {
+    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(1, |d| d.as_secs() as u32)
+}
+#[cfg(target_arch = "wasm32")]
+pub fn clock() -> u32 {
+    (js_sys::Date::now() / 1000.0) as u32
 }
 
 /// When the next picture is due: a period after the last was, or now if that is past. Late ones are not caught up.
@@ -55,6 +85,8 @@ fn pace(limit: Res<Limit>, window: Query<&Window, With<PrimaryWindow>>, mut last
     let behind = window.single().is_ok_and(|w| !w.focused);
     let now = Instant::now();
     let next = due(*last, now, allowed(limit.0, behind));
+    // the browser says itself when to draw, and must not be held up
+    #[cfg(not(target_arch = "wasm32"))]
     std::thread::sleep(next - now);
     *last = Some(next);
 }
