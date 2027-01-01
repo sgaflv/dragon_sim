@@ -6,7 +6,7 @@ The folder is a complete project of its own. It can be moved anywhere; nothing i
 
 **Made with AI:** the whole project, its code, 3D models, textures, animations, texts and documents, was generated with AI (Claude by Anthropic), after the ideas and decisions of its owner.
 
-**About the code:** this is a hobby project and an experiment in how far a game can be taken by directing an AI. The code has automated tests, but its owner has not reviewed its quality, so please do not read it as a sample of their own programming. What the owner brought is the idea, the design decisions, the direction and the play-testing.
+**About the code:** this is a hobby project and an experiment in how far a game can be taken by directing an AI.
 
 ## Run
 Requirements: Rust 1.97.1 or newer (tested with 1.100.1) and a graphics card with Vulkan or GL. On Linux also the usual system libraries of Bevy (not ALSA: sound is switched off).
